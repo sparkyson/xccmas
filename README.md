@@ -1,0 +1,56 @@
+# Merry Memories
+
+A Christmas photo discovery game for a private, local photo library. The game requires the library master password every time it is opened. Photos and movies are encrypted on disk; photo descriptions live in matching plaintext JSON sidecars.
+
+## Build the local library
+
+The source media and sidecars are currently in `local-photos/`. Each media file must have a matching sidecar named by appending `.json` to the filename, for example `IMG_0001.HEIC.json`. The sidecars may include `keywords` and `contextKeywords`. Keep them free of exact GPS coordinates; those coordinates are read from media metadata and stored only inside the encrypted index.
+
+From the project directory, package the files into `private-library/`:
+
+```sh
+ruby tools/package_private_library.rb --source local-photos --destination private-library
+```
+
+The script asks for a master password twice. It creates:
+
+- `private-library/index.encrypted.json`: encrypted photo records, dates, locations, clues, file references, and the media decryption key.
+- `private-library/media/*.vault`: encrypted image previews, originals where needed, and movie files.
+- `private-library/sidecars/<matching path>.json`: plaintext per-media keyword JSON, with a matching sidecar for each photo or movie.
+
+Review the package before removing the source folder. After a successful review, the `--move` option removes source media and sidecars only after the package has been built and verified:
+
+```sh
+ruby tools/package_private_library.rb --source local-photos --destination private-library --move
+```
+
+Exact GPS coordinates are read from EXIF or movie metadata and written into the encrypted index, not the sidecars. Display folder names come from the existing country/city/location folder structure.
+
+## Run the game
+
+Browsers cannot fetch files from a local folder when a page is opened as `file://`. Serve this project on loopback:
+
+```sh
+python3 -m http.server 4173 --bind 127.0.0.1
+```
+
+Open <http://127.0.0.1:4173>. Enter the master password to decrypt the index. The game then reads the sidecars and requests encrypted media from `private-library/` as clues are searched and locations are uncovered. Images are decrypted in memory only when their locations are found. Movies use an encrypted frame as the map/collection preview; the encrypted movie can be loaded for playback in the photo detail view.
+
+The password and decryption key are never written to cookies or local storage. A small cookie stores only a library ID and compact found-photo/found-location bitsets. Reloading always returns to the password screen; after unlocking, previous discoveries are restored.
+
+## Game files
+
+- `index.html`, `styles.css`, `app.js`: game interface and interactions.
+- `data.js`: search, rendering, and library validation.
+- `vault.js`, `crypto.js`: encrypted index/media handling.
+- `map.js`: offline world map gestures and discovery.
+- `tools/package_private_library.rb`: local media encryption/package builder.
+- `tools/aes_gcm.swift`: CryptoKit AES-GCM helper used by the package builder because the system Ruby OpenSSL is linked against LibreSSL.
+- `tools/media_metadata.m`: local EXIF and QuickTime date/GPS reader.
+- `tools/build.py`: bundle the game scripts into `assets/game.js`.
+
+After changing JavaScript source files, rebuild the browser bundle:
+
+```sh
+python3 tools/build.py
+```
