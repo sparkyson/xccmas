@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#214c3d">
+  <title>Merry Xccmas — Your Christmas atlas</title>
+  <link rel="icon" href="assets/tree.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css?v=atlas-lock-20261224-12">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Merry Xccmas home"><img src="assets/tree.svg" alt=""><span>Merry Xccmas</span><span class="brand-star">✦</span></a>
+    <nav class="topnav" aria-label="Photo collections"><button id="explore" class="nav-item active" aria-pressed="true"><span data-icon="map"></span>Explore</button><button id="found" class="nav-item" aria-pressed="false"><span data-icon="heart"></span>Found memories <span class="count" id="found-count">0</span></button></nav>
+    <form class="search-wrap locate-form"><span data-icon="search"></span><input id="search" type="search" enterkeyhint="search" placeholder="Search a memory or place…" aria-label="Search memories"><kbd>⌘ K</kbd><button type="submit" hidden>Locate</button></form>
+    <button class="avatar" id="library-open" title="Open your local library" aria-label="Open your local library">M</button>
+  </header>
+  <main class="workspace">
+    <aside class="sidebar" id="sidebar">
+      <div class="intro"><div class="eyebrow">YOUR CHRISTMAS ATLAS</div><h1>Find a little<br>wonder.</h1><p>Every photo has a place.<br>Every place has a story.</p></div>
+      <section class="filters"><div class="eyebrow">SEARCH YOUR MEMORIES</div><form class="locate-form"><label class="field-label" for="date-search"><span data-icon="calendar"></span>Photo date</label><input id="date-search" type="date" autocomplete="off"><button type="submit" class="calendar-locate"><span data-icon="expand"></span>Locate</button><button type="submit" hidden>Locate</button></form><button id="clear" class="text-button">Clear search</button><section class="collected" aria-live="polite"><div class="eyebrow">FOUND ALONG THE WAY</div><div class="collection-group"><span class="collection-icon">▦</span><div class="collection-label">DATES</div><div id="found-dates" class="collection-chips"></div></div><div class="collection-group"><span class="collection-icon">#</span><div class="collection-label">DETAILS</div><div id="found-keywords" class="collection-chips"></div></div><p id="collection-empty">Your discoveries collect here.</p></section></section>
+      <div class="sidebar-bottom"><button class="library-button" id="library"><span data-icon="lock"></span> Lock / reopen library <span>↗</span></button><span class="demo-badge"><span></span> Private local library</span></div>
+    </aside>
+    <section class="explorer" aria-label="Photo map and memories">
+      <div class="map" id="map" tabindex="0" role="region" aria-label="Interactive photo map. Drag to move, scroll or use plus and minus to zoom. Arrow keys move the map.">
+        <div class="map-world" id="map-world"><img class="map-art" src="assets/world-map.svg?v=atlas-lock-20261224-12" alt="" draggable="false"><div id="pins"></div></div>
+      <div class="map-location"><span data-icon="pin"></span><div><strong>World atlas</strong><span id="map-count">Zoom to within about 1 km of a memory</span></div><button id="fit" class="locate-search" aria-label="Center on your search area" title="Center on your search area"><span data-icon="expand"></span> Locate</button></div>
+        <div class="map-mode-toggle" role="group" aria-label="Map view"><button id="mode-map" class="active" aria-pressed="true"><span data-icon="map"></span> Map</button><button id="mode-globe" aria-pressed="false"><span data-icon="globe"></span> Globe</button></div>
+        <button id="mobile-filters" class="map-mobile-filter"><span data-icon="filter"></span> Filters</button>
+        <div class="compass" title="North is up"><span>N</span><i></i></div>
+        <div class="map-controls"><div class="zoom-controls"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button></div><button id="recenter" class="recenter" aria-label="Reset map view" title="Reset map view"><span data-icon="target"></span></button></div>
+        <div class="map-legend"><span id="scale-label">1×</span><small>Natural Earth · private photo locations</small></div>
+        <div class="map-tip" id="map-tip"><span data-icon="mouse"></span> Drag to pan · Scroll or pinch to zoom</div>
+      </div>
+      <section class="gallery" aria-label="Collected photographs"><div class="gallery-header"><h2 id="gallery-heading">Collected photographs</h2></div><div id="photo-list" class="photo-list"></div></section>
+    </section>
+    <aside id="inspector" class="inspector mobile-hidden" aria-label="Selected memory"></aside>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <dialog id="library-dialog" class="book-dialog" aria-labelledby="book-title">
+    <div class="book-shell">
+      <img class="book-background" src="assets/locked-book-background.jpg?v=lock-art-1" alt="Closed forest-green Christmas atlas with a brass cipher clasp">
+      <div class="book-spine" aria-hidden="true"><span></span><span></span><span></span></div>
+      <section class="book-cover">
+        <div class="cover-corner cover-corner-top-left" aria-hidden="true">❧</div><div class="cover-corner cover-corner-top-right" aria-hidden="true">❧</div><div class="cover-corner cover-corner-bottom-left" aria-hidden="true">❧</div><div class="cover-corner cover-corner-bottom-right" aria-hidden="true">❧</div>
+        <div class="cover-heading"><img src="assets/tree.svg" alt=""><h1 id="book-title">Merry Xccmas!</h1><div class="cover-rule"><span></span><b>✦</b><span></span></div></div>
+        <div class="cipher-lock" aria-label="Cipher lock animates as you type">
+          <div class="cipher-rail-top" aria-hidden="true">✦ &nbsp; ✧ &nbsp; ✦</div>
+          <div class="cipher-wheels" aria-live="off">
+            <div class="cipher-wheel-row"><span class="cipher-window"><span class="cipher-wheel">✦</span></span><i class="cipher-indicator"></i></div>
+            <div class="cipher-wheel-row"><span class="cipher-window"><span class="cipher-wheel">✧</span></span><i class="cipher-indicator"></i></div>
+            <div class="cipher-wheel-row"><span class="cipher-window"><span class="cipher-wheel">❄</span></span><i class="cipher-indicator"></i></div>
+            <div class="cipher-wheel-row"><span class="cipher-window"><span class="cipher-wheel">✺</span></span><i class="cipher-indicator"></i></div>
+          </div>
+          <div class="cipher-rail-bottom" aria-hidden="true">❧ &nbsp; ❋ &nbsp; ❧</div>
+        </div>
+        <form id="library-unlock-form" class="book-unlock-form">
+          <label for="password">Master password</label>
+          <div class="book-input-wrap"><input id="password" type="password" autocomplete="current-password" minlength="10" placeholder="Enter your password" aria-label="Master password"><span class="password-mask" id="password-mask" aria-hidden="true"></span><button id="toggle-password" class="reveal-password" type="button" aria-label="Show password">Show</button></div>
+          <button class="book-unlock" id="import-library" type="submit"><span class="button-lock-icon" data-icon="lock"></span><span>Unlock</span></button>
+          <p id="library-status" role="status" aria-live="polite"></p>
+          <p class="book-privacy">Your password is required each time you open the atlas.</p>
+        </form>
+        <span class="cover-seal" aria-hidden="true">✧</span>
+      </section>
+    </div>
+    <button id="reset-progress" class="text-button danger" hidden>Reset discovery progress</button>
+  </dialog>
+  <script src="assets/game.js?v=atlas-lock-20261224-12"></script>
+</body>
+</html>

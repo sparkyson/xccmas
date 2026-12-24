@@ -1,0 +1,12 @@
+{
+  "name": "merry-memories",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A local Christmas photo-discovery game demo with encrypted JSON exports.",
+  "scripts": {
+    "start": "python3 -m http.server 4173 --bind 127.0.0.1",
+    "build": "python3 tools/build.py",
+    "test": "node --test tests/*.test.mjs"
+  }
+}

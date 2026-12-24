@@ -1,0 +1,11 @@
+{
+  "photos": [
+    {
+      "id": "winter-walk", "image": "photos/walk.jpg",
+      "title": "A winter walk", "place": "Brașov, Romania",
+      "date": "2024-12-22T14:32:00", "lat": 45.6427, "lng": 25.5887,
+      "tags": ["Snow", "Outdoors"], "caption": "Snow on the forest path.",
+      "clue": "Find a snowy path in Romania."
+    }
+  ]
+}

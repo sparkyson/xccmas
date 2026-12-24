@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Create a photo library · Merry Memories</title><link rel="stylesheet" href="styles.css"></head>
+<body><main style="max-width:620px;margin:6vh auto;padding:24px">
+<a href="index.html">← Back to the atlas</a><h1 style="margin:24px 0">Create a photo library</h1>
+<p>Choose a folder containing a catalog.json and its photos. Each photo’s image field gives its path relative to the catalog. <a href="catalog.example.json" download="catalog.json">Download an example catalog</a>.</p>
+<details><summary>Index photos on this Mac</summary><p>From the project folder, run <code>python3 tools/index_photos.py "/path/to/photos" "/path/to/new-folder"</code>. Choose the new folder below to encrypt its catalog and photos.</p></details>
+<form id="pack-form"><label class="field-label" for="source">Source folder</label><input id="source" type="file" webkitdirectory multiple required>
+<label class="field-label" for="secret">New library password</label><input id="secret" type="password" minlength="10" autocomplete="new-password" required>
+<label class="field-label" for="repeat">Repeat password</label><input id="repeat" type="password" autocomplete="new-password" required>
+<button class="primary" type="submit" style="margin-top:16px">Encrypt library</button></form>
+<p id="message" role="status" style="margin:16px 0"></p><div id="output"></div>
+<script src="assets/builder.js"></script></main></body></html>

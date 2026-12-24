@@ -1,4 +1,4 @@
-# Merry Memories
+# Merry Xccmas
 
 A Christmas photo discovery game for a private, local photo library. The game requires the library master password every time it is opened. Photos and movies are encrypted on disk; photo descriptions live in matching plaintext JSON sidecars.
 
