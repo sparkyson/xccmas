@@ -274,3 +274,55 @@ dialog h2{color:#124735}
 @media(max-width:1100px){.workspace{grid-template-columns:225px minmax(0,1fr)}}
 @media(max-width:900px){.workspace{grid-template-columns:205px minmax(0,1fr)}}
 @media(max-width:800px){.workspace{grid-template-columns:minmax(0,1fr)}.inspector{width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 100px)}}
+
+/* Keep portrait photos whole in the memory card, map pins, and collection strip. */
+.inspector .hero-photo{height:min(42dvh,360px);max-height:min(42dvh,360px);object-fit:contain;background:#e6decb}
+.photo-card .photo,.pin .photo{object-fit:contain;background:#e6decb}
+
+.inspector-tags summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;margin:0;min-height:36px}
+.inspector-tags summary::-webkit-details-marker{display:none}
+.inspector-tags summary::after{content:'⌄';font:20px/1 system-ui,sans-serif;transition:transform .18s ease}
+.inspector-tags[open] summary{margin-bottom:10px}
+.inspector-tags[open] summary::after{transform:rotate(180deg)}
+.inspector-tags summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+@media(max-width:800px){
+  .topbar{height:64px;padding:0 10px;gap:8px}
+  .brand{font-size:21px;gap:6px;min-width:0}
+  .brand img{height:32px;width:24px;padding-right:6px}
+  .workspace{height:calc(100dvh - 64px);min-height:500px;grid-template-columns:minmax(0,1fr)}
+  .sidebar{top:64px;width:min(290px,86vw);padding:20px 17px 16px;gap:15px}
+  .search-wrap{top:72px;left:10px;right:10px;height:42px;padding:0 12px}
+  .map-location{top:126px;left:12px;max-width:calc(100% - 142px);padding:7px 9px;gap:6px}
+  .map-location>div{display:none}
+  .map-location button{font-size:11px;white-space:nowrap}
+  .map-mode-toggle{top:126px;left:auto;right:12px}
+  .map-mobile-filter{top:176px;left:12px;padding:7px 10px}
+  .gallery{height:145px;padding:10px 12px}
+  .gallery-header h2{font-size:19px}
+  .photo-list{gap:8px}
+  .photo-card{flex-basis:108px;padding:4px}
+  .photo-card .photo{height:78px}
+  .inspector{width:min(440px,calc(100vw - 20px));max-height:calc(100dvh - 84px);padding:16px;border-radius:12px}
+  .inspector .hero-photo{height:min(36dvh,300px);max-height:min(36dvh,300px)}
+  .location-row{font-size:11px;margin:10px 0 7px}
+  .photo-date{font-size:10px}
+  .caption{font-size:12px;line-height:1.5;margin:10px 0 12px}
+  .inspector-progress{margin:9px 0;font-size:9px}
+  .close-inspector{min-width:40px;min-height:40px;text-align:center}
+  .map-controls{right:12px;bottom:26px}
+  .map-legend{left:12px;bottom:18px}
+}
+@media(max-width:420px){
+  .brand{font-size:19px;gap:5px}
+  .brand img{height:29px;width:21px;padding-right:5px}
+  .topnav{gap:0}
+  .topnav .nav-item{padding:0 6px}
+  .topbar .avatar{width:30px;height:30px}
+  .gallery{height:132px}
+  .photo-card{flex-basis:96px}
+  .photo-card .photo{height:68px}
+  .map-mode-toggle button{padding:7px 8px;font-size:10px}
+  .map-mobile-filter{top:169px}
+}
+.inspector-tags summary.eyebrow{margin-bottom:0}
+.pin.photo-pin{z-index:6}

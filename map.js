@@ -311,15 +311,36 @@ export class AtlasMap {
       else unfoundGroups.push({point:{...point},photos:[photo],matched:matchingIds.has(photo.id)});
     }}
     const visiblePhotos=close?this.allPhotos.filter(photo=>!this.found.has(photo.id)&&photo.lat!==null).map(photo=>({photo,point:screenPoint(photo)})).filter(item=>withinView(item.point)):[];
-    document.getElementById('map-count').textContent=close?'Click a photo to uncover it':'Zoom in to see photos';
+    const photoGroups=[];
+    for(const item of visiblePhotos){
+      let group=photoGroups.find(candidate=>candidate.items.some(other=>Math.hypot(other.point.x-item.point.x,other.point.y-item.point.y)<62));
+      if(!group){group={items:[]};photoGroups.push(group);}
+      group.items.push(item);
+    }
+    for(const group of photoGroups){
+      const {items}=group;
+      const center={x:items.reduce((sum,item)=>sum+item.point.x,0)/items.length,y:items.reduce((sum,item)=>sum+item.point.y,0)/items.length};
+      const overlapsStar=starGroups.some(star=>Math.hypot(star.point.x-center.x,star.point.y-center.y)<58);
+      if(items.length===1&&!overlapsStar)continue;
+      items.sort((a,b)=>a.photo.id.localeCompare(b.photo.id));
+      const radius=items.length===1?52:Math.min(86,48+items.length*7);
+      let hash=2166136261;
+      for(const char of items[0].photo.id)hash=Math.imul(hash^char.charCodeAt(0),16777619)>>>0;
+      const startAngle=(hash/0xffffffff)*Math.PI*2;
+      items.forEach((item,index)=>{
+        const angle=startAngle+(Math.PI*2*index/items.length);
+        item.offset={x:center.x+Math.cos(angle)*radius-item.point.x,y:center.y+Math.sin(angle)*radius-item.point.y};
+      });
+    }
+    document.getElementById('map-count').textContent=close?'Click a photo to uncover it':'Click a marker to open a memory';
     const targets=new Map();
     for(const group of starGroups){const key='star:'+group.locations.sort().join('|');targets.set(key,{photo:group.photos[0],point:group.point,type:group.photos.length>1?'cluster':'star',count:group.photos.length,photos:group.photos});}
     for(const group of unfoundGroups){const photo=group.photos[0],key='unfound:'+group.photos.map(item=>item.id).sort().join('|');targets.set(key,{photo,point:group.point,type:group.photos.length>1?'unfound-cluster':'unfound',count:group.photos.length,photos:group.photos,matched:group.matched});}
-    for(const {photo,point} of visiblePhotos)targets.set('photo:'+photo.id,{photo,point,type:'photo'});
+    for(const {photo,point,offset} of visiblePhotos)targets.set('photo:'+photo.id,{photo,point,offset,type:'photo'});
     for(const [key,entry] of this.pinNodes){if(!targets.has(key)){entry.button.remove();this.pinNodes.delete(key);}}
-    for(const [key,{photo,point,type,count,photos,matched}] of targets){
+    for(const [key,{photo,point,offset,type,count,photos,matched}] of targets){
       let entry=this.pinNodes.get(key);
-      if(!entry||entry.photo!==photo||entry.type!==type){entry?.button.remove();const button=document.createElement('button');button.type='button';button.addEventListener('pointerdown',event=>event.stopPropagation());button.onclick=event=>{event.stopPropagation();if(type==='unfound-cluster'){this.expandLocationCluster(photos);return;}if(type==='unfound'){this.focusToDiscovery(photo);Promise.resolve(this.onDiscover?.([photo])).then(()=>this.onSelect(photo.id)).catch(()=>{});return;}if(type==='photo'&&!this.found.has(photo.id)){Promise.resolve(this.onDiscover?.([photo])).then(()=>this.onSelect(photo.id)).catch(()=>{});return;}this.onSelect(photo.id);};this.pins.append(button);entry={button,photo,type};this.pinNodes.set(key,entry);}
+      if(!entry||entry.photo!==photo||entry.type!==type){entry?.button.remove();const button=document.createElement('button');button.type='button';button.addEventListener('pointerdown',event=>event.stopPropagation());button.onclick=event=>{event.stopPropagation();if((type==='unfound-cluster'||type==='unfound'||type==='photo')&&!this.found.has(photo.id)){Promise.resolve(this.onDiscover?.([photo])).then(()=>this.onSelect(photo.id)).catch(()=>{});return;}this.onSelect(photo.id);};this.pins.append(button);entry={button,photo,type};this.pinNodes.set(key,entry);}
       const button=entry.button;
       const foundPin=type==='star'||type==='cluster',unfoundPin=type==='unfound'||type==='unfound-cluster';
       button.className=foundPin?'pin location-star'+(type==='cluster'?' clustered-star':''):type==='unfound-cluster'?'pin unfound-location clustered-unfound'+(matched?' search-result':''):type==='unfound'?'pin unfound-location'+(matched?' search-result':''):type==='photo'?'pin photo-pin'+(matchingIds.has(photo.id)?' search-result':'')+(photo.id===this.selected?' selected':''):'pin';
@@ -327,8 +348,8 @@ export class AtlasMap {
       if(type==='star'||type==='cluster')button.innerHTML=`<span aria-hidden="true">★</span>${type==='cluster'?`<small aria-hidden="true">${count}</small>`:''}`;
       else if(unfoundPin)button.innerHTML=count>1?`<span aria-hidden="true">✦</span><small aria-hidden="true">${count}</small>`:'<span aria-hidden="true">✦</span>';
       else button.innerHTML=`<span class="pin-image">${this.photoMarkup(photo)}</span><span class="pin-dot"></span>`;
-      button.style.left=point.globe?point.x+'px':project(photo.lat,photo.lng).x+'px';
-      button.style.top=point.globe?point.y+'px':project(photo.lat,photo.lng).y+'px';
+      button.style.left=point.globe?point.x+(offset?.x||0)+'px':project(photo.lat,photo.lng).x+(offset?.x||0)/this.scale+'px';
+      button.style.top=point.globe?point.y+(offset?.y||0)+'px':project(photo.lat,photo.lng).y+(offset?.y||0)/this.scale+'px';
       button.style.transform=point.globe?'translate(-50%,-50%)':`translate(-50%,-${type==='photo'?'100%':'50%'}) scale(${1/this.scale})`;
     }
   }
