@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-06-11_2026-06-11_IMG_8943.HEIC",
+  "kind": "image",
+  "keywords": [
+    "person",
+    "backpack",
+    "path",
+    "wildflowers",
+    "blue sky",
+    "green bushes",
+    "red poppy",
+    "touching plant"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Strada Crinului 173"
+  ]
+}

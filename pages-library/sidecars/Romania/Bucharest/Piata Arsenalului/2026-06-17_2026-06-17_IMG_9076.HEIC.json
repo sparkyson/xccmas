@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-06-17_2026-06-17_IMG_9076.HEIC",
+  "kind": "image",
+  "keywords": [
+    "two people kissing",
+    "large paper flowers",
+    "shopping mall",
+    "glass storefront",
+    "curly hair",
+    "short hair",
+    "orange centers",
+    "white petals"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Piata Arsenalului"
+  ]
+}

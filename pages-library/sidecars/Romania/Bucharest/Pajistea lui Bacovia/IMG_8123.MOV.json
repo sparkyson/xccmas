@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "IMG_8123.MOV",
+  "kind": "movie",
+  "keywords": [
+    "person",
+    "snow",
+    "path",
+    "trees",
+    "light",
+    "sitting",
+    "sliding",
+    "night"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Pajistea lui Bacovia"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-11-16_2026-11-16_IMG_0875.HEIC",
+  "kind": "image",
+  "keywords": [
+    "man",
+    "woman",
+    "building",
+    "signage",
+    "coat",
+    "beanie",
+    "umbrella",
+    "street"
+  ],
+  "contextKeywords": [
+    "Estonia",
+    "Tallinn",
+    "Rannamäe tee"
+  ]
+}

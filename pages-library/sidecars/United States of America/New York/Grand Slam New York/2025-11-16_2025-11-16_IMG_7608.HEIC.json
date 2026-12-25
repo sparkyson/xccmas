@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2025-11-16_2025-11-16_IMG_7608.HEIC",
+  "kind": "image",
+  "keywords": [
+    "two people",
+    "central perk",
+    "coca-cola",
+    "times square",
+    "american flag",
+    "billboards",
+    "yellow jacket",
+    "purple lighting"
+  ],
+  "contextKeywords": [
+    "United States of America",
+    "New York",
+    "Grand Slam New York"
+  ]
+}

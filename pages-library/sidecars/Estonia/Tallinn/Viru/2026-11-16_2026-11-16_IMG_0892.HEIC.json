@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-11-16_2026-11-16_IMG_0892.HEIC",
+  "kind": "image",
+  "keywords": [
+    "man",
+    "woman",
+    "beanie",
+    "gloves",
+    "earmuffs",
+    "neon cat",
+    "night",
+    "park"
+  ],
+  "contextKeywords": [
+    "Estonia",
+    "Tallinn",
+    "Viru"
+  ]
+}

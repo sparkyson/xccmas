@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-07-15_2026-07-15_IMG_9261.HEIC",
+  "kind": "image",
+  "keywords": [
+    "silhouette",
+    "curly hair",
+    "car",
+    "trees",
+    "building",
+    "street",
+    "light",
+    "hand"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Rocin"
+  ]
+}

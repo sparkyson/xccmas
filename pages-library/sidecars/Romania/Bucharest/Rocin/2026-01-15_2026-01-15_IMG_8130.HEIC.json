@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-01-15_2026-01-15_IMG_8130.HEIC",
+  "kind": "image",
+  "keywords": [
+    "man",
+    "woman",
+    "hoodie",
+    "striped sweater",
+    "table",
+    "chair",
+    "window",
+    "tv"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Rocin"
+  ]
+}

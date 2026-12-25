@@ -183,7 +183,7 @@ function installLibrary(vault) {
 }
 async function unlockLibrary(){return libraryAction(async()=>{
   const password=$('#password').value;if(!password)throw new Error('Enter your master password.');
-  const base='private-library/';
+  const base='pages-library/';
   const read=async(path,json=false)=>{const response=await fetch(base+path,{cache:'no-store'});if(!response.ok)throw new Error(`Could not load ${path} (${response.status}).`);return json?response.json():response.arrayBuffer();};
   const envelope=await read('index.encrypted.json',true);
   const vault=await openVault(envelope,password,name=>read('media/'+name));

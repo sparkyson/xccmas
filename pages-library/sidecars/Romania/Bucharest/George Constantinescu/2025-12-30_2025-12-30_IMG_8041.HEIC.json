@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2025-12-30_2025-12-30_IMG_8041.HEIC",
+  "kind": "image",
+  "keywords": [
+    "two people",
+    "kissing",
+    "curly hair",
+    "ear piercing",
+    "brown fabric",
+    "window",
+    "city view",
+    "close-up"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "George Constantinescu"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-03-04_2026-03-04_IMG_8446.HEIC",
+  "kind": "image",
+  "keywords": [
+    "two people",
+    "smiling",
+    "making hand signs",
+    "outdoors",
+    "trees",
+    "sky",
+    "clothing",
+    "headphones"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Arcul de Triumf"
+  ]
+}

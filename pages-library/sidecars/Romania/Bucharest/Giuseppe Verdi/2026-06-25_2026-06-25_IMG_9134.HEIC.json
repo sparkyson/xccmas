@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-06-25_2026-06-25_IMG_9134.HEIC",
+  "kind": "image",
+  "keywords": [
+    "man",
+    "child",
+    "salad",
+    "tofu",
+    "fork",
+    "glass",
+    "hot sauce",
+    "balcony"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Giuseppe Verdi"
+  ]
+}

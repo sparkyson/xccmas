@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-01-21_2026-01-21_IMG_8236.HEIC",
+  "kind": "image",
+  "keywords": [
+    "reflection",
+    "window",
+    "blinds",
+    "person",
+    "phone",
+    "desk",
+    "plant",
+    "mirror"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Rocin"
+  ]
+}

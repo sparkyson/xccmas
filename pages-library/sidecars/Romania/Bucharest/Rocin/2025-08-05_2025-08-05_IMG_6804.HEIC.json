@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2025-08-05_2025-08-05_IMG_6804.HEIC",
+  "kind": "image",
+  "keywords": [
+    "people",
+    "table",
+    "jenga",
+    "snacks",
+    "water bottle",
+    "office",
+    "chairs",
+    "plant"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Rocin"
+  ]
+}

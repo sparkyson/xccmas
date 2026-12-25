@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-04-06_2026-04-06_IMG_8520.HEIC",
+  "kind": "image",
+  "keywords": [
+    "hand",
+    "sun",
+    "sky",
+    "landscape",
+    "fingers",
+    "silhouette",
+    "orange",
+    "dusk"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "str.Craitelor"
+  ]
+}

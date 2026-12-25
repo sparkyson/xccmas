@@ -26,6 +26,20 @@ ruby tools/package_private_library.rb --source local-photos --destination privat
 
 Exact GPS coordinates are read from EXIF or movie metadata and written into the encrypted index, not the sidecars. Display folder names come from the existing country/city/location folder structure.
 
+## Prepare the GitHub Pages library
+
+The full `private-library/` stays local and is ignored by Git. GitHub Pages has a 1 GB published-site limit, and GitHub rejects individual Git files over 100 MiB, so the full library cannot be published directly.
+
+Create a Pages-ready copy from the encrypted package:
+
+```sh
+ruby tools/prepare_pages_library.rb private-library pages-library
+```
+
+The script asks for the master password, removes encrypted full-resolution photo originals that the browser game does not use, and splits any remaining encrypted media file larger than 80 MiB into parts. It re-encrypts the index so the game can reassemble those parts before decrypting them. It keeps the movie files and plaintext sidecars. The script refuses to publish a library larger than 900 MiB, leaving room under the Pages limit for the website itself.
+
+Review `pages-library/`, then add and push it with the site. Keep `private-library/` local. Sidecars are plaintext and publicly readable from the published site; exact GPS remains in the encrypted index.
+
 ## Run the game
 
 Browsers cannot fetch files from a local folder when a page is opened as `file://`. Serve this project on loopback:
@@ -34,7 +48,7 @@ Browsers cannot fetch files from a local folder when a page is opened as `file:/
 python3 -m http.server 4173 --bind 127.0.0.1
 ```
 
-Open <http://127.0.0.1:4173>. Enter the master password to decrypt the index. The game then reads the sidecars and requests encrypted media from `private-library/` as clues are searched and locations are uncovered. Images are decrypted in memory only when their locations are found. Movies use an encrypted frame as the map/collection preview; the encrypted movie can be loaded for playback in the photo detail view.
+Open <http://127.0.0.1:4173>. Enter the master password to decrypt the index. The game reads the sidecars and requests encrypted media from `pages-library/` as clues are searched and locations are uncovered. Images are decrypted in memory only when their locations are found. Movies use an encrypted frame as the map/collection preview; the encrypted movie can be loaded for playback in the photo detail view.
 
 The password and decryption key are never written to cookies or local storage. A small cookie stores only a library ID and compact found-photo/found-location bitsets. Reloading always returns to the password screen; after unlocking, previous discoveries are restored.
 

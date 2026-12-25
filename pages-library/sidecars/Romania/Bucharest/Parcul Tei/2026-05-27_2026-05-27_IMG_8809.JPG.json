@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-05-27_2026-05-27_IMG_8809.JPG",
+  "kind": "image",
+  "keywords": [
+    "trees",
+    "path",
+    "water",
+    "people",
+    "lamp",
+    "grass",
+    "bridge",
+    "shadows"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Parcul Tei"
+  ]
+}

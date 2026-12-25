@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-05-27_2026-05-27_IMG_8798.HEIC",
+  "kind": "image",
+  "keywords": [
+    "feet",
+    "water",
+    "jeans",
+    "wet",
+    "calm",
+    "ripple",
+    "sunlight",
+    "outdoor"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Parcul Tei"
+  ]
+}

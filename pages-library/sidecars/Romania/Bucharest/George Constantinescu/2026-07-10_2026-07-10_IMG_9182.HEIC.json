@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-07-10_2026-07-10_IMG_9182.HEIC",
+  "kind": "image",
+  "keywords": [
+    "yellow rain poncho",
+    "smiling person",
+    "watch",
+    "bracelet",
+    "blue jeans",
+    "urban balcony",
+    "glass building",
+    "white wall"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "George Constantinescu"
+  ]
+}

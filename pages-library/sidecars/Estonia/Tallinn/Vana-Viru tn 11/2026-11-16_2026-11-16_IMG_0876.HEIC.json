@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-11-16_2026-11-16_IMG_0876.HEIC",
+  "kind": "image",
+  "keywords": [
+    "barber chairs",
+    "shelves",
+    "mirror",
+    "bull head",
+    "rifles",
+    "lighting",
+    "countertop",
+    "tiger print cape"
+  ],
+  "contextKeywords": [
+    "Estonia",
+    "Tallinn",
+    "Vana-Viru tn 11"
+  ]
+}

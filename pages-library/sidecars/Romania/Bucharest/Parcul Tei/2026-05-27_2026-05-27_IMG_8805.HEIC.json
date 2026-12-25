@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-05-27_2026-05-27_IMG_8805.HEIC",
+  "kind": "image",
+  "keywords": [
+    "two people",
+    "smiling",
+    "head resting",
+    "black shirts",
+    "trees",
+    "sunlight",
+    "close-up",
+    "outdoors"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Parcul Tei"
+  ]
+}

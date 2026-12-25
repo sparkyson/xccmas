@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2025-11-16_2025-11-16_IMG_7629.HEIC",
+  "kind": "image",
+  "keywords": [
+    "two people",
+    "window",
+    "city skyline",
+    "clouds",
+    "clothing",
+    "heads close",
+    "mirror reflection",
+    "urban view"
+  ],
+  "contextKeywords": [
+    "United States of America",
+    "New York",
+    "20 W 34th St"
+  ]
+}

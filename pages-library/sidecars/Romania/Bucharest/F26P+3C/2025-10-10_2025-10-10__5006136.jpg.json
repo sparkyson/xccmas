@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2025-10-10_2025-10-10__5006136.jpg",
+  "kind": "image",
+  "keywords": [
+    "shadows",
+    "grass",
+    "path",
+    "flowers",
+    "sunlight",
+    "silhouette",
+    "two people",
+    "ground"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "F26P+3C"
+  ]
+}

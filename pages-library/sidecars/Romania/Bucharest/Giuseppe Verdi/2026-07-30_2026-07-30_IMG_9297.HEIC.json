@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-07-30_2026-07-30_IMG_9297.HEIC",
+  "kind": "image",
+  "keywords": [
+    "two people",
+    "mirror",
+    "phone",
+    "striped shirt",
+    "jeans",
+    "black shirt",
+    "watch",
+    "hand gesture"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Giuseppe Verdi"
+  ]
+}

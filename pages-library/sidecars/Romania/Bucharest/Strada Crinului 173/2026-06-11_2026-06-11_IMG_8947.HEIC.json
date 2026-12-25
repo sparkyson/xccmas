@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-06-11_2026-06-11_IMG_8947.HEIC",
+  "kind": "image",
+  "keywords": [
+    "two people",
+    "smiling",
+    "flowers in hair",
+    "backpacks",
+    "water surface",
+    "trees",
+    "sky",
+    "bottle"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Strada Crinului 173"
+  ]
+}

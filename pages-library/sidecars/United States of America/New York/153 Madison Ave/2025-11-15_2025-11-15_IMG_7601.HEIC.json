@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2025-11-15_2025-11-15_IMG_7601.HEIC",
+  "kind": "image",
+  "keywords": [
+    "two people",
+    "heads close",
+    "metal shutter",
+    "building entrance",
+    "nighttime",
+    "smiling",
+    "earring",
+    "beard"
+  ],
+  "contextKeywords": [
+    "United States of America",
+    "New York",
+    "153 Madison Ave"
+  ]
+}

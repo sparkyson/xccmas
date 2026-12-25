@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2025-12-30_2025-12-30_IMG_8038.HEIC",
+  "kind": "image",
+  "keywords": [
+    "two people",
+    "curly hair",
+    "brown fabric",
+    "window",
+    "urban view",
+    "close proximity",
+    "side profile",
+    "sunlight"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "George Constantinescu"
+  ]
+}

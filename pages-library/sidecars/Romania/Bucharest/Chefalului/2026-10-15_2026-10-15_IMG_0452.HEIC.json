@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-10-15_2026-10-15_IMG_0452.HEIC",
+  "kind": "image",
+  "keywords": [
+    "pumpkin",
+    "light",
+    "table",
+    "glass",
+    "pen",
+    "curtains",
+    "sofa",
+    "window"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Chefalului"
+  ]
+}

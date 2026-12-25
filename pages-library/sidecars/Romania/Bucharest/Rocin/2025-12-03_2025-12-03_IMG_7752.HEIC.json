@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2025-12-03_2025-12-03_IMG_7752.HEIC",
+  "kind": "image",
+  "keywords": [
+    "two people",
+    "laptops",
+    "phone",
+    "starry wall",
+    "projector",
+    "whiteboard",
+    "table",
+    "hand gesture"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Rocin"
+  ]
+}

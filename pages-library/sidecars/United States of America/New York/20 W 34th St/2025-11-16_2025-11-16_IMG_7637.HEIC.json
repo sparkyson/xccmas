@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2025-11-16_2025-11-16_IMG_7637.HEIC",
+  "kind": "image",
+  "keywords": [
+    "two people",
+    "christmas wreath",
+    "red and gold ornaments",
+    "black and yellow jacket",
+    "blue jeans",
+    "white sneakers",
+    "brick pavement",
+    "glass structure"
+  ],
+  "contextKeywords": [
+    "United States of America",
+    "New York",
+    "20 W 34th St"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-02-05_2026-02-05_IMG_8306.HEIC",
+  "kind": "image",
+  "keywords": [
+    "man",
+    "green hoodie",
+    "beaded bracelet",
+    "airplane seat",
+    "hand gesture",
+    "underwear",
+    "in-flight",
+    "camera selfie"
+  ],
+  "contextKeywords": [
+    "United States of America",
+    "New York",
+    "John F. Kennedy International Airport"
+  ]
+}

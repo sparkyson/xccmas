@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-02-16_2026-02-16_IMG_8395.HEIC",
+  "kind": "image",
+  "keywords": [
+    "markers",
+    "leaf",
+    "ground",
+    "date",
+    "pencil",
+    "color",
+    "drawing",
+    "stone"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Promenada Lacul Morii"
+  ]
+}

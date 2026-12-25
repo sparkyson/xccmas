@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2025-10-10_2025-10-10__5006112.jpg",
+  "kind": "image",
+  "keywords": [
+    "person",
+    "tree branch",
+    "jeans",
+    "maroon shirt",
+    "green leaves",
+    "outdoor",
+    "peeking",
+    "hand holding"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "F26P+3C"
+  ]
+}

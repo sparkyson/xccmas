@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-04-24_2026-04-24_IMG_8644.HEIC",
+  "kind": "image",
+  "keywords": [
+    "two people",
+    "coca-cola can",
+    "smartphone",
+    "sunglasses",
+    "trees",
+    "water",
+    "boats",
+    "smiling"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Calea Crângași 38"
+  ]
+}

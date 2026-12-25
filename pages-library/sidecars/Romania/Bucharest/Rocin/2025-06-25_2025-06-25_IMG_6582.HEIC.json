@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2025-06-25_2025-06-25_IMG_6582.HEIC",
+  "kind": "image",
+  "keywords": [
+    "two women",
+    "smiling",
+    "holding plates",
+    "pizza",
+    "glasses",
+    "jeans",
+    "window",
+    "indoor"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Rocin"
+  ]
+}

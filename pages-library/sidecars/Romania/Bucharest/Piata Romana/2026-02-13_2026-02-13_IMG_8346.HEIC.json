@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-02-13_2026-02-13_IMG_8346.HEIC",
+  "kind": "image",
+  "keywords": [
+    "two people kissing",
+    "christmas tree",
+    "lights",
+    "red ornaments",
+    "fur collar",
+    "green jacket",
+    "close-up",
+    "top-down view"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Piata Romana"
+  ]
+}

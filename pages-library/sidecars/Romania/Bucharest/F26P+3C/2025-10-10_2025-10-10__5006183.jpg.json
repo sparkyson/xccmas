@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2025-10-10_2025-10-10__5006183.jpg",
+  "kind": "image",
+  "keywords": [
+    "silhouette",
+    "head back",
+    "sunlight",
+    "water",
+    "clouds",
+    "backpack",
+    "hair bun",
+    "profile"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "F26P+3C"
+  ]
+}

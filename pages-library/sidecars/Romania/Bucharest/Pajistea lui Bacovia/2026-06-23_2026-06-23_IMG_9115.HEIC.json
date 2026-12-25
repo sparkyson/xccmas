@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-06-23_2026-06-23_IMG_9115.HEIC",
+  "kind": "image",
+  "keywords": [
+    "two people",
+    "wooden dock",
+    "water surface",
+    "reflected lights",
+    "smiling faces",
+    "dark t-shirt",
+    "gray beard",
+    "night sky"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Pajistea lui Bacovia"
+  ]
+}

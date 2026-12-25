@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-09-09_2026-09-09_IMG_0198.HEIC",
+  "kind": "image",
+  "keywords": [
+    "person",
+    "bicycle",
+    "path",
+    "statue",
+    "trees",
+    "sky",
+    "wall",
+    "flowers"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "F39M+4RF"
+  ]
+}

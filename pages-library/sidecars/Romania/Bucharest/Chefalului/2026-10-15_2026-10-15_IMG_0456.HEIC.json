@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-10-15_2026-10-15_IMG_0456.HEIC",
+  "kind": "image",
+  "keywords": [
+    "jack-o-lantern",
+    "person",
+    "striped sweater",
+    "smiling",
+    "head",
+    "hand",
+    "dark room",
+    "light"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Chefalului"
+  ]
+}

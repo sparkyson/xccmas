@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-01-23_2026-01-23_IMG_8245.HEIC",
+  "kind": "image",
+  "keywords": [
+    "two people",
+    "smiling",
+    "green jacket",
+    "plate",
+    "tomatoes",
+    "food",
+    "window",
+    "car"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Piata Buzesti"
+  ]
+}

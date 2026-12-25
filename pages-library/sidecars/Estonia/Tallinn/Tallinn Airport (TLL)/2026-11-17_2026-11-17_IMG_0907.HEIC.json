@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-11-17_2026-11-17_IMG_0907.HEIC",
+  "kind": "image",
+  "keywords": [
+    "two people",
+    "green hoodie",
+    "shopping basket",
+    "store shelves",
+    "smiling",
+    "curly hair",
+    "wooden floor",
+    "product items"
+  ],
+  "contextKeywords": [
+    "Estonia",
+    "Tallinn",
+    "Tallinn Airport (TLL)"
+  ]
+}

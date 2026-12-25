@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-07-10_2026-07-10_IMG_9179.HEIC",
+  "kind": "image",
+  "keywords": [
+    "yellow raincoat",
+    "smiling person",
+    "hood",
+    "modern building",
+    "metal pole",
+    "glass wall",
+    "black railing",
+    "watch"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "George Constantinescu"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2025-11-15_2025-11-15_IMG_7607.HEIC",
+  "kind": "image",
+  "keywords": [
+    "striped sweater",
+    "closed eyes",
+    "hand holding object",
+    "marble counter",
+    "curly hair",
+    "small wooden piece",
+    "indoor lighting",
+    "smiling face"
+  ],
+  "contextKeywords": [
+    "United States of America",
+    "New York",
+    "135 E 37th St Main Level"
+  ]
+}

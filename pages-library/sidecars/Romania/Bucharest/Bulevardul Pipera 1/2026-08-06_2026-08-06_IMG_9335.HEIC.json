@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-08-06_2026-08-06_IMG_9335.HEIC",
+  "kind": "image",
+  "keywords": [
+    "man",
+    "woman",
+    "wine bottle",
+    "curtains",
+    "wood floor",
+    "t-shirt",
+    "smiling",
+    "holding"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Bulevardul Pipera 1"
+  ]
+}

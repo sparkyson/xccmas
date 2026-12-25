@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-05-27_2026-05-27_IMG_8811.HEIC",
+  "kind": "image",
+  "keywords": [
+    "two people",
+    "lying down",
+    "water",
+    "sunlight",
+    "hair",
+    "shirt",
+    "shoes",
+    "hand"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Parcul Tei"
+  ]
+}

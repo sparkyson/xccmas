@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2025-11-16_2025-11-16_IMG_7610.HEIC",
+  "kind": "image",
+  "keywords": [
+    "two people",
+    "kissing",
+    "yellow jacket",
+    "bright lights",
+    "billboards",
+    "times square",
+    "coca-cola",
+    "wicked"
+  ],
+  "contextKeywords": [
+    "United States of America",
+    "New York",
+    "Grand Slam New York"
+  ]
+}

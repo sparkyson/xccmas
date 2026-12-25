@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2025-11-13_2025-11-13_IMG_7593.HEIC",
+  "kind": "image",
+  "keywords": [
+    "chalk drawing",
+    "avocado characters",
+    "granite surface",
+    "holding hands",
+    "yellow hat",
+    "green outlines",
+    "blue limbs",
+    "orange belly"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Rocin"
+  ]
+}

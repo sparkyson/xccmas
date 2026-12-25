@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "IMG_7709.MOV",
+  "kind": "movie",
+  "keywords": [
+    "man",
+    "woman",
+    "chocolate",
+    "airpods",
+    "qr code",
+    "booth",
+    "counter",
+    "wine glass"
+  ],
+  "contextKeywords": [
+    "United States of America",
+    "San Diego",
+    "17550 Bernardo Oaks Dr"
+  ]
+}

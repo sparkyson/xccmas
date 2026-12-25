@@ -118,7 +118,17 @@ async function openVault(envelope,password,readBytes) {
     if (urls.has(name)) return urls.get(name);
     const entry = index.media[name];
     if (!entry || !vaultName.test(name)) throw new Error('The encrypted index references a missing media item.');
-    const bytes = await readBytes(name);
+    let bytes;
+    if (entry.parts !== undefined) {
+      if (!Array.isArray(entry.parts) || entry.parts.length < 2 || entry.parts.length > 32 || !entry.parts.every((part,index) => typeof part === 'string' && part === `${name}.part-${String(index + 1).padStart(3,'0')}`)) {
+        throw new Error('The encrypted index contains invalid split media references.');
+      }
+      const chunks = await Promise.all(entry.parts.map(part => readBytes(part)));
+      const total = chunks.reduce((size,chunk) => size + chunk.byteLength,0);
+      bytes = new Uint8Array(total);
+      let offset = 0;
+      for (const chunk of chunks) { bytes.set(new Uint8Array(chunk),offset); offset += chunk.byteLength; }
+    } else bytes = await readBytes(name);
     let plain;
     try { plain = await crypto.subtle.decrypt({name:'AES-GCM',iv:decodeBytes(entry.iv)},key,bytes); }
     catch (error) { if (error.name === 'OperationError') throw new Error('An encrypted media file does not match this index.'); throw error; }
@@ -646,7 +656,7 @@ function installLibrary(vault) {
 }
 async function unlockLibrary(){return libraryAction(async()=>{
   const password=$('#password').value;if(!password)throw new Error('Enter your master password.');
-  const base='private-library/';
+  const base='pages-library/';
   const read=async(path,json=false)=>{const response=await fetch(base+path,{cache:'no-store'});if(!response.ok)throw new Error(`Could not load ${path} (${response.status}).`);return json?response.json():response.arrayBuffer();};
   const envelope=await read('index.encrypted.json',true);
   const vault=await openVault(envelope,password,name=>read('media/'+name));

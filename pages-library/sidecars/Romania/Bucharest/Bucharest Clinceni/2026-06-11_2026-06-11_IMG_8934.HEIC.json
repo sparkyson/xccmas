@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-06-11_2026-06-11_IMG_8934.HEIC",
+  "kind": "image",
+  "keywords": [
+    "two people",
+    "lying down",
+    "grass",
+    "trees",
+    "flower",
+    "smiling",
+    "dark shirt",
+    "sunlight"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Bucharest Clinceni"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-02-16_2026-02-16_IMG_8397.HEIC",
+  "kind": "image",
+  "keywords": [
+    "two people",
+    "smiling",
+    "staircase",
+    "jacket",
+    "markers",
+    "leaf drawing",
+    "fur collar",
+    "green hoodie"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Promenada Lacul Morii"
+  ]
+}

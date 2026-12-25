@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-11-16_2026-11-16_IMG_0881.HEIC",
+  "kind": "image",
+  "keywords": [
+    "two people",
+    "winter clothing",
+    "town square",
+    "old buildings",
+    "smiling",
+    "headphones",
+    "street",
+    "bicycle"
+  ],
+  "contextKeywords": [
+    "Estonia",
+    "Tallinn",
+    "Vana turg 6"
+  ]
+}

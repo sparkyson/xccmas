@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-10-09_2026-10-09_IMG_0396.HEIC",
+  "kind": "image",
+  "keywords": [
+    "shoes",
+    "jeans",
+    "glasses",
+    "ashtray",
+    "plant",
+    "umbrella",
+    "step",
+    "drink"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Giuseppe Verdi"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-11-03_2026-11-03_IMG_0800.JPG",
+  "kind": "image",
+  "keywords": [
+    "two people",
+    "smiling",
+    "making gesture",
+    "beard",
+    "black shirts",
+    "doorway",
+    "reflection",
+    "close-up"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Bd. Ceahlau"
+  ]
+}

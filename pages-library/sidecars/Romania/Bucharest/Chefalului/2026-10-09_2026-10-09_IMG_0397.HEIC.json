@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-10-09_2026-10-09_IMG_0397.HEIC",
+  "kind": "image",
+  "keywords": [
+    "man",
+    "woman",
+    "towel",
+    "headscarf",
+    "bathroom",
+    "mirror",
+    "smiling",
+    "hugging"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Chefalului"
+  ]
+}

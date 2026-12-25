@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-07-15_2026-07-15_IMG_9257.HEIC",
+  "kind": "image",
+  "keywords": [
+    "two people",
+    "upside down",
+    "orange shirt",
+    "curly hair",
+    "green leaves",
+    "wire fence",
+    "earbud",
+    "bracelet"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Rocin"
+  ]
+}

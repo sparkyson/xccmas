@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-04-16_2026-04-16_IMG_8630.HEIC",
+  "kind": "image",
+  "keywords": [
+    "two people",
+    "sunrise",
+    "water",
+    "trees",
+    "bridge",
+    "building",
+    "smiling",
+    "close-up"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Muzeul Aviatiei"
+  ]
+}

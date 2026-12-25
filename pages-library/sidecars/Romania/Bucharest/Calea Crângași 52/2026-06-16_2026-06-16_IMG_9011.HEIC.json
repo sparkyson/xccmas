@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-06-16_2026-06-16_IMG_9011.HEIC",
+  "kind": "image",
+  "keywords": [
+    "sunflower",
+    "two people",
+    "lying down",
+    "smiling",
+    "hands",
+    "earrings",
+    "t-shirt",
+    "concrete floor"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Calea Crângași 52"
+  ]
+}

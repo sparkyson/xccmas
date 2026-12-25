@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2025-10-09_2025-10-09_2025-10-09.jpg",
+  "kind": "image",
+  "keywords": [
+    "people",
+    "signs",
+    "plants",
+    "hanging lights",
+    "floor",
+    "windows",
+    "standing",
+    "walking"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Str. Plopilor 45"
+  ]
+}

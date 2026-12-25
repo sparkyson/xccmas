@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-11-06_2026-11-06_IMG_0807.HEIC",
+  "kind": "image",
+  "keywords": [
+    "shoes",
+    "jeans",
+    "asphalt",
+    "sidewalk",
+    "walking",
+    "laces",
+    "pavement",
+    "legs"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Barbu Vacarescu"
+  ]
+}

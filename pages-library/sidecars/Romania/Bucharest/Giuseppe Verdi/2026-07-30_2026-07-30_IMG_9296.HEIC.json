@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-07-30_2026-07-30_IMG_9296.HEIC",
+  "kind": "image",
+  "keywords": [
+    "curly hair",
+    "striped shirt",
+    "watch",
+    "hand in hair",
+    "tilted head",
+    "indoor",
+    "wall",
+    "floor"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Giuseppe Verdi"
+  ]
+}

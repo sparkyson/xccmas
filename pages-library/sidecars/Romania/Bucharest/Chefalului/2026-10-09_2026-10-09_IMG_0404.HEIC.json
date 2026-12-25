@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-10-09_2026-10-09_IMG_0404.HEIC",
+  "kind": "image",
+  "keywords": [
+    "two people",
+    "brown cloth",
+    "orange cloth",
+    "hand on face",
+    "smiling",
+    "shower room",
+    "door",
+    "control panel"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Chefalului"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2026-06-11_2026-06-11_IMG_8928.HEIC",
+  "kind": "image",
+  "keywords": [
+    "window",
+    "reflection",
+    "phone",
+    "flag",
+    "grass",
+    "sign",
+    "bracelet",
+    "person"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Bucharest Clinceni"
+  ]
+}

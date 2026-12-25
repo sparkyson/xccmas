@@ -1,0 +1,20 @@
+{
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "file": "2025-11-12_2025-11-12_IMG_7576.JPG",
+  "kind": "image",
+  "keywords": [
+    "jenga",
+    "beer",
+    "lanyard",
+    "plaid shirt",
+    "office",
+    "table",
+    "plant",
+    "watch"
+  ],
+  "contextKeywords": [
+    "Romania",
+    "Bucharest",
+    "Rocin"
+  ]
+}
