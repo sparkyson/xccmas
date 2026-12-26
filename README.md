@@ -50,7 +50,7 @@ python3 -m http.server 4173 --bind 127.0.0.1
 
 Open <http://127.0.0.1:4173>. Enter the master password to decrypt the index. The game reads the sidecars and requests encrypted media from `pages-library/` as clues are searched and locations are uncovered. Images are decrypted in memory only when their locations are found. Movies use an encrypted frame as the map/collection preview; the encrypted movie can be loaded for playback in the photo detail view.
 
-The password and decryption key are never written to cookies or local storage. A small cookie stores only a library ID and compact found-photo/found-location bitsets. Reloading always returns to the password screen; after unlocking, previous discoveries are restored.
+By default, the password and decryption key are not written to cookies or local storage. To opt in to remembering the password in this browser, open the site with `?remember=1` and unlock the library. Reloading that URL will unlock automatically. The password is stored as plain text in this browser's local storage, so only use this on a device and browser profile you trust. Open the site with `?logout=1` to remove the saved password and return to the locked screen; the one-time `logout` parameter is removed from the address after it runs. A small cookie stores only a library ID and compact found-photo/found-location bitsets. After unlocking, previous discoveries are restored.
 
 ## Game files
 

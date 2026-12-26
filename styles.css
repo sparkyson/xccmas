@@ -355,3 +355,6 @@ dialog h2{color:#124735}
 }
 .inspector-tags summary.eyebrow{margin-bottom:0}
 .pin.photo-pin{z-index:6}
+.reset-collected{border:1px solid #c8ae6c;border-radius:5px;padding:6px 9px;color:#82352f;font-size:10px;font-weight:600;white-space:nowrap;}
+.reset-collected:hover{background:#f1dfd0}
+.reset-collected[hidden]{display:none}

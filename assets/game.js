@@ -658,7 +658,12 @@ function locationKey(photo){return photo.lat===null?`unplaced:${photo.id}`:`${ph
 function readCookie(){const item=document.cookie.split('; ').find(part=>part.startsWith('merry_progress='));return item?decodeURIComponent(item.slice('merry_progress='.length)):'';}
 function writeCookie(value){document.cookie=`merry_progress=${encodeURIComponent(value)}; Path=/; Max-Age=31536000; SameSite=Lax`;}
 const progressResetMarker='merry-xccmas-progress-reset-20261224';
+const rememberedPasswordKey='merry-xccmas-library-password';
+const urlParams=new URLSearchParams(location.search);
+const rememberPasswordRequested=urlParams.get('remember')==='1';
+const logoutRequested=urlParams.get('logout')==='1';
 let startWithFreshProgress=false;
+if(logoutRequested){try{localStorage.removeItem(rememberedPasswordKey);}catch{}urlParams.delete('logout');const cleanQuery=urlParams.toString();history.replaceState(null,'',location.pathname+(cleanQuery?`?${cleanQuery}`:'')+location.hash);}
 try{if(localStorage.getItem(progressResetMarker)!=='done'){writeCookie('');localStorage.setItem(progressResetMarker,'pending');}startWithFreshProgress=localStorage.getItem(progressResetMarker)==='pending';}catch{writeCookie('');startWithFreshProgress=true;}
 function packBits(values,ordered){const bytes=new Uint8Array(Math.ceil(ordered.length/8)),set=new Set(values);ordered.forEach((value,i)=>{if(set.has(value))bytes[i>>3]|=1<<(i&7);});return btoa(String.fromCharCode(...bytes));}
 function unpackBits(bits,ordered){try{const bytes=Uint8Array.from(atob(bits),c=>c.charCodeAt(0));return new Set(ordered.filter((_,i)=>Boolean(bytes[i>>3]&(1<<(i&7)))));}catch{return new Set();}}
@@ -737,6 +742,7 @@ function renderCollection(){
     }
   }
   $('#collection-empty').hidden = collection.length > 0;
+  $('#reset-collected').hidden = collection.length === 0;
 }
 
 function renderInspector(){
@@ -827,13 +833,33 @@ async function unlockLibrary(){return libraryAction(async()=>{
   const vault=await openVault(envelope,password,name=>read('media/'+name));
   await Promise.all(vault.data.photos.map(async photo=>{if(!photo.metadataPath)return;const response=await fetch(base+photo.metadataPath,{cache:'no-store'});if(!response.ok)throw new Error(`Could not load sidecar ${photo.metadataPath}.`);const sidecar=await response.json();if(Array.isArray(sidecar.keywords))photo.tags=[...new Set(sidecar.keywords.filter(tag=>typeof tag==='string').map(tag=>tag.trim()).filter(Boolean))].slice(0,30);if(Array.isArray(sidecar.contextKeywords))photo.locationTerms=[...new Set(sidecar.contextKeywords.filter(term=>typeof term==='string').map(term=>term.trim()).filter(Boolean))].slice(0,10);if(typeof sidecar.caption==='string')photo.caption=sidecar.caption.slice(0,2000);}));
   installLibrary(vault);await Promise.all(state.photos.filter(photo=>state.found.has(photo.id)).map(photo=>vault.loadMedia(photo.image)));
-  $('#password').value='';$('#library-dialog').close();toast('Your photo library is open.');render();
+  let rememberFailed=false;
+  if(rememberPasswordRequested){try{localStorage.setItem(rememberedPasswordKey,password);}catch{rememberFailed=true;}}
+  $('#password').value='';$('#library-dialog').close();toast(rememberFailed?'Library opened, but this browser could not save the password.':'Your photo library is open.');render();
 });}
-let resetTimer;$('#reset-progress').onclick=()=>{if($('#reset-progress').dataset.confirm==='yes'){atlas.reset();state.selected=null;state.found.clear();state.foundLocations.clear();saveProgress();render();$('#reset-progress').dataset.confirm='';$('#reset-progress').textContent='Reset discovery progress';$('#library-status').textContent='Your Christmas trail is ready to begin again.';clearTimeout(resetTimer);}else{$('#reset-progress').dataset.confirm='yes';$('#reset-progress').textContent='Click again to reset all discoveries';resetTimer=setTimeout(()=>{$('#reset-progress').dataset.confirm='';$('#reset-progress').textContent='Reset discovery progress';},5000);}};
+let resetTimer, resetButton;
+function requestProgressReset(button, defaultText, confirmText){
+  if(button.dataset.confirm==='yes'){
+    clearTimeout(resetTimer);resetButton=null;
+    atlas.reset();state.selected=null;state.found.clear();state.foundLocations.clear();state.foundOnly=false;
+    saveProgress();render();
+    button.dataset.confirm='';button.textContent=defaultText;
+    if(button.id==='reset-progress')$('#library-status').textContent='Your Christmas trail is ready to begin again.';
+    toast('Your collected photos were reset.');
+    return;
+  }
+  if(resetButton&&resetButton!==button){resetButton.dataset.confirm='';resetButton.textContent=resetButton.id==='reset-progress'?'Reset discovery progress':'Reset collection';}
+  clearTimeout(resetTimer);resetButton=button;button.dataset.confirm='yes';button.textContent=confirmText;
+  resetTimer=setTimeout(()=>{button.dataset.confirm='';button.textContent=defaultText;resetButton=null;},5000);
+}
+$('#reset-progress').onclick=()=>requestProgressReset($('#reset-progress'),'Reset discovery progress','Click again to reset all discoveries');
+$('#reset-collected').onclick=()=>requestProgressReset($('#reset-collected'),'Reset collection','Click again to clear collection');
 
 window.sampleReady=Promise.resolve();
+atlas.reset();
 $('#library-dialog').showModal();
-atlas.reset();if(matchMedia('(max-width:800px)').matches)$('#inspector').classList.add('mobile-hidden');
+if(rememberPasswordRequested&&!logoutRequested){try{const rememberedPassword=localStorage.getItem(rememberedPasswordKey);if(rememberedPassword){$('#password').value=rememberedPassword;updateCipher(rememberedPassword);updatePasswordMask(rememberedPassword);unlockLibrary();}}catch{}}
+if(matchMedia('(max-width:800px)').matches)$('#inspector').classList.add('mobile-hidden');
 if(window.MERRY_TEST||new URLSearchParams(location.search).has('test'))window.__demo={state,atlas,render,selectPhoto,clearFilters,filterPhotos,validateLibrary,encryptLibrary,decryptLibrary};
 
 })();
