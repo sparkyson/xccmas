@@ -57,7 +57,7 @@ By default, the password and decryption key are not written to cookies or local 
 - `index.html`, `styles.css`, `app.js`: game interface and interactions.
 - `data.js`: search, rendering, and library validation.
 - `vault.js`, `crypto.js`: encrypted index/media handling.
-- `map.js`: Leaflet street map, location clustering, and the rotatable globe view.
+- `map.js`: Leaflet street map and location clustering.
 - `assets/vendor/leaflet/`: locally vendored Leaflet and MarkerCluster browser libraries and licenses.
 - `tools/package_private_library.rb`: local media encryption/package builder.
 - `tools/aes_gcm.swift`: CryptoKit AES-GCM helper used by the package builder because the system Ruby OpenSSL is linked against LibreSSL.

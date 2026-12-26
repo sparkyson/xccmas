@@ -255,16 +255,8 @@ dialog h2{color:#124735}
 .leaflet-marker-icon:hover{filter:brightness(1.08)}
 @media(max-width:800px){.leaflet-control-attribution{font-size:9px!important}.atlas-photo-pin{width:50px;height:58px}}
 
-/* Zoom context for the offline atlas. */
-.city-labels{position:absolute;inset:0;pointer-events:none;overflow:visible}
-.city-label{position:absolute;z-index:1;display:block;padding:2px 5px;border:1px solid #fff9e8;border-radius:4px;background:#fff9e8dc;color:#23483a;font:600 11px/1.2 Georgia,"Times New Roman",serif;white-space:nowrap;box-shadow:0 1px 3px #34453230}
 .map-controls .recenter .icon{width:22px;height:22px}
 
-.globe-overlay{position:absolute;z-index:2;inset:0;pointer-events:none}
-.globe-overlay #pins{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.globe-overlay .pin{z-index:3;pointer-events:auto}
-.globe-labels{position:absolute;inset:0;pointer-events:none}
-.globe-labels .city-label{z-index:2}
 .map-controls,.map-location,.compass,.map-legend,.map-tip,.map-mobile-filter{z-index:5}
 @media(max-width:800px){.map-mobile-filter{top:184px}}
 
