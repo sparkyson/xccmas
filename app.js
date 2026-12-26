@@ -124,9 +124,6 @@ $('#found').onclick = () => {state.foundOnly=true; render();};
 $('#zoom-in').onclick=()=>atlas.zoom(1.35);
 $('#zoom-out').onclick=()=>atlas.zoom(1/1.35);
 $('#recenter').onclick=()=>atlas.reset();
-const setMapMode=mode=>{atlas.setMode(mode);for(const [id,value] of [['mode-map','map'],['mode-globe','globe']]){const button=document.getElementById(id);button.classList.toggle('active',value===mode);button.setAttribute('aria-pressed',String(value===mode));}};
-$('#mode-map').onclick=()=>setMapMode('map');
-$('#mode-globe').onclick=()=>setMapMode('globe');
 function locateMatches() {
   if (!matches.length) return toast('Try another date, place, or photo name.');
   const mapped = matches.filter(photo => photo.lat !== null);

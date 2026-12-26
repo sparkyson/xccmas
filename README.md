@@ -70,7 +70,7 @@ After changing JavaScript source files, rebuild the browser bundle:
 python3 tools/build.py
 ```
 
-The flat map uses Leaflet 1.9.4 and Leaflet.markercluster 1.5.3, both served from this repository. OpenStreetMap raster tiles are loaded only for the area a visitor views; keep the visible attribution in the map. Tile requests reveal the approximate map viewport to OpenStreetMap. Do not prefetch or package tiles from `tile.openstreetmap.org`. The bundled world SVG is still used by the globe view.
+The map uses Leaflet 1.9.4 and Leaflet.markercluster 1.5.3, both served from this repository. OpenStreetMap raster tiles are loaded only for the area a visitor views; keep the visible attribution in the map. Tile requests reveal the approximate map viewport to OpenStreetMap. Do not prefetch or package tiles from `tile.openstreetmap.org`.
 
 To run the real-browser map interaction check, generate the test page and serve the repository:
 

@@ -159,10 +159,8 @@ class AtlasMap {
     this.leafletTiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{minZoom:1,maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · <a href="https://www.openstreetmap.org/fixthemap">Report map issue</a>'}).addTo(this.leafletMap);
     this.markerLayer=L.markerClusterGroup({maxClusterRadius:42,showCoverageOnHover:false,zoomToBoundsOnClick:true,spiderfyOnMaxZoom:true,removeOutsideVisibleBounds:false,iconCreateFunction:cluster=>this.createClusterIcon(cluster)}).addTo(this.leafletMap);
     this.leafletMap.on('zoomend moveend',()=>{if(this.mode==='map'){this.updateLeafletStatus();if(this.lastClose!==this.isCloseZoom())this.renderLeafletPins();}});
-    this.globeCanvas=document.createElement('canvas');this.globeCanvas.className='globe-canvas';this.globeCanvas.setAttribute('aria-hidden','true');
     this.globeOverlay=document.createElement('div');this.globeOverlay.className='globe-overlay';this.globeOverlay.setAttribute('aria-hidden','true');
-    this.globeLabels=document.createElement('div');this.globeLabels.className='globe-labels';this.globeOverlay.append(this.globeLabels);element.append(this.globeCanvas,this.globeOverlay);
-    this.globeContext=this.globeCanvas.getContext('2d',{alpha:true});this.textureCanvas=document.createElement('canvas');this.textureCanvas.width=WORLD_WIDTH;this.textureCanvas.height=WORLD_HEIGHT;this.textureReady=false;this.texturePixels=null;
+    this.globeLabels=document.createElement('div');this.globeLabels.className='globe-labels';this.globeOverlay.append(this.globeLabels);element.append(this.globeOverlay);
     this.pinNodes = new Map();
     const resize = () => this.userMoved ? this.update() : this.reset();
     if (typeof ResizeObserver === 'function') {
@@ -172,25 +170,7 @@ class AtlasMap {
       window.addEventListener('resize', resize);
     }
     this.bindGestures();
-    this.loadVectorMap();
-    element.addEventListener('keydown',e=>{if(this.mode!=='globe'||e.target!==element)return;const directions={ArrowLeft:[50,0],ArrowRight:[-50,0],ArrowUp:[0,50],ArrowDown:[0,-50]};if(directions[e.key]){e.preventDefault();this.pan.x+=directions[e.key][0];this.pan.y+=directions[e.key][1];this.userMoved=true;this.update();}else if(['+','=','-'].includes(e.key)){e.preventDefault();this.zoom(e.key==='-'?1/1.3:1.3);}});
     this.reset();
-  }
-  async loadVectorMap() {
-    const image=this.world.querySelector('.map-art');
-    if(!image)return;
-    try{
-      const response=await fetch(image.src,{cache:'force-cache'});
-      if(!response.ok)return;
-      const documentSvg=new DOMParser().parseFromString(await response.text(),'image/svg+xml');
-      if(documentSvg.querySelector('parsererror'))return;
-      const svg=document.importNode(documentSvg.documentElement,true);
-      svg.classList.add('map-art');svg.setAttribute('aria-hidden','true');
-      image.replaceWith(svg);
-      const source=new Image();
-      source.onload=()=>{const context=this.textureCanvas.getContext('2d');context.drawImage(source,0,0,WORLD_WIDTH,WORLD_HEIGHT);this.texturePixels=context.getImageData(0,0,WORLD_WIDTH,WORLD_HEIGHT).data;this.textureReady=true;if(this.mode==='globe')this.update();};
-      source.src=URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)],{type:'image/svg+xml'}));
-    }catch{/* Keep the external SVG image as a fallback. */}
   }
   bindGestures() {
     const map = this.element;
@@ -207,6 +187,7 @@ class AtlasMap {
     };
     map.addEventListener('pointerdown', event => {
       if(this.mode!=='globe')return;
+      if(this.globeMap)return;
       if (event.button !== 0 || event.target.closest('button') || pointers.size >= 2) return;
       pointers.set(event.pointerId, localPoint(event));
       map.setPointerCapture(event.pointerId);
@@ -231,20 +212,24 @@ class AtlasMap {
 
     let safariScale = null;
     map.addEventListener('gesturestart', event => {
+      if(this.globeMap)return;
       event.preventDefault();
       safariScale = event.scale || 1;
     }, {passive:false});
     map.addEventListener('gesturechange', event => {
+      if(this.globeMap)return;
       event.preventDefault();
       if (safariScale && pointers.size < 2) this.zoom(event.scale / safariScale, localPoint(event));
       safariScale = event.scale;
     }, {passive:false});
     map.addEventListener('gestureend', event => {
+      if(this.globeMap)return;
       event.preventDefault();
       safariScale = null;
     }, {passive:false});
     map.addEventListener('wheel', event => {
       if(this.mode!=='globe')return;
+      if(this.globeMap)return;
       event.preventDefault();
       if (safariScale || pointers.size >= 2) return;
       const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? map.clientHeight : 1;
@@ -260,6 +245,7 @@ class AtlasMap {
     }, {passive:false});
     map.addEventListener('dblclick', event => {
       if(this.mode!=='globe')return;
+      if(this.globeMap)return;
       if (!event.target.closest('button')) this.zoom(2, localPoint(event));
     });
   }
@@ -308,7 +294,7 @@ class AtlasMap {
   reset(){
     this.userMoved=false;this.pan={x:0,y:0};
     if(this.mode==='map'){this.lastClose=null;this.leafletMap.fitWorld({animate:false});this.leafletMap.setZoom(Math.min(1.5,this.leafletMap.getZoom()),{animate:false});this.leafletMap.invalidateSize({pan:false});this.update();return;}
-    this.scale=this.overviewScale;this.globeCenterLat=0;this.globeCenterLng=0;this.update();
+    this.scale=this.overviewScale;this.globeCenterLat=0;this.globeCenterLng=0;if(this.globeMap)this.globeMap.jumpTo({center:[0,0],zoom:0});this.update();
   }
   zoom(factor, anchor=null) {
     if(this.mode==='map'){
@@ -318,12 +304,6 @@ class AtlasMap {
       return;
     }
     this.moveView(factor,anchor||{x:0,y:0},anchor||{x:0,y:0});
-  }
-  setMode(mode){
-    if(!['map','globe'].includes(mode)||mode===this.mode)return;
-    if(mode==='globe'){this.globeCenterLat=this.centerLatitude;this.globeCenterLng=this.centerLongitude;this.scale=this.overviewScale;this.leafletElement.style.display='none';this.leafletMap.dragging.disable();this.leafletMap.scrollWheelZoom.disable();this.leafletMap.touchZoom.disable();this.leafletMap.doubleClickZoom.disable();}
-    else {this.leafletElement.style.display='block';this.world.style.display='none';this.leafletMap.dragging.enable();this.leafletMap.scrollWheelZoom.enable();this.leafletMap.touchZoom.enable();this.leafletMap.doubleClickZoom.enable();this.leafletMap.invalidateSize({pan:false});}
-    this.mode=mode;this.userMoved=true;this.lastClose=null;this.update();
   }
   focus(photo){if(this.mode==='map'){this.leafletMap.panTo([photo.lat,photo.lng]);this.userMoved=true;return;}if(this.mode==='globe'){this.globeCenterLat=photo.lat;this.globeCenterLng=photo.lng;this.userMoved=true;this.update();return;}const p=project(photo.lat,photo.lng);this.pan={x:-(p.x-700)*this.scale,y:-(p.y-350)*this.scale};this.userMoved=true;this.update();}
   focusToDiscovery(photo){
@@ -373,36 +353,9 @@ class AtlasMap {
   setData(photos,selected,found,photoMarkup,allPhotos=photos,highlightMatches=false){this.photos=photos;this.allPhotos=allPhotos;this.selected=selected;this.found=found;this.photoMarkup=photoMarkup;this.highlightMatches=highlightMatches;this.update();}
   update(){
     if(this.mode==='map'){
-      this.leafletElement.style.display='block';this.world.style.display='none';this.globeOverlay.style.display='none';this.globeCanvas.style.display='none';
+      this.leafletElement.style.display='block';this.world.style.display='none';this.globeOverlay.style.display='none';
       this.renderLeafletPins();this.updateLeafletStatus();return;
     }
-    this.leafletElement.style.display='none';
-    const globeRatio=this.scale/this.overviewScale;
-    const globeMode=this.mode==='globe'&&globeRatio<=5;
-    this.element.classList.toggle('globe-mode',globeMode);
-    this.element.classList.toggle('globe-flat-zoom',this.mode==='globe'&&!globeMode);
-    if(globeMode){
-      this.world.style.display='none';
-      this.world.style.transform='';
-      this.globeOverlay.style.display='block';
-      if(this.pins.parentElement!==this.globeOverlay)this.globeOverlay.append(this.pins);
-      this.renderGlobe();this.renderGlobeLabels();
-    }else{
-      this.world.style.display='block';
-      this.globeOverlay.style.display='none';this.globeCanvas.style.display='none';
-      if(this.pins.parentElement!==this.world)this.world.append(this.pins);
-      const center= this.mode==='globe'?project(this.globeCenterLat,this.globeCenterLng):{x:700-this.pan.x/this.scale,y:350-this.pan.y/this.scale};
-      const flatPan=this.mode==='globe'?{x:-(center.x-700)*this.scale,y:-(center.y-350)*this.scale}:this.pan;
-      if(this.mode==='globe')this.pan=flatPan;
-    // Keep at least a portion of the atlas visible while still allowing free exploration.
-      const limitX=700*this.scale+this.element.clientWidth*.3,limitY=350*this.scale+this.element.clientHeight*.3;
-      flatPan.x=Math.max(-limitX,Math.min(limitX,flatPan.x));flatPan.y=Math.max(-limitY,Math.min(limitY,flatPan.y));
-      this.world.style.transform=`translate(-50%,-50%) translate(${flatPan.x}px,${flatPan.y}px) scale(${this.scale})`;
-      this.renderCityLabels();
-    }
-    const viewKm=this.viewKilometers;
-    document.getElementById('scale-label').textContent=viewKm<100?`~${Math.max(1,Math.round(viewKm))} km view`:`${Math.round((this.scale / this.overviewScale) * 10) / 10}×`;
-    if(this.photoMarkup)this.renderPins();
   }
   createClusterIcon(cluster){
     const markers=cluster.getAllChildMarkers();
@@ -477,43 +430,12 @@ class AtlasMap {
     const phi=lat*Math.PI/180,phi0=this.globeCenterLat*Math.PI/180,delta=(lng-this.globeCenterLng)*Math.PI/180;
     return {x:Math.cos(phi)*Math.sin(delta),y:Math.cos(phi0)*Math.sin(phi)-Math.sin(phi0)*Math.cos(phi)*Math.cos(delta),z:Math.sin(phi0)*Math.sin(phi)+Math.cos(phi0)*Math.cos(phi)*Math.cos(delta)};
   }
-  renderGlobe(){
-    const context=this.globeContext;if(!context)return;
-    const width=this.element.clientWidth,height=this.element.clientHeight;
-    const ratio=this.scale/this.overviewScale;
-    const base=Math.min(width*.82,height*.82);
-    const diameter=base*Math.min(ratio,5);
-    const pixels=Math.max(240,Math.min(1024,Math.round(diameter)));
-    if(this.globeCanvas.width!==pixels||this.globeCanvas.height!==pixels){this.globeCanvas.width=pixels;this.globeCanvas.height=pixels;}
-    this.globeCanvas.style.display='block';this.globeCanvas.style.width=diameter+'px';this.globeCanvas.style.height=diameter+'px';
-    this.globeCanvas.style.left=(width-diameter)/2+'px';this.globeCanvas.style.top=(height-diameter)/2+'px';
-    context.clearRect(0,0,pixels,pixels);
-    const radius=pixels*.47,cx=pixels/2,cy=pixels/2;
-    if(!this.textureReady){context.beginPath();context.arc(cx,cy,radius,0,Math.PI*2);context.fillStyle='#bad8d6';context.fill();return;}
-    const texture=this.texturePixels;
-    const output=context.createImageData(pixels,pixels),phi0=this.globeCenterLat*Math.PI/180,lambda0=this.globeCenterLng*Math.PI/180;
-    for(let py=0;py<pixels;py++)for(let px=0;px<pixels;px++){
-      const nx=(px-cx)/radius,ny=(cy-py)/radius,r2=nx*nx+ny*ny;if(r2>1)continue;
-      const nz=Math.sqrt(1-r2);
-      const lat=Math.asin(Math.max(-1,Math.min(1,ny*Math.cos(phi0)+nz*Math.sin(phi0))));
-      const delta=Math.atan2(nx,nz*Math.cos(phi0)-ny*Math.sin(phi0));
-      const lon=lambda0+delta;
-      const sx=(lon/(Math.PI*2)+.5)*WORLD_WIDTH,sy=(.5-lat/Math.PI)*WORLD_HEIGHT;
-      const ix=((Math.floor(sx)%WORLD_WIDTH)+WORLD_WIDTH)%WORLD_WIDTH,iy=Math.max(0,Math.min(WORLD_HEIGHT-1,Math.floor(sy)));
-      const si=(iy*WORLD_WIDTH+ix)*4,di=(py*pixels+px)*4;
-      const light=Math.max(.48,Math.min(1.12,.78-.28*nx-.3*ny+.22*nz));
-      output.data[di]=texture[si]*light;output.data[di+1]=texture[si+1]*light;output.data[di+2]=texture[si+2]*light;output.data[di+3]=255;
-      if(Math.abs(Math.sin(lon*6))<.009||Math.abs(Math.sin(lat*6))<.009){output.data[di]=Math.min(255,output.data[di]+13);output.data[di+1]=Math.min(255,output.data[di+1]+15);output.data[di+2]=Math.min(255,output.data[di+2]+13);}
-    }
-    context.putImageData(output,0,0);
-    context.beginPath();context.arc(cx,cy,radius,0,Math.PI*2);context.strokeStyle='#fff0c1';context.lineWidth=Math.max(2,pixels*.008);context.stroke();
-  }
   renderGlobeLabels(){
     this.globeLabels.replaceChildren();
     const ratio=this.scale/this.overviewScale;if(ratio<1.3)return;
-    const width=this.element.clientWidth,height=this.element.clientHeight,radius=Math.min(width*.82,height*.82)*.47*Math.min(ratio,5);
+    const width=this.element.clientWidth,height=this.element.clientHeight;
     for(const [name,lat,lng] of WORLD_CITIES){const point=this.globePoint(lat,lng);if(point.z<.08)continue;
-      const x=width/2+point.x*radius,y=height/2-point.y*radius;if(x<8||x>width-8||y<35||y>height-8)continue;
+      const projected=this.globeMap.project([lng,lat]),x=projected.x,y=projected.y;if(x<8||x>width-8||y<35||y>height-8)continue;
       const label=document.createElement('span');label.className='city-label';label.textContent=name;label.style.left=x+'px';label.style.top=y+'px';
       label.style.transform='translate(6px,-50%)';this.globeLabels.append(label);
     }
@@ -541,12 +463,13 @@ class AtlasMap {
     }
   }
   renderPins(){
-    const close=this.scale>=this.discoveryScale,globeMode=this.mode==='globe'&&this.scale/this.overviewScale<=5;
+    const close=this.scale>=this.discoveryScale,globeMode=this.mode==='globe'&&(Boolean(this.globeMap)||this.scale/this.overviewScale<=5);
     const width=this.element.clientWidth,height=this.element.clientHeight;
     const flatCenter=this.mode==='globe'?project(this.globeCenterLat,this.globeCenterLng):{x:700-this.pan.x/this.scale,y:350-this.pan.y/this.scale};
     const flatPan={x:-(flatCenter.x-700)*this.scale,y:-(flatCenter.y-350)*this.scale};
     const worldPoint=photo=>project(photo.lat,photo.lng);
     const screenPoint=photo=>{
+      if(globeMode&&this.globeMap){const facing=this.globePoint(photo.lat,photo.lng);if(facing.z<=0)return null;const p=this.globeMap.project([photo.lng,photo.lat]);return{x:p.x,y:p.y,globe:true};}
       if(globeMode){const point=this.globePoint(photo.lat,photo.lng);if(point.z<=0)return null;const radius=Math.min(width*.82,height*.82)*.47*(this.scale/this.overviewScale);return{x:width/2+point.x*radius,y:height/2-point.y*radius,globe:true};}
       const point=worldPoint(photo);return{x:(point.x-700)*this.scale+flatPan.x+width/2,y:(point.y-350)*this.scale+flatPan.y+height/2,globe:false};
     };
@@ -762,9 +685,6 @@ $('#found').onclick = () => {state.foundOnly=true; render();};
 $('#zoom-in').onclick=()=>atlas.zoom(1.35);
 $('#zoom-out').onclick=()=>atlas.zoom(1/1.35);
 $('#recenter').onclick=()=>atlas.reset();
-const setMapMode=mode=>{atlas.setMode(mode);for(const [id,value] of [['mode-map','map'],['mode-globe','globe']]){const button=document.getElementById(id);button.classList.toggle('active',value===mode);button.setAttribute('aria-pressed',String(value===mode));}};
-$('#mode-map').onclick=()=>setMapMode('map');
-$('#mode-globe').onclick=()=>setMapMode('globe');
 function locateMatches() {
   if (!matches.length) return toast('Try another date, place, or photo name.');
   const mapped = matches.filter(photo => photo.lat !== null);

@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/tree.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.markercluster.css">
-  <link rel="stylesheet" href="styles.css?v=atlas-lock-20261226-28">
+  <link rel="stylesheet" href="styles.css?v=atlas-lock-20261226-32">
 </head>
 <body>
   <header class="topbar">
@@ -26,9 +26,8 @@
     <section class="explorer" aria-label="Photo map and memories">
       <div class="map" id="map" tabindex="0" role="region" aria-label="Interactive photo map. Drag to move, scroll or pinch to zoom. Arrow keys move the map.">
         <div class="leaflet-map" id="leaflet-map" aria-label="World map"></div>
-        <div class="map-world" id="map-world"><img class="map-art" src="assets/world-map.svg?v=atlas-lock-20261226-28" alt="" draggable="false"><div id="pins"></div></div>
+        <div class="map-world" id="map-world"><div id="pins"></div></div>
       <div class="map-location"><span data-icon="pin"></span><div><strong>World atlas</strong><span id="map-count">Zoom to within about 1 km of a memory</span></div><button id="fit" class="locate-search" aria-label="Center on your search area" title="Center on your search area"><span data-icon="expand"></span> Locate</button></div>
-        <div class="map-mode-toggle" role="group" aria-label="Map view"><button id="mode-map" class="active" aria-pressed="true"><span data-icon="map"></span> Map</button><button id="mode-globe" aria-pressed="false"><span data-icon="globe"></span> Globe</button></div>
         <button id="mobile-filters" class="map-mobile-filter"><span data-icon="filter"></span> Filters</button>
         <div class="compass" title="North is up"><span>N</span><i></i></div>
         <div class="map-controls"><div class="zoom-controls"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button></div><button id="recenter" class="recenter" aria-label="Reset map view" title="Reset map view"><span data-icon="target"></span></button></div>
@@ -71,6 +70,6 @@
   </dialog>
   <script src="assets/vendor/leaflet/leaflet.js"></script>
   <script src="assets/vendor/leaflet/leaflet.markercluster.js"></script>
-  <script src="assets/game.js?v=atlas-lock-20261226-28"></script>
+  <script src="assets/game.js?v=atlas-lock-20261226-32"></script>
 </body>
 </html>

@@ -260,24 +260,13 @@ dialog h2{color:#124735}
 .city-label{position:absolute;z-index:1;display:block;padding:2px 5px;border:1px solid #fff9e8;border-radius:4px;background:#fff9e8dc;color:#23483a;font:600 11px/1.2 Georgia,"Times New Roman",serif;white-space:nowrap;box-shadow:0 1px 3px #34453230}
 .map-controls .recenter .icon{width:22px;height:22px}
 
-/* The atlas Map / Globe switch and shaded orthographic globe surface. */
-.map-mode-toggle{position:absolute;z-index:8;left:18px;top:82px;display:flex;gap:2px;padding:4px;border:1px solid #c8ae6c;border-radius:22px;background:#fbf4e8f2;box-shadow:0 4px 14px #2b3c2b22}
-.map-mode-toggle button{display:flex;align-items:center;gap:7px;padding:8px 14px;border:1px solid transparent;border-radius:18px;color:#294a3a;font:600 12px Georgia,"Times New Roman",serif}
-.map-mode-toggle button .icon{width:18px;height:18px}
-.map-mode-toggle button.active{background:#124735;color:#fff8e6;border-color:#d1ad45;box-shadow:0 2px 4px #493b241a}
-.map-mode-toggle button:not(.active):hover{background:#eee3c9}
-.globe-canvas{position:absolute;z-index:1;pointer-events:none;border-radius:50%;filter:drop-shadow(0 16px 18px #162b2845)}
 .globe-overlay{position:absolute;z-index:2;inset:0;pointer-events:none}
 .globe-overlay #pins{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .globe-overlay .pin{z-index:3;pointer-events:auto}
 .globe-labels{position:absolute;inset:0;pointer-events:none}
 .globe-labels .city-label{z-index:2}
-.map.globe-mode{background:radial-gradient(ellipse at 50% 48%,#c7ddd5,#96b9b2 78%,#789c95)}
-.map.globe-mode .map-world{display:none}
-.map.globe-flat-zoom .globe-canvas{display:none!important}
-.map.globe-flat-zoom .globe-overlay{display:none!important}
 .map-controls,.map-location,.compass,.map-legend,.map-tip,.map-mobile-filter{z-index:5}
-@media(max-width:800px){.map-mode-toggle{top:128px;left:15px}.map-mobile-filter{top:184px}}
+@media(max-width:800px){.map-mobile-filter{top:184px}}
 
 .pin.location-star{z-index:4;width:34px;height:34px;display:grid;place-items:center;transform-origin:center;border:1px solid #fff0b8;border-radius:50%;background:radial-gradient(circle at 35% 28%,#fff5ce,#d8aa3b 72%,#9f6b16);color:#fff9dc;font:27px/1 Georgia,serif;text-shadow:0 1px 2px #6c4812;box-shadow:0 2px 6px #352a1e55;filter:drop-shadow(0 2px 3px #31271360)}
 .pin.location-star:after{display:none}
@@ -324,7 +313,6 @@ dialog h2{color:#124735}
   .map-location{top:126px;left:12px;max-width:calc(100% - 142px);padding:7px 9px;gap:6px}
   .map-location>div{display:none}
   .map-location button{font-size:11px;white-space:nowrap}
-  .map-mode-toggle{top:126px;left:auto;right:12px}
   .map-mobile-filter{top:176px;left:12px;padding:7px 10px}
   .gallery{height:145px;padding:10px 12px}
   .gallery-header h2{font-size:19px}
@@ -350,7 +338,6 @@ dialog h2{color:#124735}
   .gallery{height:132px}
   .photo-card{flex-basis:96px}
   .photo-card .photo{height:68px}
-  .map-mode-toggle button{padding:7px 8px;font-size:10px}
   .map-mobile-filter{top:169px}
 }
 .inspector-tags summary.eyebrow{margin-bottom:0}
