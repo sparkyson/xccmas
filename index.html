@@ -6,7 +6,9 @@
   <meta name="theme-color" content="#214c3d">
   <title>Merry Xccmas — Your Christmas atlas</title>
   <link rel="icon" href="assets/tree.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=atlas-lock-20261226-19">
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.markercluster.css">
+  <link rel="stylesheet" href="styles.css?v=atlas-lock-20261226-26">
 </head>
 <body>
   <header class="topbar">
@@ -22,14 +24,15 @@
       <div class="sidebar-bottom"><button class="library-button" id="library"><span data-icon="lock"></span> Lock / reopen library <span>↗</span></button><span class="demo-badge"><span></span> Private local library</span></div>
     </aside>
     <section class="explorer" aria-label="Photo map and memories">
-      <div class="map" id="map" tabindex="0" role="region" aria-label="Interactive photo map. Drag to move, scroll or use plus and minus to zoom. Arrow keys move the map.">
-        <div class="map-world" id="map-world"><img class="map-art" src="assets/world-map.svg?v=atlas-lock-20261226-19" alt="" draggable="false"><div id="pins"></div></div>
+      <div class="map" id="map" tabindex="0" role="region" aria-label="Interactive photo map. Drag to move, scroll or pinch to zoom. Arrow keys move the map.">
+        <div class="leaflet-map" id="leaflet-map" aria-label="World map"></div>
+        <div class="map-world" id="map-world"><img class="map-art" src="assets/world-map.svg?v=atlas-lock-20261226-26" alt="" draggable="false"><div id="pins"></div></div>
       <div class="map-location"><span data-icon="pin"></span><div><strong>World atlas</strong><span id="map-count">Zoom to within about 1 km of a memory</span></div><button id="fit" class="locate-search" aria-label="Center on your search area" title="Center on your search area"><span data-icon="expand"></span> Locate</button></div>
         <div class="map-mode-toggle" role="group" aria-label="Map view"><button id="mode-map" class="active" aria-pressed="true"><span data-icon="map"></span> Map</button><button id="mode-globe" aria-pressed="false"><span data-icon="globe"></span> Globe</button></div>
         <button id="mobile-filters" class="map-mobile-filter"><span data-icon="filter"></span> Filters</button>
         <div class="compass" title="North is up"><span>N</span><i></i></div>
         <div class="map-controls"><div class="zoom-controls"><button id="zoom-in" aria-label="Zoom in">+</button><button id="zoom-out" aria-label="Zoom out">−</button></div><button id="recenter" class="recenter" aria-label="Reset map view" title="Reset map view"><span data-icon="target"></span></button></div>
-        <div class="map-legend"><span id="scale-label">1×</span><small>Natural Earth · private photo locations</small></div>
+        <div class="map-legend"><span id="scale-label">1×</span><small>OpenStreetMap · private photo locations</small></div>
         <div class="map-tip" id="map-tip"><span data-icon="mouse"></span> Drag to pan · Scroll or pinch to zoom</div>
       </div>
       <section class="gallery" aria-label="Collected photographs"><div class="gallery-header"><h2 id="gallery-heading">Collected photographs</h2></div><div id="photo-list" class="photo-list"></div></section>
@@ -66,6 +69,8 @@
     </div>
     <button id="reset-progress" class="text-button danger" hidden>Reset discovery progress</button>
   </dialog>
-  <script src="assets/game.js?v=atlas-lock-20261226-19"></script>
+  <script src="assets/vendor/leaflet/leaflet.js"></script>
+  <script src="assets/vendor/leaflet/leaflet.markercluster.js"></script>
+  <script src="assets/game.js?v=atlas-lock-20261226-26"></script>
 </body>
 </html>

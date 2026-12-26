@@ -153,8 +153,12 @@ function project(lat,lng) {
 class AtlasMap {
   constructor(element,onSelect,onDiscover){
     this.onDiscover=onDiscover;
-    this.element=element;this.world=element.querySelector('.map-world');this.pins=element.querySelector('#pins');this.onSelect=onSelect;this.photos=[];this.allPhotos=[];this.selected=null;this.found=new Set();this.pan={x:0,y:0};this.scale=.5;this.userMoved=false;
+    this.element=element;this.world=element.querySelector('.map-world');this.pins=element.querySelector('#pins');this.leafletElement=element.querySelector('#leaflet-map');this.onSelect=onSelect;this.photos=[];this.allPhotos=[];this.selected=null;this.found=new Set();this.pan={x:0,y:0};this.scale=.5;this.userMoved=false;
     this.mode='map';this.globeCenterLat=0;this.globeCenterLng=0;
+    this.leafletMap=L.map(this.leafletElement,{zoomControl:false,attributionControl:true,scrollWheelZoom:true,doubleClickZoom:true,touchZoom:true,dragging:true,keyboard:true,zoomSnap:.25,zoomDelta:.5,wheelPxPerZoomLevel:60,minZoom:1,maxZoom:19,worldCopyJump:false});
+    this.leafletTiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{minZoom:1,maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · <a href="https://www.openstreetmap.org/fixthemap">Report map issue</a>'}).addTo(this.leafletMap);
+    this.markerLayer=L.markerClusterGroup({maxClusterRadius:42,showCoverageOnHover:false,zoomToBoundsOnClick:true,spiderfyOnMaxZoom:true,removeOutsideVisibleBounds:false,iconCreateFunction:cluster=>this.createClusterIcon(cluster)}).addTo(this.leafletMap);
+    this.leafletMap.on('zoomend moveend',()=>{if(this.mode==='map'){this.updateLeafletStatus();if(this.lastClose!==this.isCloseZoom())this.renderLeafletPins();}});
     this.globeCanvas=document.createElement('canvas');this.globeCanvas.className='globe-canvas';this.globeCanvas.setAttribute('aria-hidden','true');
     this.globeOverlay=document.createElement('div');this.globeOverlay.className='globe-overlay';this.globeOverlay.setAttribute('aria-hidden','true');
     this.globeLabels=document.createElement('div');this.globeLabels.className='globe-labels';this.globeOverlay.append(this.globeLabels);element.append(this.globeCanvas,this.globeOverlay);
@@ -169,7 +173,8 @@ class AtlasMap {
     }
     this.bindGestures();
     this.loadVectorMap();
-    element.addEventListener('keydown',e=>{if(e.target!==element)return;const directions={ArrowLeft:[50,0],ArrowRight:[-50,0],ArrowUp:[0,50],ArrowDown:[0,-50]};if(directions[e.key]){e.preventDefault();this.pan.x+=directions[e.key][0];this.pan.y+=directions[e.key][1];this.userMoved=true;this.update();}else if(['+','=','-'].includes(e.key)){e.preventDefault();this.zoom(e.key==='-'?1/1.3:1.3);}});
+    element.addEventListener('keydown',e=>{if(this.mode!=='globe'||e.target!==element)return;const directions={ArrowLeft:[50,0],ArrowRight:[-50,0],ArrowUp:[0,50],ArrowDown:[0,-50]};if(directions[e.key]){e.preventDefault();this.pan.x+=directions[e.key][0];this.pan.y+=directions[e.key][1];this.userMoved=true;this.update();}else if(['+','=','-'].includes(e.key)){e.preventDefault();this.zoom(e.key==='-'?1/1.3:1.3);}});
+    this.reset();
   }
   async loadVectorMap() {
     const image=this.world.querySelector('.map-art');
@@ -201,6 +206,7 @@ class AtlasMap {
       return {center:{x:(a.x+b.x)/2, y:(a.y+b.y)/2}, distance:Math.hypot(a.x-b.x,a.y-b.y)};
     };
     map.addEventListener('pointerdown', event => {
+      if(this.mode!=='globe')return;
       if (event.button !== 0 || event.target.closest('button') || pointers.size >= 2) return;
       pointers.set(event.pointerId, localPoint(event));
       map.setPointerCapture(event.pointerId);
@@ -209,6 +215,7 @@ class AtlasMap {
       event.preventDefault();
     });
     map.addEventListener('pointermove', event => {
+      if(this.mode!=='globe')return;
       if (!pointers.has(event.pointerId)) return;
       const before = gesture();
       pointers.set(event.pointerId, localPoint(event));
@@ -237,6 +244,7 @@ class AtlasMap {
       safariScale = null;
     }, {passive:false});
     map.addEventListener('wheel', event => {
+      if(this.mode!=='globe')return;
       event.preventDefault();
       if (safariScale || pointers.size >= 2) return;
       const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? map.clientHeight : 1;
@@ -251,6 +259,7 @@ class AtlasMap {
       }
     }, {passive:false});
     map.addEventListener('dblclick', event => {
+      if(this.mode!=='globe')return;
       if (!event.target.closest('button')) this.zoom(2, localPoint(event));
     });
   }
@@ -278,21 +287,47 @@ class AtlasMap {
     this.update();
   }
   get overviewScale(){return Math.min(this.element.clientWidth / WORLD_WIDTH, this.element.clientHeight / WORLD_HEIGHT);}
-  get centerLatitude(){if(this.mode==='globe')return this.globeCenterLat;const worldY=WORLD_HEIGHT/2-this.pan.y/this.scale;return Math.max(-89.999,Math.min(89.999,90-worldY*180/WORLD_HEIGHT));}
-  get centerLongitude(){if(this.mode==='globe')return this.globeCenterLng;return Math.max(-180,Math.min(180,-this.pan.x/this.scale/WORLD_WIDTH*360));}
-  get viewKilometers(){const latitude=this.centerLatitude*Math.PI/180;const widthKm=this.element.clientWidth*EARTH_CIRCUMFERENCE_KM*Math.cos(latitude)/(WORLD_WIDTH*this.scale);const heightKm=this.element.clientHeight*MERIDIAN_HALF_KM/(WORLD_HEIGHT*this.scale);return Math.max(widthKm,heightKm);}
-  get discoveryScale(){return Math.max(this.element.clientWidth*EARTH_CIRCUMFERENCE_KM*Math.cos(this.centerLatitude*Math.PI/180)/WORLD_WIDTH,this.element.clientHeight*MERIDIAN_HALF_KM/WORLD_HEIGHT)/1.4;}
-  reset(){this.userMoved=false;this.pan={x:0,y:0};this.scale=this.overviewScale;if(this.mode==='globe'){this.globeCenterLat=0;this.globeCenterLng=0;}this.update();}
-  zoom(factor, anchor={x:0,y:0}) { this.moveView(factor, anchor, anchor); }
+  get centerLatitude(){if(this.mode==='globe')return this.globeCenterLat;return this.leafletMap.getCenter().lat;}
+  get centerLongitude(){if(this.mode==='globe')return this.globeCenterLng;return this.leafletMap.getCenter().lng;}
+  get viewKilometers(){
+    if(this.mode==='map'){
+      const bounds=this.leafletMap.getBounds(),center=this.leafletMap.getCenter();
+      const longitudeSpan=Math.abs(bounds.getEast()-bounds.getWest());
+      const width=longitudeSpan>=359?EARTH_CIRCUMFERENCE_KM*1000*Math.max(.02,Math.cos(center.lat*Math.PI/180)):this.leafletMap.distance([center.lat,bounds.getWest()],[center.lat,bounds.getEast()]);
+      return Math.max(width,this.leafletMap.distance([bounds.getNorth(),center.lng],[bounds.getSouth(),center.lng]))/1000;
+    }
+    const latitude=this.centerLatitude*Math.PI/180;const widthKm=this.element.clientWidth*EARTH_CIRCUMFERENCE_KM*Math.cos(latitude)/(WORLD_WIDTH*this.scale);const heightKm=this.element.clientHeight*MERIDIAN_HALF_KM/(WORLD_HEIGHT*this.scale);return Math.max(widthKm,heightKm);
+  }
+  get discoveryZoom(){
+    const latitude=this.centerLatitude*Math.PI/180,resolutionAtZoomOne=EARTH_CIRCUMFERENCE_KM*1000*Math.max(.02,Math.cos(latitude))/(256*2);
+    for(let zoom=1;zoom<=19;zoom++)if(Math.max(this.element.clientWidth,this.element.clientHeight)*resolutionAtZoomOne/2**(zoom-1)<=1000)return zoom;
+    return 19;
+  }
+  get discoveryScale(){return this.mode==='map'?this.discoveryZoom:Math.max(this.element.clientWidth*EARTH_CIRCUMFERENCE_KM*Math.cos(this.centerLatitude*Math.PI/180)/WORLD_WIDTH,this.element.clientHeight*MERIDIAN_HALF_KM/WORLD_HEIGHT)/1.4;}
+  isCloseZoom(){return this.mode==='map'?this.leafletMap.getZoom()>=this.discoveryZoom:this.scale>=this.discoveryScale;}
+  reset(){
+    this.userMoved=false;this.pan={x:0,y:0};
+    if(this.mode==='map'){this.lastClose=null;this.leafletMap.fitWorld({animate:false});this.leafletMap.setZoom(Math.min(1.5,this.leafletMap.getZoom()),{animate:false});this.leafletMap.invalidateSize({pan:false});this.update();return;}
+    this.scale=this.overviewScale;this.globeCenterLat=0;this.globeCenterLng=0;this.update();
+  }
+  zoom(factor, anchor=null) {
+    if(this.mode==='map'){
+      const target=Math.max(1,Math.min(19,this.leafletMap.getZoom()+Math.log2(factor)));
+      if(anchor)this.leafletMap.setZoomAround([this.element.clientWidth/2+anchor.x,this.element.clientHeight/2+anchor.y],target);
+      else this.leafletMap.setZoom(target);
+      return;
+    }
+    this.moveView(factor,anchor||{x:0,y:0},anchor||{x:0,y:0});
+  }
   setMode(mode){
     if(!['map','globe'].includes(mode)||mode===this.mode)return;
-    if(mode==='globe'){this.globeCenterLat=this.centerLatitude;this.globeCenterLng=this.centerLongitude;}
-    else this.pan={x:0,y:0};
-    this.scale=this.overviewScale;
-    this.mode=mode;this.userMoved=true;this.update();
+    if(mode==='globe'){this.globeCenterLat=this.centerLatitude;this.globeCenterLng=this.centerLongitude;this.scale=this.overviewScale;this.leafletElement.style.display='none';this.leafletMap.dragging.disable();this.leafletMap.scrollWheelZoom.disable();this.leafletMap.touchZoom.disable();this.leafletMap.doubleClickZoom.disable();}
+    else {this.leafletElement.style.display='block';this.world.style.display='none';this.leafletMap.dragging.enable();this.leafletMap.scrollWheelZoom.enable();this.leafletMap.touchZoom.enable();this.leafletMap.doubleClickZoom.enable();this.leafletMap.invalidateSize({pan:false});}
+    this.mode=mode;this.userMoved=true;this.lastClose=null;this.update();
   }
-  focus(photo){if(this.mode==='globe'){this.globeCenterLat=photo.lat;this.globeCenterLng=photo.lng;this.userMoved=true;this.update();return;}const p=project(photo.lat,photo.lng);this.pan={x:-(p.x-700)*this.scale,y:-(p.y-350)*this.scale};this.userMoved=true;this.update();}
+  focus(photo){if(this.mode==='map'){this.leafletMap.panTo([photo.lat,photo.lng]);this.userMoved=true;return;}if(this.mode==='globe'){this.globeCenterLat=photo.lat;this.globeCenterLng=photo.lng;this.userMoved=true;this.update();return;}const p=project(photo.lat,photo.lng);this.pan={x:-(p.x-700)*this.scale,y:-(p.y-350)*this.scale};this.userMoved=true;this.update();}
   focusToDiscovery(photo){
+    if(this.mode==='map'){this.leafletMap.flyTo([photo.lat,photo.lng],this.discoveryZoom,{duration:.45});this.userMoved=true;return;}
     if(this.mode==='globe'){this.globeCenterLat=photo.lat;this.globeCenterLng=photo.lng;}
     else {const point=project(photo.lat,photo.lng);this.pan={x:-(point.x-700)*this.scale,y:-(point.y-350)*this.scale};}
     const target=this.discoveryScale*1.55;this.scale=Math.max(this.scale,target);
@@ -316,6 +351,12 @@ class AtlasMap {
   }
   fit(photos=this.photos){
     if(!photos.length)return this.reset();
+    if(this.mode==='map'){
+      const valid=photos.filter(photo=>Number.isFinite(photo.lat)&&Number.isFinite(photo.lng));if(!valid.length)return;
+      if(valid.length===1)this.leafletMap.flyTo([valid[0].lat,valid[0].lng],this.discoveryZoom,{duration:.45});
+      else this.leafletMap.fitBounds(L.latLngBounds(valid.map(photo=>[photo.lat,photo.lng])),{padding:[70,70],maxZoom:this.discoveryZoom,animate:false});
+      this.userMoved=true;return;
+    }
     if(this.mode==='globe'){
       const points=photos.map(photo=>project(photo.lat,photo.lng));
       if(photos.length===1){this.globeCenterLat=photos[0].lat;this.globeCenterLng=photos[0].lng;this.scale=this.overviewScale*4;this.userMoved=true;this.update();return;}
@@ -331,16 +372,23 @@ class AtlasMap {
   }
   setData(photos,selected,found,photoMarkup,allPhotos=photos,highlightMatches=false){this.photos=photos;this.allPhotos=allPhotos;this.selected=selected;this.found=found;this.photoMarkup=photoMarkup;this.highlightMatches=highlightMatches;this.update();}
   update(){
+    if(this.mode==='map'){
+      this.leafletElement.style.display='block';this.world.style.display='none';this.globeOverlay.style.display='none';this.globeCanvas.style.display='none';
+      this.renderLeafletPins();this.updateLeafletStatus();return;
+    }
+    this.leafletElement.style.display='none';
     const globeRatio=this.scale/this.overviewScale;
     const globeMode=this.mode==='globe'&&globeRatio<=5;
     this.element.classList.toggle('globe-mode',globeMode);
     this.element.classList.toggle('globe-flat-zoom',this.mode==='globe'&&!globeMode);
     if(globeMode){
+      this.world.style.display='none';
       this.world.style.transform='';
       this.globeOverlay.style.display='block';
       if(this.pins.parentElement!==this.globeOverlay)this.globeOverlay.append(this.pins);
       this.renderGlobe();this.renderGlobeLabels();
     }else{
+      this.world.style.display='block';
       this.globeOverlay.style.display='none';this.globeCanvas.style.display='none';
       if(this.pins.parentElement!==this.world)this.world.append(this.pins);
       const center= this.mode==='globe'?project(this.globeCenterLat,this.globeCenterLng):{x:700-this.pan.x/this.scale,y:350-this.pan.y/this.scale};
@@ -355,6 +403,75 @@ class AtlasMap {
     const viewKm=this.viewKilometers;
     document.getElementById('scale-label').textContent=viewKm<100?`~${Math.max(1,Math.round(viewKm))} km view`:`${Math.round((this.scale / this.overviewScale) * 10) / 10}×`;
     if(this.photoMarkup)this.renderPins();
+  }
+  createClusterIcon(cluster){
+    const markers=cluster.getAllChildMarkers();
+    const photos=markers.reduce((total,marker)=>total+(marker.options.photoRecords?.length||1),0);
+    const found=markers.some(marker=>marker.options.foundRecords?.length);
+    const undiscovered=markers.some(marker=>marker.options.unfoundRecords?.length);
+    const matched=markers.some(marker=>marker.options.isMatch);
+    const kind=found&&undiscovered?'mixed':found?'found':'unfound';
+    const symbol=kind==='mixed'?'★<i>✦</i>':kind==='found'?'★':'✦';
+    return L.divIcon({className:'atlas-cluster-wrap',html:`<span class="atlas-cluster atlas-cluster--${kind}${matched?' is-match':''}"><b>${symbol}</b><small>${photos}</small></span>`,iconSize:[46,46],iconAnchor:[23,23]});
+  }
+  updateLeafletStatus(){
+    const close=this.isCloseZoom();
+    const count=document.getElementById('map-count');
+    if(count)count.textContent=close?'Click a photo to uncover it':'Click a marker or cluster to zoom in';
+    const label=document.getElementById('scale-label');
+    if(label){const view=this.viewKilometers;label.textContent=view<100?`~${Math.max(1,Math.round(view))} km view`:`${this.leafletMap.getZoom().toFixed(1)}×`;}
+  }
+  renderLeafletPins(){
+    if(!this.markerLayer||this.mode!=='map')return;
+    const close=this.isCloseZoom(),matching=new Set(this.photos.map(photo=>photo.id));
+    const groups=new Map();
+    for(const photo of this.allPhotos){
+      if(!Number.isFinite(photo.lat)||!Number.isFinite(photo.lng))continue;
+      const key=`${photo.lat.toFixed(5)},${photo.lng.toFixed(5)}`;
+      if(!groups.has(key))groups.set(key,{lat:photo.lat,lng:photo.lng,photos:[]});
+      groups.get(key).photos.push(photo);
+    }
+    const markers=[];
+    const createMarker=(photoRecords,lat,lng,kind,foundRecords=[],unfoundRecords=[])=>{
+      let icon,html,title;
+      if(kind==='photo'){
+        const photo=photoRecords[0],isFound=this.found.has(photo.id),isMatch=matching.has(photo.id);
+        html=`<span class="atlas-photo-pin${isFound?' is-found':''}${isMatch?' is-match':''}">${this.photoMarkup(photo)}</span>`;
+        icon=L.divIcon({className:'atlas-photo-pin-wrap',html,iconSize:[56,64],iconAnchor:[28,60]});
+        title=`${photo.title} · ${photo.place}`;
+      }else{
+        const mixed=foundRecords.length>0&&unfoundRecords.length>0;
+        const found=foundRecords.length>0;
+        const symbol=mixed?'<b>★</b><i>✦</i>':found?'<b>★</b>':'<b>✦</b>';
+        const count=photoRecords.length>1?`<small>${photoRecords.length}</small>`:'';
+        const matched=photoRecords.some(photo=>matching.has(photo.id));
+        html=`<span class="atlas-location-pin atlas-location-pin--${mixed?'mixed':found?'found':'unfound'}${matched?' is-match':''}">${symbol}${count}</span>`;
+        icon=L.divIcon({className:'atlas-location-pin-wrap',html,iconSize:[38,38],iconAnchor:[19,19]});
+        title=`${photoRecords.length} photo${photoRecords.length===1?'':'s'} · ${photoRecords[0].place}`;
+      }
+      const marker=L.marker([lat,lng],{icon,title,keyboard:true,photoRecords,foundRecords,unfoundRecords,kind,isMatch:photoRecords.some(photo=>matching.has(photo.id))});
+      marker.on('click',()=>{
+        if(kind!=='photo'){
+          if(unfoundRecords.length){this.leafletMap.flyTo([lat,lng],Math.max(this.leafletMap.getZoom()+1,this.discoveryZoom),{duration:.4});return;}
+          if(foundRecords[0])this.onSelect(foundRecords[0].id);
+          return;
+        }
+        const photo=photoRecords[0];
+        if(this.found.has(photo.id)){this.onSelect(photo.id);return;}
+        Promise.resolve(this.onDiscover?.([photo])).then(()=>this.onSelect(photo.id)).catch(()=>{});
+      });
+      markers.push(marker);
+    };
+    if(close){
+      for(const location of groups.values())for(const photo of location.photos)createMarker([photo],location.lat,location.lng,'photo',this.found.has(photo.id)?[photo]:[],this.found.has(photo.id)?[]:[photo]);
+    }else{
+      for(const location of groups.values()){
+        const foundRecords=location.photos.filter(photo=>this.found.has(photo.id));
+        const unfoundRecords=location.photos.filter(photo=>!this.found.has(photo.id));
+        createMarker(location.photos,location.lat,location.lng,'location',foundRecords,unfoundRecords);
+      }
+    }
+    this.markerLayer.clearLayers();this.markerLayer.addLayers(markers);this.lastClose=close;
   }
   globePoint(lat,lng){
     const phi=lat*Math.PI/180,phi0=this.globeCenterLat*Math.PI/180,delta=(lng-this.globeCenterLng)*Math.PI/180;
@@ -426,62 +543,89 @@ class AtlasMap {
   renderPins(){
     const close=this.scale>=this.discoveryScale,globeMode=this.mode==='globe'&&this.scale/this.overviewScale<=5;
     const width=this.element.clientWidth,height=this.element.clientHeight;
+    const flatCenter=this.mode==='globe'?project(this.globeCenterLat,this.globeCenterLng):{x:700-this.pan.x/this.scale,y:350-this.pan.y/this.scale};
+    const flatPan={x:-(flatCenter.x-700)*this.scale,y:-(flatCenter.y-350)*this.scale};
+    const worldPoint=photo=>project(photo.lat,photo.lng);
     const screenPoint=photo=>{
       if(globeMode){const point=this.globePoint(photo.lat,photo.lng);if(point.z<=0)return null;const radius=Math.min(width*.82,height*.82)*.47*(this.scale/this.overviewScale);return{x:width/2+point.x*radius,y:height/2-point.y*radius,globe:true};}
-      const point=project(photo.lat,photo.lng);return{x:(point.x-700)*this.scale+this.pan.x+width/2,y:(point.y-350)*this.scale+this.pan.y+height/2,globe:false};
+      const point=worldPoint(photo);return{x:(point.x-700)*this.scale+flatPan.x+width/2,y:(point.y-350)*this.scale+flatPan.y+height/2,globe:false};
     };
     const withinView=point=>point&&point.x>=25&&point.x<=width-25&&point.y>=35&&point.y<=height-4;
-    const foundLocations=new Map();
-    for(const photo of this.allPhotos){
-      if(!this.found.has(photo.id)||photo.lat===null)continue;
-      const key=`${photo.lat.toFixed(5)},${photo.lng.toFixed(5)}`;
-      if(foundLocations.has(key))continue;
-      const point=screenPoint(photo);if(withinView(point))foundLocations.set(key,{photo,point});
-    }
-    const starGroups=[];
-    for(const [location,{photo,point}] of foundLocations){
-      const group=starGroups.find(item=>Math.hypot(item.point.x-point.x,item.point.y-point.y)<27);
-      if(group){group.locations.push(location);group.photos.push(photo);group.point.x=(group.point.x*(group.photos.length-1)+point.x)/group.photos.length;group.point.y=(group.point.y*(group.photos.length-1)+point.y)/group.photos.length;}
-      else starGroups.push({point:{...point},locations:[location],photos:[photo]});
-    }
-    const matchingIds=new Set(this.photos.map(photo=>photo.id));
-    const unfoundGroups=[];
-    if(!close){for(const photo of this.allPhotos){if(this.found.has(photo.id)||photo.lat===null)continue;const point=screenPoint(photo);if(!withinView(point))continue;
-      const group=unfoundGroups.find(item=>Math.hypot(item.point.x-point.x,item.point.y-point.y)<27);
-      if(group){group.photos.push(photo);group.matched ||= matchingIds.has(photo.id);group.point.x=(group.point.x*(group.photos.length-1)+point.x)/group.photos.length;group.point.y=(group.point.y*(group.photos.length-1)+point.y)/group.photos.length;}
-      else unfoundGroups.push({point:{...point},photos:[photo],matched:matchingIds.has(photo.id)});
-    }}
-    const visiblePhotos=close?this.allPhotos.filter(photo=>!this.found.has(photo.id)&&photo.lat!==null).map(photo=>({photo,point:screenPoint(photo)})).filter(item=>withinView(item.point)):[];
-    const photoGroups=[];
-    for(const item of visiblePhotos){
-      let group=photoGroups.find(candidate=>candidate.items.some(other=>Math.hypot(other.point.x-item.point.x,other.point.y-item.point.y)<62));
-      if(!group){group={items:[]};photoGroups.push(group);}
-      group.items.push(item);
-    }
-    for(const group of photoGroups){
-      const {items}=group;
-      const center={x:items.reduce((sum,item)=>sum+item.point.x,0)/items.length,y:items.reduce((sum,item)=>sum+item.point.y,0)/items.length};
-      const overlapsStar=starGroups.some(star=>Math.hypot(star.point.x-center.x,star.point.y-center.y)<58);
-      if(items.length===1&&!overlapsStar)continue;
-      items.sort((a,b)=>a.photo.id.localeCompare(b.photo.id));
-      const radius=items.length===1?52:Math.min(86,48+items.length*7);
-      let hash=2166136261;
-      for(const char of items[0].photo.id)hash=Math.imul(hash^char.charCodeAt(0),16777619)>>>0;
-      const startAngle=(hash/0xffffffff)*Math.PI*2;
-      items.forEach((item,index)=>{
-        const angle=startAngle+(Math.PI*2*index/items.length);
-        item.offset={x:center.x+Math.cos(angle)*radius-item.point.x,y:center.y+Math.sin(angle)*radius-item.point.y};
+    const keepInView=(point,offset)=>({
+      x:Math.max(25,Math.min(width-25,point.x+offset.x))-point.x,
+      y:Math.max(35,Math.min(height-4,point.y+offset.y))-point.y
+    });
+    const clusterKey=(world,screen,pixelSize)=>{
+      if(screen.globe)return `g:${Math.floor(screen.x/pixelSize)}:${Math.floor(screen.y/pixelSize)}`;
+      const cell=Math.pow(2,Math.ceil(Math.log2(pixelSize/this.scale)));
+      return `w:${Math.floor(world.x/cell)}:${Math.floor(world.y/cell)}`;
+    };
+    const makeGroups=(photos,pixelSize)=>{
+      const groups=new Map();
+      for(const photo of photos){
+        if(photo.lat===null)continue;
+        const point=screenPoint(photo);if(!point)continue;
+        const world=worldPoint(photo),key=clusterKey(world,point,pixelSize);
+        let group=groups.get(key);
+        if(!group){group={members:[]};groups.set(key,group);}
+        group.members.push({photo,point,world});
+      }
+      return [...groups.values()].map(group=>{
+        // Keep a cluster visible when its average lies just outside the map,
+        // even though some of its member locations are still on screen.
+        const visible=group.members.filter(member=>withinView(member.point));
+        const members=visible.length?visible:group.members;
+        return {
+          photos:group.members.map(member=>member.photo),
+          inView:visible.length>0,
+          point:{x:members.reduce((sum,item)=>sum+item.point.x,0)/members.length,y:members.reduce((sum,item)=>sum+item.point.y,0)/members.length,globe:members[0].point.globe},
+          worldPoint:{x:members.reduce((sum,item)=>sum+item.world.x,0)/members.length,y:members.reduce((sum,item)=>sum+item.world.y,0)/members.length}
+        };
       });
+    };
+    const foundByLocation=new Map();
+    for(const photo of this.allPhotos){if(!this.found.has(photo.id)||photo.lat===null)continue;const key=`${photo.lat.toFixed(5)},${photo.lng.toFixed(5)}`;if(!foundByLocation.has(key))foundByLocation.set(key,{...photo,locationKey:key});}
+    const allStarGroups=makeGroups([...foundByLocation.values()],32).map(group=>({...group,locations:group.photos.map(photo=>photo.locationKey)}));
+    const starGroups=allStarGroups.filter(group=>group.inView);
+    const matchingIds=new Set(this.photos.map(photo=>photo.id));
+    const allUnfoundGroups=close?[]:makeGroups(this.allPhotos.filter(photo=>!this.found.has(photo.id)),32).map(group=>({...group,matched:group.photos.some(photo=>matchingIds.has(photo.id))}));
+    for(const group of allUnfoundGroups){
+      const nearest=allStarGroups.map(star=>({star,distance:Math.hypot(star.point.x-group.point.x,star.point.y-group.point.y)})).sort((a,b)=>a.distance-b.distance)[0];
+      if(!nearest||nearest.distance>=72)continue;
+      let angle=Math.atan2(group.point.y-nearest.star.point.y,group.point.x-nearest.star.point.x);
+      if(nearest.distance<1){let hash=2166136261;for(const char of group.photos[0].id)hash=Math.imul(hash^char.charCodeAt(0),16777619)>>>0;angle=(hash/0xffffffff)*Math.PI*2;}
+      const pushDistance=Math.max(0,68-nearest.distance)+8;
+      group.offset=keepInView(group.point,{x:Math.cos(angle)*pushDistance,y:Math.sin(angle)*pushDistance});
+    }
+    const visibleUnfoundGroups=allUnfoundGroups.filter(group=>group.inView);
+    const visiblePhotos=[];
+    if(close){
+      const groups=makeGroups(this.allPhotos.filter(photo=>!this.found.has(photo.id)),64);
+      for(const group of groups){
+        const items=group.photos.map(photo=>({photo,point:screenPoint(photo),worldPoint:worldPoint(photo)})).filter(item=>item.point);
+        const overlapsStar=allStarGroups.some(star=>Math.hypot(star.point.x-group.point.x,star.point.y-group.point.y)<58);
+        if(items.length===1&&!overlapsStar){visiblePhotos.push(...items.filter(item=>withinView(item.point)));continue;}
+        items.sort((a,b)=>a.photo.id.localeCompare(b.photo.id));
+        const radius=items.length===1?52:Math.min(86,48+items.length*7);
+        let hash=2166136261;
+        for(const char of items[0].photo.id)hash=Math.imul(hash^char.charCodeAt(0),16777619)>>>0;
+        const startAngle=(hash/0xffffffff)*Math.PI*2;
+        items.forEach((item,index)=>{
+          const angle=startAngle+(Math.PI*2*index/items.length);
+          item.offset=keepInView(item.point,{x:group.point.x+Math.cos(angle)*radius-item.point.x,y:group.point.y+Math.sin(angle)*radius-item.point.y});
+          if(withinView({x:item.point.x+item.offset.x,y:item.point.y+item.offset.y}))visiblePhotos.push(item);
+        });
+      }
     }
     document.getElementById('map-count').textContent=close?'Click a photo to uncover it':'Click a marker to open a memory';
     const targets=new Map();
-    for(const group of starGroups){const key='star:'+group.locations.sort().join('|');targets.set(key,{photo:group.photos[0],point:group.point,type:group.photos.length>1?'cluster':'star',count:group.photos.length,photos:group.photos});}
-    for(const group of unfoundGroups){const photo=group.photos[0],key='unfound:'+group.photos.map(item=>item.id).sort().join('|');targets.set(key,{photo,point:group.point,type:group.photos.length>1?'unfound-cluster':'unfound',count:group.photos.length,photos:group.photos,matched:group.matched});}
-    for(const {photo,point,offset} of visiblePhotos)targets.set('photo:'+photo.id,{photo,point,offset,type:'photo'});
+    for(const group of starGroups){const key='star:'+group.locations.sort().join('|');targets.set(key,{photo:group.photos[0],point:group.point,worldPoint:group.worldPoint,type:group.photos.length>1?'cluster':'star',count:group.photos.length,photos:group.photos});}
+    for(const group of visibleUnfoundGroups){const photo=group.photos[0],key='unfound:'+group.photos.map(item=>item.id).sort().join('|');targets.set(key,{photo,point:group.point,worldPoint:group.worldPoint,offset:group.offset,type:group.photos.length>1?'unfound-cluster':'unfound',count:group.photos.length,photos:group.photos,matched:group.matched});}
+    for(const {photo,point,worldPoint,offset} of visiblePhotos)targets.set('photo:'+photo.id,{photo,point,worldPoint,offset,type:'photo'});
     for(const [key,entry] of this.pinNodes){if(!targets.has(key)){entry.button.remove();this.pinNodes.delete(key);}}
-    for(const [key,{photo,point,offset,type,count,photos,matched}] of targets){
+    for(const [key,{photo,point,worldPoint,offset,type,count,photos,matched}] of targets){
       let entry=this.pinNodes.get(key);
-      if(!entry||entry.photo!==photo||entry.type!==type){entry?.button.remove();const button=document.createElement('button');button.type='button';button.addEventListener('pointerdown',event=>event.stopPropagation());button.onclick=event=>{event.stopPropagation();if((type==='unfound-cluster'||type==='unfound'||type==='photo')&&!this.found.has(photo.id)){Promise.resolve(this.onDiscover?.([photo])).then(()=>this.onSelect(photo.id)).catch(()=>{});return;}this.onSelect(photo.id);};this.pins.append(button);entry={button,photo,type};this.pinNodes.set(key,entry);}
+      if(!entry||entry.photo!==photo||entry.type!==type){entry?.button.remove();const button=document.createElement('button');button.type='button';button.addEventListener('pointerdown',event=>event.stopPropagation());button.onclick=event=>{event.stopPropagation();if(type==='unfound-cluster'||type==='cluster'){this.expandLocationCluster(photos);return;}if((type==='unfound'||type==='photo')&&!this.found.has(photo.id)){Promise.resolve(this.onDiscover?.([photo])).then(()=>this.onSelect(photo.id)).catch(()=>{});return;}this.onSelect(photo.id);};this.pins.append(button);entry={button,photo,type};this.pinNodes.set(key,entry);}
       const button=entry.button;
       const foundPin=type==='star'||type==='cluster',unfoundPin=type==='unfound'||type==='unfound-cluster';
       button.className=foundPin?'pin location-star'+(type==='cluster'?' clustered-star':''):type==='unfound-cluster'?'pin unfound-location clustered-unfound'+(matched?' search-result':''):type==='unfound'?'pin unfound-location'+(matched?' search-result':''):type==='photo'?'pin photo-pin'+(matchingIds.has(photo.id)?' search-result':'')+(photo.id===this.selected?' selected':''):'pin';
@@ -489,8 +633,8 @@ class AtlasMap {
       if(type==='star'||type==='cluster')button.innerHTML=`<span aria-hidden="true">★</span>${type==='cluster'?`<small aria-hidden="true">${count}</small>`:''}`;
       else if(unfoundPin)button.innerHTML=count>1?`<span aria-hidden="true">✦</span><small aria-hidden="true">${count}</small>`:'<span aria-hidden="true">✦</span>';
       else button.innerHTML=`<span class="pin-image">${this.photoMarkup(photo)}</span><span class="pin-dot"></span>`;
-      button.style.left=point.globe?point.x+(offset?.x||0)+'px':project(photo.lat,photo.lng).x+(offset?.x||0)/this.scale+'px';
-      button.style.top=point.globe?point.y+(offset?.y||0)+'px':project(photo.lat,photo.lng).y+(offset?.y||0)/this.scale+'px';
+      button.style.left=point.globe?point.x+(offset?.x||0)+'px':worldPoint.x+(offset?.x||0)/this.scale+'px';
+      button.style.top=point.globe?point.y+(offset?.y||0)+'px':worldPoint.y+(offset?.y||0)/this.scale+'px';
       button.style.transform=point.globe?'translate(-50%,-50%)':`translate(-50%,-${type==='photo'?'100%':'50%'}) scale(${1/this.scale})`;
     }
   }

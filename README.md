@@ -57,7 +57,8 @@ The password and decryption key are never written to cookies or local storage. A
 - `index.html`, `styles.css`, `app.js`: game interface and interactions.
 - `data.js`: search, rendering, and library validation.
 - `vault.js`, `crypto.js`: encrypted index/media handling.
-- `map.js`: offline world map gestures and discovery.
+- `map.js`: Leaflet street map, location clustering, and the rotatable globe view.
+- `assets/vendor/leaflet/`: locally vendored Leaflet and MarkerCluster browser libraries and licenses.
 - `tools/package_private_library.rb`: local media encryption/package builder.
 - `tools/aes_gcm.swift`: CryptoKit AES-GCM helper used by the package builder because the system Ruby OpenSSL is linked against LibreSSL.
 - `tools/media_metadata.m`: local EXIF and QuickTime date/GPS reader.
@@ -68,3 +69,14 @@ After changing JavaScript source files, rebuild the browser bundle:
 ```sh
 python3 tools/build.py
 ```
+
+The flat map uses Leaflet 1.9.4 and Leaflet.markercluster 1.5.3, both served from this repository. OpenStreetMap raster tiles are loaded only for the area a visitor views; keep the visible attribution in the map. Tile requests reveal the approximate map viewport to OpenStreetMap. Do not prefetch or package tiles from `tile.openstreetmap.org`. The bundled world SVG is still used by the globe view.
+
+To run the real-browser map interaction check, generate the test page and serve the repository:
+
+```sh
+python3 tools/build.py --test
+python3 -m http.server 4173 --bind 127.0.0.1
+```
+
+Then open `http://127.0.0.1:4173/tests/browser.html`. It drives mouse drag and wheel events through Leaflet and checks map clustering and photo clicks.

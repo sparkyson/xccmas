@@ -226,6 +226,35 @@ dialog h2{color:#124735}
 }
 @media(max-width:480px){.book-shell{height:min(740px,88vh);min-height:520px}.cover-heading{top:8%;left:8%;width:84%}.cover-heading h1{font-size:36px}.cipher-lock{top:30%;right:3%;width:92px;height:276px;padding:8px 7px}.cipher-wheels{gap:6px}.cipher-wheel-row{height:48px;gap:3px;padding:3px}.cipher-window{height:34px}.cipher-wheel{font-size:25px}.book-unlock-form{top:57%;left:6.5%;width:60%}.book-input-wrap{height:54px}.book-unlock{min-width:180px;height:60px;font-size:20px}}
 
+/* Leaflet owns map movement, scale, and marker placement in atlas mode. */
+.leaflet-map{position:absolute;z-index:1;inset:0;background:transparent}
+.leaflet-container{font-family:inherit;background:transparent;outline:0}
+.leaflet-tile-pane{filter:saturate(.78) sepia(.08)}
+.leaflet-control-attribution{padding:3px 6px!important;border-radius:4px 0 0!important;background:#fbf4e4eF!important;color:#374838!important;font:10px/1.35 system-ui,sans-serif!important}
+.leaflet-control-attribution a{color:#174c3a!important}
+.leaflet-container a{color:#174c3a}
+.map.globe-mode .leaflet-map,.map.globe-flat-zoom .leaflet-map{display:none!important}
+.atlas-cluster-wrap,.atlas-location-pin-wrap,.atlas-photo-pin-wrap{border:0!important;background:transparent!important}
+.atlas-cluster{position:relative;width:46px;height:46px;display:grid;place-items:center;border:2px solid #fff4d5;border-radius:50%;background:radial-gradient(circle at 34% 28%,#fff5ce,#d7a93e 76%,#986817);color:#fff8df;text-shadow:0 1px 2px #684a13;box-shadow:0 3px 9px #30271955,0 0 0 3px #d4ae5270;font:25px/1 Georgia,serif}
+.atlas-cluster small{position:absolute;right:-8px;top:-7px;min-width:21px;height:21px;padding:0 4px;display:grid;place-items:center;border:1px solid #fff4d5;border-radius:12px;background:#a33d32;color:#fff9e6;font:700 11px/1 system-ui,sans-serif;text-shadow:none}
+.atlas-cluster--unfound{background:radial-gradient(circle at 34% 28%,#ca735a,#9b4036 74%,#69271f)}
+.atlas-cluster--mixed{background:linear-gradient(135deg,#d9ac42 0 50%,#a33d32 50%);font-size:20px}
+.atlas-cluster--mixed i{font-style:normal;font-size:14px}
+.atlas-cluster.is-match{outline:4px solid #d6ae4b99;outline-offset:3px}
+.atlas-location-pin{position:relative;width:38px;height:38px;display:grid;place-items:center;border:2px solid #fff5d5;border-radius:50%;background:radial-gradient(circle at 34% 27%,#fff4c2,#d9aa3c 75%,#976716);color:#fff9df;text-shadow:0 1px 2px #624610;font:28px/1 Georgia,serif;box-shadow:0 3px 8px #2c251b65}
+.atlas-location-pin--unfound{background:radial-gradient(circle at 34% 27%,#ca735a,#a24438 76%,#6e2922)}
+.atlas-location-pin--mixed{background:linear-gradient(135deg,#d9ac42 0 50%,#a33d32 50%)}
+.atlas-location-pin--mixed i{font-style:normal;font-size:18px}
+.atlas-location-pin small{position:absolute;right:-7px;top:-7px;min-width:19px;height:19px;padding:0 3px;display:grid;place-items:center;border:1px solid #fff5d5;border-radius:12px;background:#214c3d;color:#fff9e6;font:700 10px/1 system-ui,sans-serif;text-shadow:none}
+.atlas-location-pin.is-match,.atlas-photo-pin.is-match{outline:4px solid #d6ae4b99;outline-offset:3px}
+.atlas-photo-pin{position:relative;display:block;width:56px;height:64px;padding:3px;border:2px solid #a33d32;border-radius:7px;background:#fff9e8;box-shadow:0 4px 10px #2c251b60}
+.atlas-photo-pin .photo{display:block;width:100%;height:100%;object-fit:contain;background:#e6decb;border-radius:3px}
+.atlas-photo-pin.is-found{border-color:#d6aa3c;box-shadow:0 0 0 3px #fff3cc,0 4px 10px #2c251b60}
+.atlas-photo-pin.is-match{box-shadow:0 0 0 4px #d6ae4b99,0 4px 10px #2c251b60}
+.leaflet-marker-icon{transition:filter .12s ease}
+.leaflet-marker-icon:hover{filter:brightness(1.08)}
+@media(max-width:800px){.leaflet-control-attribution{font-size:9px!important}.atlas-photo-pin{width:50px;height:58px}}
+
 /* Zoom context for the offline atlas. */
 .city-labels{position:absolute;inset:0;pointer-events:none;overflow:visible}
 .city-label{position:absolute;z-index:1;display:block;padding:2px 5px;border:1px solid #fff9e8;border-radius:4px;background:#fff9e8dc;color:#23483a;font:600 11px/1.2 Georgia,"Times New Roman",serif;white-space:nowrap;box-shadow:0 1px 3px #34453230}
