@@ -153,6 +153,48 @@ dialog h2{color:#124735}
 @media(max-width:480px){.book-shell{height:min(740px,88vh);min-height:520px}.book-cover{left:5%}.cover-heading{top:8%;left:8%;width:84%}.cover-heading h1{font-size:36px}.cipher-lock{top:30%;right:3%;width:92px;height:276px;padding:8px 7px}.cipher-wheels{gap:6px}.cipher-wheel-row{height:48px;gap:3px;padding:3px}.cipher-window{height:34px}.cipher-wheel{font-size:25px}.cipher-indicator{width:8px;height:8px;flex-basis:8px}.book-unlock-form{top:57%;left:6.5%;width:60%}.book-input-wrap{height:54px}.book-input-wrap input{font-size:15px;padding-left:9px;padding-right:42px;letter-spacing:.18em}.reveal-password{right:8px}.book-unlock{min-width:180px;height:60px;font-size:20px}.book-privacy{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.cipher-wheel-row.turning .cipher-wheel{animation:none}}
 
+/* Random map entrance and the picture Connections game. */
+.connections-dialog{position:fixed;inset:0;width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;padding:24px;overflow:auto;border:0;background:#f4efe3ed;backdrop-filter:blur(8px)}
+.connections-dialog::backdrop{background:#15281d8c;backdrop-filter:blur(3px)}
+.connections-page{width:min(820px,100%);margin:0 auto 30px}
+.connections-top{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:4px 0 14px;border-bottom:1px solid #d6c9aa}
+.connections-top h1{margin-top:4px;color:var(--green);font:500 clamp(31px,5vw,45px)/1.08 Georgia,serif;letter-spacing:-1px}
+.connections-close{width:42px;height:42px;border:1px solid #d2c49f;border-radius:50%;background:#fbf8ef;color:var(--green);font-size:28px;line-height:1}
+.connections-intro{max-width:620px;margin:15px auto 18px;text-align:center;color:#6b6b5d;font-size:13px;line-height:1.55}
+.connections-solved{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.connections-slot{display:grid;place-items:center;min-height:84px;border:1px dashed #d1c5aa;border-radius:8px;background:#f9f6ed;color:#9a927f;font:12px Georgia,serif}
+.connections-photo{position:relative;display:block;width:100%;min-width:0;height:112px;padding:0;overflow:hidden;border:1px solid #cbb774;border-radius:8px;background:var(--green);text-align:left;cursor:pointer}
+.connections-photo:hover{outline:3px solid #d6ae4b99;outline-offset:2px}
+.connections-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.connections-photo:after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,#101d17d9)}
+.connections-photo-label{position:absolute;z-index:1;right:6px;bottom:6px;left:7px;color:#fff9e8;font-size:10px;font-weight:700;line-height:1.25;text-shadow:0 1px 3px #000}
+.connections-photo-label small{display:block;margin-top:3px;color:#f6dfa0;font-size:9px;font-weight:500}
+.connections-board{padding:17px;border:1px solid #d3c298;border-radius:12px;background:#fcf9f0;box-shadow:var(--shadow)}
+.connections-board-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;color:#747264;font-size:11px}
+.connections-board-head strong{color:#244a38;font:600 17px Georgia,serif}
+.connections-unlimited{padding:4px 7px;border:1px solid #d6c69d;border-radius:12px;background:#f4edda;color:#806827;font-size:9px;font-weight:750;white-space:nowrap}
+.connections-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.connections-tile{min-height:68px;padding:8px 5px;border:1px solid #cdbd96;border-radius:8px;background:#f2ecdc;color:#283e32;font-size:clamp(10px,1.35vw,13px);font-weight:700;line-height:1.25;box-shadow:0 2px 0 #d9cba9;overflow-wrap:anywhere}
+.connections-tile:hover{background:#eee4ca}
+.connections-tile.selected{transform:translateY(1px);border-color:#174735;background:#174735;color:#fff8e6;box-shadow:0 1px 0 #103326}
+.connections-tile.hint-highlight{outline:3px solid #e1c36d;outline-offset:1px;background:#876f2d;color:#fffbe8}
+.connections-feedback{min-height:24px;margin:11px 0 2px;text-align:center;color:#6b6a5d;font-size:12px;font-weight:650}
+.connections-feedback.good{color:#236344}.connections-feedback.bad{color:#984537}
+.connections-actions{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:5px}
+.connections-actions .outline{font-size:12px;padding:9px 13px}.connections-actions .hint{border-color:#c3a658;background:#f1e4bb;color:#68531f}
+.connections-actions button:disabled{opacity:.45;cursor:default}
+.connections-submit{min-width:112px;padding:10px 15px;border:1px solid #174735;border-radius:7px;background:#174735;color:#fff8e6;font-size:12px;font-weight:700}
+.connections-submit:disabled{opacity:.4;cursor:default}
+.connections-empty{grid-column:1/-1;padding:20px;text-align:center;color:#7a6850;font-size:13px;line-height:1.5}
+.connections-viewer[hidden]{display:none}
+.connections-viewer{position:fixed;z-index:20;inset:0;display:flex;flex-direction:column;align-items:center;overflow:auto;padding:clamp(12px,4vw,36px);background:#f4efe3}
+.connections-viewer-top{display:flex;align-items:center;justify-content:space-between;width:min(900px,100%);flex:0 0 auto}
+.connections-viewer-content{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:12px;width:min(900px,100%);min-height:0;padding:16px 0}
+.connections-viewer-content .photo{display:block;width:auto;height:auto;max-width:100%;max-height:min(70vh,720px);object-fit:contain;border:8px solid #fffaf0;border-radius:3px;box-shadow:0 8px 26px #392d1c30}
+.connections-viewer-caption{text-align:center;color:#31503e;font:600 clamp(17px,2.4vw,24px)/1.25 Georgia,serif}
+.connections-viewer-date{color:#777466;font-size:12px}
+@media(max-width:620px){.connections-dialog{padding:14px 10px}.connections-page{margin-bottom:20px}.connections-intro{margin:12px 4px 14px;font-size:12px}.connections-solved{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.connections-slot{min-height:58px}.connections-photo{height:88px}.connections-board{padding:12px 9px}.connections-board-head{flex-wrap:wrap;justify-content:center}.connections-board-head strong{width:100%;text-align:center}.connections-tiles{gap:6px}.connections-tile{min-height:65px;padding:6px 3px;font-size:11px}.connections-actions{gap:6px}.connections-actions .outline,.connections-submit{padding:9px 10px;font-size:11px}}
+
 /* Physical materials from the atlas lock concept. */
 .book-dialog{background-color:#f1e4c9;background-image:linear-gradient(180deg,#fff8e51a,#c9ad7222),url("assets/atlas-paper-texture.jpg");background-size:cover,768px 768px;background-position:center,0 0;background-repeat:no-repeat,repeat}
 .book-spine{background-color:#0b3828;background-image:linear-gradient(90deg,#06281ec9,#174c37a6 42%,#06271eaa),url("assets/book-leather-texture.jpg");background-size:cover,460px 460px;background-position:center,center;background-repeat:no-repeat,repeat}

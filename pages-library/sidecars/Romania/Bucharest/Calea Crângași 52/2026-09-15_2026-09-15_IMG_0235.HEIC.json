@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-09-15_2026-09-15_IMG_0235.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "head resting",
+    "head resting on shoulder",
     "concrete wall",
-    "black shirt",
-    "blue tank top",
-    "smiling",
-    "close together",
-    "earrings"
+    "dark tank top",
+    "black t-shirt",
+    "gold earring",
+    "gray hair",
+    "gray beard",
+    "yellow logo",
+    "ear",
+    "arm"
   ],
   "contextKeywords": [
     "Romania",

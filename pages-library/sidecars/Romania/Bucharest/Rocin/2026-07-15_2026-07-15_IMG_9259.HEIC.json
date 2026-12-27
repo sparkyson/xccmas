@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-07-15_2026-07-15_IMG_9259.HEIC",
   "kind": "image",
   "keywords": [
-    "night",
-    "cars",
-    "trees",
-    "streetlights",
-    "buildings",
-    "sky",
+    "car",
+    "tree",
+    "streetlight",
+    "vehicle",
+    "pavement",
     "shadow",
-    "pavement"
+    "lamp",
+    "structure",
+    "night",
+    "road"
   ],
   "contextKeywords": [
     "Romania",

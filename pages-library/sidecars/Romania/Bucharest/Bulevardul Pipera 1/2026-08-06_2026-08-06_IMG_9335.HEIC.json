@@ -1,16 +1,14 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-08-06_2026-08-06_IMG_9335.HEIC",
   "kind": "image",
   "keywords": [
-    "man",
-    "woman",
     "wine bottle",
-    "curtains",
+    "blue shirt",
+    "watch",
+    "glasses",
     "wood floor",
-    "t-shirt",
-    "smiling",
-    "holding"
+    "smile"
   ],
   "contextKeywords": [
     "Romania",

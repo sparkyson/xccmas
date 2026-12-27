@@ -1,16 +1,14 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-06-25_2025-06-25_IMG_6582.HEIC",
   "kind": "image",
   "keywords": [
-    "two women",
-    "smiling",
-    "holding plates",
-    "pizza",
+    "plate",
+    "food",
     "glasses",
-    "jeans",
-    "window",
-    "indoor"
+    "patterned top",
+    "pink cardigan",
+    "dark pant"
   ],
   "contextKeywords": [
     "Romania",

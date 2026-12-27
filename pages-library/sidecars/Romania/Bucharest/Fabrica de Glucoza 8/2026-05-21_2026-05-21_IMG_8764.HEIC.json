@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-05-21_2026-05-21_IMG_8764.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "smiling",
     "can",
-    "black shirt",
-    "backpack",
-    "street",
-    "clouds",
-    "metal barrier"
+    "purple",
+    "strap",
+    "glasses",
+    "streetlight",
+    "sign",
+    "tree",
+    "road",
+    "barrier"
   ],
   "contextKeywords": [
     "Romania",

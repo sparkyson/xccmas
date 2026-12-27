@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-10-09_2026-10-09_IMG_0396.HEIC",
   "kind": "image",
   "keywords": [
-    "shoes",
-    "jeans",
+    "green sneaker",
+    "white sneaker",
     "glasses",
     "ashtray",
+    "cigarette pack",
     "plant",
     "umbrella",
     "step",
-    "drink"
+    "box",
+    "glass"
   ],
   "contextKeywords": [
     "Romania",

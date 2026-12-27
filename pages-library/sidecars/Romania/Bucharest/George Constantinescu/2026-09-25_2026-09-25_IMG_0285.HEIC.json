@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-09-25_2026-09-25_IMG_0285.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "smiling",
-    "posing",
-    "phone",
-    "jeans",
-    "shoes",
+    "standing",
+    "arm",
+    "bracelet",
+    "watch",
+    "floor",
     "wall",
-    "mirror"
+    "door",
+    "sign",
+    "pose"
   ],
   "contextKeywords": [
     "Romania",

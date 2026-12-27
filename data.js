@@ -1,5 +1,33 @@
 export const FILTER_TAGS = ['Snow','Christmas trees','Family','Night lights'];
 export const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const keywordIrregulars = {people:'person',men:'man',women:'woman',children:'child',feet:'foot',teeth:'tooth',mice:'mouse',geese:'goose',buses:'bus',gases:'gas',statuses:'status'};
+const keywordNoSingular = new Set(['glasses','sunglasses','headphones','clothes','series','species','news']);
+export function normalizeKeyword(value) {
+  const text=normalize(value).replace(/[’']/g,'').replace(/[_\s]+/g,' ').trim().replace(/\s+/g,' ');
+  if(!text)return '';
+  const words=text.split(' '),last=words.at(-1);
+  let singular=keywordIrregulars[last]||last;
+  if(!keywordIrregulars[last]&&!keywordNoSingular.has(last)){
+    if(singular.length>4&&/[^aeiou]ies$/.test(singular))singular=singular.slice(0,-3)+'y';
+    else if(singular.length>4&&/(ches|shes|sses|xes|zes)$/.test(singular))singular=singular.slice(0,-2);
+    else if(singular.length>3&&/s$/.test(singular)&&!/(ss|us|is)$/.test(singular))singular=singular.slice(0,-1);
+  }
+  words[words.length-1]=singular;
+  return words.join(' ');
+}
+export const IGNORED_KEYWORDS = new Set([
+  'two people','smiling','jeans','window','close-up','man','woman','person','kissing','sky','shoes','black shirt','curly hair','building','sunlight','backpack','close together','buildings','t-shirt','water','beard','phone','flowers','green jacket','reflection','striped shirt','clouds','headphones','curtains','hand'
+].map(normalizeKeyword));
+export function cleanKeywords(values,{limit=30}={}) {
+  const result=[],seen=new Set();
+  for(const value of values||[]){
+    const keyword=normalizeKeyword(value);
+    if(!keyword||IGNORED_KEYWORDS.has(keyword)||seen.has(keyword))continue;
+    seen.add(keyword);result.push(keyword);
+    if(result.length>=limit)break;
+  }
+  return result;
+}
 function matchesDate(date,iso,input) {
   const tokens = value => normalize(value).split(/[^a-z0-9]+/).filter(Boolean);
   const formats = ['long','short'].map(month => date.toLocaleDateString('en-GB',{day:'numeric',month,year:'numeric'}));

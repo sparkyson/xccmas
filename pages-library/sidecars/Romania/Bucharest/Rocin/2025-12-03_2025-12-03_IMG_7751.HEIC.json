@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-12-03_2025-12-03_IMG_7751.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
     "laptop",
-    "phone",
-    "whiteboard",
+    "cup",
     "projector",
-    "text wall",
+    "whiteboard",
+    "text",
     "table",
-    "chairs"
+    "chair",
+    "ceiling",
+    "light",
+    "sign"
   ],
   "contextKeywords": [
     "Romania",

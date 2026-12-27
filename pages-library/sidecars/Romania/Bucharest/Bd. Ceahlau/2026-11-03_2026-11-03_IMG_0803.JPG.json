@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-11-03_2026-11-03_IMG_0803.JPG",
   "kind": "image",
   "keywords": [
-    "two people",
-    "smiling",
-    "making hand signs",
-    "black shirts",
-    "window",
-    "beard",
-    "close-up",
-    "funny faces"
+    "face",
+    "eye",
+    "tooth",
+    "hair",
+    "skin",
+    "finger",
+    "mouth",
+    "glasses",
+    "frame"
   ],
   "contextKeywords": [
     "Romania",

@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-09-09_2026-09-09_IMG_0192.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "smiling",
-    "trees",
-    "green shirt",
-    "black shirt",
-    "earrings",
-    "outdoors",
-    "close-up"
+    "tree",
+    "earring",
+    "mouth",
+    "shirt",
+    "glasses",
+    "hair",
+    "ear",
+    "smile",
+    "face",
+    "arm"
   ],
   "contextKeywords": [
     "Romania",

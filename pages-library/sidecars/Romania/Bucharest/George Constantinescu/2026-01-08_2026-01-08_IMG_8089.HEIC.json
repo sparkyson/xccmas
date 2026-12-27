@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-01-08_2026-01-08_IMG_8089.HEIC",
   "kind": "image",
   "keywords": [
-    "man",
-    "woman",
-    "smiling",
     "shirtless",
     "red pot",
-    "kitchen",
-    "hand",
-    "hair"
+    "earring",
+    "glove",
+    "skin",
+    "hair",
+    "smile",
+    "nose",
+    "eye",
+    "mouth"
   ],
   "contextKeywords": [
     "Romania",

@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-11-17_2025-11-17_IMG_7646.HEIC",
   "kind": "image",
   "keywords": [
-    "concrete bench",
-    "chalk writing",
-    "san diego",
-    "new york",
+    "concrete",
+    "chalk",
+    "text",
+    "sidewalk",
+    "lettering",
     "pavement",
-    "foot",
-    "jeans",
-    "shoe"
+    "graffiti",
+    "colorful",
+    "word",
+    "angle"
   ],
   "contextKeywords": [
     "United States of America",

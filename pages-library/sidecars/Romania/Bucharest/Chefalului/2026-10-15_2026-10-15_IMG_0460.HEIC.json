@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-10-15_2026-10-15_IMG_0460.HEIC",
   "kind": "image",
   "keywords": [
-    "person",
-    "phone",
-    "lamp",
     "bed",
-    "curtain",
+    "lamp",
+    "pillow",
     "blanket",
-    "striped sleeves",
-    "orange glow"
+    "light",
+    "night",
+    "head",
+    "cover",
+    "nightstand"
   ],
   "contextKeywords": [
     "Romania",

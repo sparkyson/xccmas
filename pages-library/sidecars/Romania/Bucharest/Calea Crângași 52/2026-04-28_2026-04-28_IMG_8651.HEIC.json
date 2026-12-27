@@ -1,16 +1,15 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-04-28_2026-04-28_IMG_8651.HEIC",
   "kind": "image",
   "keywords": [
     "earbud",
     "earring",
-    "curly hair",
-    "maroon shirt",
-    "blue jeans",
-    "green grass",
-    "building",
-    "sky"
+    "grass",
+    "ear",
+    "mouth",
+    "eye",
+    "clothing"
   ],
   "contextKeywords": [
     "Romania",

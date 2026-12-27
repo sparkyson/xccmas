@@ -1,16 +1,16 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-06-11_2026-06-11_IMG_8937.HEIC",
   "kind": "image",
   "keywords": [
-    "socks",
-    "jeans",
+    "sock",
     "ladybug",
     "clover",
-    "building",
-    "people",
+    "bench",
+    "sign",
+    "grass",
     "outdoor",
-    "bench"
+    "group"
   ],
   "contextKeywords": [
     "Romania",

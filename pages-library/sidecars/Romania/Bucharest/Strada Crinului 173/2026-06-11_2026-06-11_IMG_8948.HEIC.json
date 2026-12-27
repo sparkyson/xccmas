@@ -1,16 +1,15 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-06-11_2026-06-11_IMG_8948.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "kissing",
-    "backpack",
-    "water bottle",
-    "flowers",
-    "trees",
-    "sky",
-    "clouds"
+    "two",
+    "bottle",
+    "tree",
+    "green",
+    "red",
+    "white",
+    "strap"
   ],
   "contextKeywords": [
     "Romania",

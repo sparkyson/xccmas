@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-07-14_2026-07-14_IMG_9254.HEIC",
   "kind": "image",
   "keywords": [
-    "red petal",
-    "heart shape",
+    "heart-shaped petal",
     "white surface",
-    "cracks",
+    "crack",
     "dirt",
+    "red color",
     "texture",
     "single object",
-    "flat lay"
+    "flat surface",
+    "petal shape",
+    "broken edge"
   ],
   "contextKeywords": [
     "Romania",

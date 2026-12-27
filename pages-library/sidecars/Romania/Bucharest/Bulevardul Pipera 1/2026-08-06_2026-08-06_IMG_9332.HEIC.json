@@ -1,16 +1,16 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-08-06_2026-08-06_IMG_9332.HEIC",
   "kind": "image",
   "keywords": [
-    "man",
     "wine bottle",
-    "t-shirt",
-    "curtains",
-    "smiling",
-    "inverted",
+    "blue shirt",
+    "sports club",
+    "grape",
+    "smile",
     "glasses",
-    "window"
+    "text",
+    "bottle"
   ],
   "contextKeywords": [
     "Romania",

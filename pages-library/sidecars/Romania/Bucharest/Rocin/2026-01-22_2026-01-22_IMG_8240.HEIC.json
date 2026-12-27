@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-01-22_2026-01-22_IMG_8240.HEIC",
   "kind": "image",
   "keywords": [
     "glasses",
     "dark sweater",
-    "curly hair",
-    "window",
+    "white tile",
     "desk",
     "monitor",
-    "wall tiles",
-    "perforated surface"
+    "chair",
+    "perforated surface",
+    "curled hair",
+    "glasses frame",
+    "office setting"
   ],
   "contextKeywords": [
     "Romania",

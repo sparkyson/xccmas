@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-10-15_2026-10-15_IMG_0453.HEIC",
   "kind": "image",
   "keywords": [
-    "man",
-    "woman",
     "pumpkin",
-    "kissing",
-    "striped shirt",
     "light",
-    "selfie",
-    "dark room"
+    "head",
+    "face",
+    "eye",
+    "ear",
+    "hair",
+    "skin",
+    "mouth",
+    "tooth"
   ],
   "contextKeywords": [
     "Romania",

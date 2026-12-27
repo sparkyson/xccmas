@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-10-09_2025-10-09_2025-10-09.jpg",
   "kind": "image",
   "keywords": [
-    "people",
-    "signs",
-    "plants",
-    "hanging lights",
-    "floor",
-    "windows",
-    "standing",
-    "walking"
+    "hanging plant",
+    "sign",
+    "standing group",
+    "walking person",
+    "event space",
+    "ceiling light",
+    "floor carpet",
+    "group holding sign",
+    "indoor setting",
+    "dressed in red"
   ],
   "contextKeywords": [
     "Romania",

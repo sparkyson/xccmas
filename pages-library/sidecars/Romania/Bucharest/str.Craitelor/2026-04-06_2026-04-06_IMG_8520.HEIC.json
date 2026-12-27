@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-04-06_2026-04-06_IMG_8520.HEIC",
   "kind": "image",
   "keywords": [
-    "hand",
     "sun",
-    "sky",
     "landscape",
-    "fingers",
+    "finger",
     "silhouette",
     "orange",
-    "dusk"
+    "horizon",
+    "outstretched",
+    "distant",
+    "blurry"
   ],
   "contextKeywords": [
     "Romania",

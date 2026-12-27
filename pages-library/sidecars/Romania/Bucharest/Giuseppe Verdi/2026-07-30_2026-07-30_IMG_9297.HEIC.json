@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-07-30_2026-07-30_IMG_9297.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
     "mirror",
-    "phone",
-    "striped shirt",
-    "jeans",
-    "black shirt",
+    "door",
     "watch",
-    "hand gesture"
+    "arm",
+    "bracelet",
+    "paper",
+    "wall",
+    "ceiling",
+    "light"
   ],
   "contextKeywords": [
     "Romania",

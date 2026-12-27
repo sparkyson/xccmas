@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-06-30_2026-06-30_IMG_9158.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "smiling",
     "sunglasses",
-    "striped shirt",
     "green shirt",
-    "wooden wall",
-    "headphones",
-    "close-up"
+    "striped top",
+    "brown wall",
+    "grinning",
+    "ear",
+    "hair",
+    "tooth",
+    "arm"
   ],
   "contextKeywords": [
     "Romania",

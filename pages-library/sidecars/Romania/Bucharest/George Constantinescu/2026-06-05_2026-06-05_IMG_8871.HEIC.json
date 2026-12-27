@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-06-05_2026-06-05_IMG_8871.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "close faces",
-    "sunset sky",
-    "city buildings",
-    "black shirts",
-    "golden light",
-    "nose touch",
-    "closed eyes"
+    "faces touching",
+    "nose to nose",
+    "eyes closed",
+    "urban backdrop",
+    "golden horizon",
+    "modern architecture",
+    "earring",
+    "hairline",
+    "skin tone"
   ],
   "contextKeywords": [
     "Romania",

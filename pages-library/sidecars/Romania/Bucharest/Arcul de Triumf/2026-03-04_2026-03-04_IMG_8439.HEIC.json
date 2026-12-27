@@ -1,15 +1,16 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-03-04_2026-03-04_IMG_8439.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "close together",
-    "green jacket",
+    "puffy coat",
     "fur hood",
-    "stone tiles",
-    "building",
-    "sunlight",
+    "ear",
+    "hair",
+    "tile floor",
+    "pipe",
+    "box",
+    "wall",
     "shadow"
   ],
   "contextKeywords": [

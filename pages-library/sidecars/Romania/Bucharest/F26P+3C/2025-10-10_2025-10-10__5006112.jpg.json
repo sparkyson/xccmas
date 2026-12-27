@@ -1,16 +1,16 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-10-10_2025-10-10__5006112.jpg",
   "kind": "image",
   "keywords": [
-    "person",
     "tree branch",
-    "jeans",
-    "maroon shirt",
-    "green leaves",
-    "outdoor",
-    "peeking",
-    "hand holding"
+    "tree",
+    "eye",
+    "leaf",
+    "tree trunk",
+    "forest",
+    "branch",
+    "leafy"
   ],
   "contextKeywords": [
     "Romania",

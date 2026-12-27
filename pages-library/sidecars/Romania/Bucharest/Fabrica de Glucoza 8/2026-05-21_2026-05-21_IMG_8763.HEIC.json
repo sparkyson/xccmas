@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-05-21_2026-05-21_IMG_8763.HEIC",
   "kind": "image",
   "keywords": [
-    "man",
-    "woman",
-    "fanta can",
+    "fant",
+    "can",
     "parking lot",
-    "shopping carts",
-    "building",
+    "shopping cart",
+    "sign",
     "car",
-    "sign"
+    "tree",
+    "signage",
+    "pole",
+    "bag"
   ],
   "contextKeywords": [
     "Romania",

@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-06-25_2026-06-25_IMG_9133.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "food",
+    "plate",
+    "fork",
+    "glass",
     "salad",
     "bread",
-    "glasses",
-    "fork",
-    "balcony",
-    "smiling"
+    "bottle",
+    "tray",
+    "table",
+    "chair",
+    "food"
   ],
   "contextKeywords": [
     "Romania",

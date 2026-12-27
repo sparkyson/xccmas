@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-04-04_2026-04-04_IMG_8507.HEIC",
   "kind": "image",
   "keywords": [
-    "woman",
-    "man",
-    "kissing",
     "brick wall",
-    "hand on neck",
+    "brown couch",
     "hair bun",
-    "ring",
-    "black shirt"
+    "gold ring",
+    "earring",
+    "grooming",
+    "hand on neck",
+    "facial hair",
+    "dark top"
   ],
   "contextKeywords": [
     "Romania",

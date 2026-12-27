@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-02-16_2026-02-16_IMG_8397.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "smiling",
     "staircase",
-    "jacket",
-    "markers",
-    "leaf drawing",
+    "marker",
     "fur collar",
-    "green hoodie"
+    "green hoodie",
+    "toothbrush",
+    "gray hair",
+    "dark coat",
+    "step",
+    "smile",
+    "painted leaf"
   ],
   "contextKeywords": [
     "Romania",

@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-08-05_2025-08-05_IMG_6804.HEIC",
   "kind": "image",
   "keywords": [
-    "people",
     "table",
     "jenga",
-    "snacks",
-    "water bottle",
-    "office",
-    "chairs",
-    "plant"
+    "bag",
+    "chair",
+    "plant",
+    "wall",
+    "desk",
+    "monitor",
+    "calendar",
+    "group"
   ],
   "contextKeywords": [
     "Romania",

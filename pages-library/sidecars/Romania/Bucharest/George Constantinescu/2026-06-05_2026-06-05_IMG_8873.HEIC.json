@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-06-05_2026-06-05_IMG_8873.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "kissing",
-    "city skyline",
-    "sunset",
-    "clouds",
-    "buildings",
-    "black shirt",
-    "earring"
+    "nose touch",
+    "urban backdrop",
+    "golden horizon",
+    "earring",
+    "yellow logo",
+    "gray hair",
+    "closed eye",
+    "urban structure",
+    "vertical line",
+    "low angle"
   ],
   "contextKeywords": [
     "Romania",

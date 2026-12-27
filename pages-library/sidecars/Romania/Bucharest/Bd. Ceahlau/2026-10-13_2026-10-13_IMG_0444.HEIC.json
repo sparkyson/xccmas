@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-10-13_2026-10-13_IMG_0444.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "drinks",
-    "straws",
-    "lemon",
-    "mint",
+    "lemon slice",
+    "straw",
     "jacket",
-    "smiling",
-    "plant"
+    "nasa patch",
+    "plant",
+    "glass",
+    "drink",
+    "table",
+    "wall"
   ],
   "contextKeywords": [
     "Romania",

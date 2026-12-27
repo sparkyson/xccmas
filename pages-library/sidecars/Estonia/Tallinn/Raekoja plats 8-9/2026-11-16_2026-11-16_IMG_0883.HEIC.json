@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-11-16_2026-11-16_IMG_0883.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "green jacket",
-    "black jacket",
-    "striped shirt",
+    "bed",
     "tapestry",
     "pillow",
-    "wine rack",
-    "smiling"
+    "jacket",
+    "hair",
+    "face",
+    "glass",
+    "light",
+    "wall",
+    "chair"
   ],
   "contextKeywords": [
     "Estonia",

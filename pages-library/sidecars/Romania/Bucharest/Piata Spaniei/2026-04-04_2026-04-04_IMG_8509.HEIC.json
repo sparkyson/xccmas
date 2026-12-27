@@ -1,16 +1,16 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-04-04_2026-04-04_IMG_8509.HEIC",
   "kind": "image",
   "keywords": [
     "brick wall",
-    "couch",
-    "hand drawn paper",
-    "smiling people",
-    "t-shirt",
-    "plant",
-    "hand holding paper",
-    "close-up"
+    "brown couch",
+    "paper napkin",
+    "drawing",
+    "date",
+    "hash tag",
+    "glasses",
+    "plant"
   ],
   "contextKeywords": [
     "Romania",

@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-01-15_2026-01-15_IMG_8132.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
     "hugging",
     "whiteboard",
     "pegboard",
     "hoodie",
-    "striped sweater",
-    "handshake",
-    "smiling"
+    "mirror",
+    "finger",
+    "face",
+    "hair",
+    "glasses"
   ],
   "contextKeywords": [
     "Romania",

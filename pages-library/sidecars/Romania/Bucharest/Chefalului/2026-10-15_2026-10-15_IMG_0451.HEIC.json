@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-10-15_2026-10-15_IMG_0451.HEIC",
   "kind": "image",
   "keywords": [
     "pumpkin",
     "light",
-    "hand",
     "table",
     "sofa",
-    "pillows",
-    "flowers",
-    "earring"
+    "pillow",
+    "earring",
+    "hair bun",
+    "striped sweater",
+    "candle",
+    "shadow"
   ],
   "contextKeywords": [
     "Romania",

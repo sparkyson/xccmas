@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-11-16_2025-11-16_IMG_7641.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "close together",
-    "city skyline",
-    "window view",
-    "sunlight",
-    "hair bun",
+    "head resting on head",
+    "urban skyline",
+    "high vantage point",
+    "hair tied back",
+    "earring",
     "jacket",
-    "smiling"
+    "facial expression",
+    "eye contact",
+    "urban landscape",
+    "glass barrier"
   ],
   "contextKeywords": [
     "United States of America",

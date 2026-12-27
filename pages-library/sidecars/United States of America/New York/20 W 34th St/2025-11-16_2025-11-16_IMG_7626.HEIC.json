@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-11-16_2025-11-16_IMG_7626.HEIC",
   "kind": "image",
   "keywords": [
-    "person",
-    "window",
-    "cityscape",
-    "sky",
+    "upside down",
     "hair bun",
     "jacket",
-    "building",
-    "clouds"
+    "ear",
+    "cityscape",
+    "frame",
+    "wall",
+    "switch",
+    "glass",
+    "view"
   ],
   "contextKeywords": [
     "United States of America",

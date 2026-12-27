@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-11-16_2025-11-16_IMG_7635.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "christmas decorations",
-    "empire state building",
-    "red and gold ornaments",
-    "frosted tree",
-    "bow",
-    "urban setting",
-    "smiling"
+    "christmas tree",
+    "red and gold ornament",
+    "red ribbon",
+    "frosted branch",
+    "black and yellow jacket",
+    "white sneaker",
+    "brick pavement",
+    "mirror",
+    "empire state building sign",
+    "standing pose"
   ],
   "contextKeywords": [
     "United States of America",

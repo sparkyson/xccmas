@@ -1,16 +1,13 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-05-27_2026-05-27_IMG_8807.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "smiling",
     "lying down",
-    "water",
-    "backpack",
-    "shoes",
-    "hand",
-    "sunlight"
+    "green sticker",
+    "blue zipper",
+    "rock",
+    "gravel"
   ],
   "contextKeywords": [
     "Romania",

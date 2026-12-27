@@ -1,16 +1,14 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-06-23_2026-06-23_IMG_9118.HEIC",
   "kind": "image",
   "keywords": [
-    "water surface",
-    "reflection",
-    "person",
-    "clouds",
-    "trees",
-    "buildings",
-    "mirror",
-    "standing"
+    "inverted",
+    "surface",
+    "tree",
+    "structure",
+    "head",
+    "pole"
   ],
   "contextKeywords": [
     "Romania",

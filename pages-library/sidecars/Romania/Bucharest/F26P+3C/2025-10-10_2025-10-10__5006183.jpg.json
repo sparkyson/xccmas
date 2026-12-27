@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-10-10_2025-10-10__5006183.jpg",
   "kind": "image",
   "keywords": [
     "silhouette",
-    "head back",
-    "sunlight",
-    "water",
-    "clouds",
-    "backpack",
+    "head tilted back",
     "hair bun",
-    "profile"
+    "backpack strap",
+    "blue carabiner",
+    "water surface",
+    "bokeh",
+    "vertical structure",
+    "out-of-focus background",
+    "dark clothing"
   ],
   "contextKeywords": [
     "Romania",

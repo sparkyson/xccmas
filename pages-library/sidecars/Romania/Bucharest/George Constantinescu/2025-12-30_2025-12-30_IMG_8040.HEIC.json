@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-12-30_2025-12-30_IMG_8040.HEIC",
   "kind": "image",
   "keywords": [
-    "curled hair",
     "brown fabric",
-    "window",
-    "urban view",
-    "two people",
-    "close proximity",
-    "reflection",
-    "building"
+    "curled hair",
+    "ear",
+    "face",
+    "glass",
+    "floor",
+    "crane",
+    "white wall",
+    "mirror"
   ],
   "contextKeywords": [
     "Romania",

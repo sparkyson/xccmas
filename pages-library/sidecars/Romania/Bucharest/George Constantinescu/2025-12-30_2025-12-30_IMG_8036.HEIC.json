@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-12-30_2025-12-30_IMG_8036.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "curly hair",
-    "nose touch",
-    "window",
-    "building",
+    "face",
+    "nose",
+    "ear",
+    "hair",
     "glass",
-    "clothing",
-    "close"
+    "mouth",
+    "skin",
+    "eye",
+    "head"
   ],
   "contextKeywords": [
     "Romania",

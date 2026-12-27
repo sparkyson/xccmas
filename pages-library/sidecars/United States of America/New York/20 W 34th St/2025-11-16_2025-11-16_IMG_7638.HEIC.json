@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-11-16_2025-11-16_IMG_7638.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "christmas wreath",
-    "red and gold ornaments",
-    "yellow jacket",
-    "black jacket",
+    "christmas tree",
+    "red and gold ornament",
+    "red ribbon",
+    "flocked branch",
+    "sign",
     "brick pavement",
-    "empire state building sign",
-    "smiling"
+    "glass structure",
+    "two individual",
+    "yellow jacket",
+    "black pant"
   ],
   "contextKeywords": [
     "United States of America",

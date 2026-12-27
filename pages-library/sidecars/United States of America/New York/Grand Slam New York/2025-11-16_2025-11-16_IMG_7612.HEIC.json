@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-11-16_2025-11-16_IMG_7612.HEIC",
   "kind": "image",
   "keywords": [
-    "two people kissing",
-    "bright lights",
-    "billboards",
     "coca-cola sign",
+    "mobile sign",
     "wicked sign",
-    "times square",
+    "wwe sign",
     "pink carriage",
-    "yellow jacket"
+    "times square sign",
+    "american flag",
+    "street light",
+    "yellow jacket",
+    "earring"
   ],
   "contextKeywords": [
     "United States of America",

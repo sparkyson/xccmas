@@ -1,16 +1,16 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-01-23_2026-01-23_IMG_8246.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "smiling",
-    "green jacket",
     "plate",
-    "tomatoes",
+    "tomatoe",
     "food",
-    "window",
-    "chair"
+    "laughter",
+    "hair",
+    "cheese",
+    "folded bread",
+    "plastic wrap"
   ],
   "contextKeywords": [
     "Romania",

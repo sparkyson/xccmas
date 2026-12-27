@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-01-14_2026-01-14_IMG_8115.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "hugging",
-    "smiling",
-    "coat with fur",
-    "no smoking sign",
     "door",
+    "sign",
+    "fur hood",
+    "ring",
+    "arm around",
+    "groom",
+    "coat",
     "wall",
-    "ring"
+    "pipe"
   ],
   "contextKeywords": [
     "Romania",

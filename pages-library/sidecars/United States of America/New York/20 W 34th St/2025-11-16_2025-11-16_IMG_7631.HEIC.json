@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-11-16_2025-11-16_IMG_7631.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
     "heads together",
+    "metal frame",
     "cityscape",
     "glass floor",
-    "metal frame",
-    "yellow jacket",
-    "beard",
-    "eyes looking up"
+    "urban view",
+    "two face",
+    "upside down",
+    "urban grid",
+    "metal bar",
+    "city below"
   ],
   "contextKeywords": [
     "United States of America",

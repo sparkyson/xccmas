@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-07-10_2026-07-10_IMG_9185.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "yellow raincoat",
+    "yellow jacket",
     "green t-shirt",
     "gray hair",
-    "green bushes",
+    "green bush",
     "concrete floor",
-    "upside down",
-    "hand on chin"
+    "hand on neck",
+    "under canopy",
+    "tree",
+    "bicycle",
+    "red sign"
   ],
   "contextKeywords": [
     "Romania",

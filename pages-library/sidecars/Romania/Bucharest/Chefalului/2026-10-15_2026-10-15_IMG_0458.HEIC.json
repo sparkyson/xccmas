@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-10-15_2026-10-15_IMG_0458.HEIC",
   "kind": "image",
   "keywords": [
-    "jack-o-lantern",
-    "smiling person",
+    "pumpkin",
+    "light",
+    "smile",
     "striped sweater",
-    "dark room",
-    "head tilted",
-    "lighted pumpkin",
-    "curly hair",
-    "kitchen counter"
+    "head",
+    "kitchen",
+    "counter",
+    "tap",
+    "wall",
+    "lighting"
   ],
   "contextKeywords": [
     "Romania",

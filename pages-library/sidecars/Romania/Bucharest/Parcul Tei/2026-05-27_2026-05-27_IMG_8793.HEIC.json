@@ -1,16 +1,16 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-05-27_2026-05-27_IMG_8793.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
     "beer bottle",
-    "trees",
-    "outdoors",
-    "smiling",
-    "upside down",
-    "dark clothing",
-    "sunlight"
+    "tree",
+    "grass",
+    "bottle",
+    "leaf",
+    "tree branch",
+    "tree trunk",
+    "tree canopy"
   ],
   "contextKeywords": [
     "Romania",

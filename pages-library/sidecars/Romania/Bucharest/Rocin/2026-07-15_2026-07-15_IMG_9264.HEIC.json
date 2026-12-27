@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-07-15_2026-07-15_IMG_9264.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "smiling",
     "orange shirt",
-    "dark background",
+    "white shirt",
     "upside down",
-    "curly hair",
-    "nighttime",
-    "close-up"
+    "dark surface",
+    "bright eye",
+    "toothy grin",
+    "dark background",
+    "fuzzy image",
+    "two head",
+    "no text"
   ],
   "contextKeywords": [
     "Romania",

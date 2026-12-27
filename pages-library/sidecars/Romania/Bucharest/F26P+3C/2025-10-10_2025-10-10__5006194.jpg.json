@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-10-10_2025-10-10__5006194.jpg",
   "kind": "image",
   "keywords": [
     "head tilted back",
     "earring",
     "hair",
-    "green background",
-    "smiling",
-    "skin",
     "neck",
-    "blue clothing"
+    "blue garment",
+    "green background",
+    "eye closed",
+    "mouth open",
+    "skin texture",
+    "natural light"
   ],
   "contextKeywords": [
     "Romania",

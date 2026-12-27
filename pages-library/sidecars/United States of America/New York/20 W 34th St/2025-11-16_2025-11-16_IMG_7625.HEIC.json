@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-11-16_2025-11-16_IMG_7625.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "window",
+    "upside down",
     "cityscape",
-    "sky",
-    "clothing",
+    "jacket",
     "hair",
-    "gaze",
-    "close"
+    "ear",
+    "eye",
+    "window frame",
+    "blue sky",
+    "white cloud",
+    "urban view"
   ],
   "contextKeywords": [
     "United States of America",

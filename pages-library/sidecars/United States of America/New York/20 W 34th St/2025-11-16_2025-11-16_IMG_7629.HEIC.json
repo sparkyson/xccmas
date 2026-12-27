@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-11-16_2025-11-16_IMG_7629.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "window",
-    "city skyline",
-    "clouds",
-    "clothing",
-    "heads close",
-    "mirror reflection",
-    "urban view"
+    "heads together",
+    "cityscape",
+    "glass",
+    "frame",
+    "wall",
+    "plug",
+    "hair",
+    "earring",
+    "jacket",
+    "face"
   ],
   "contextKeywords": [
     "United States of America",

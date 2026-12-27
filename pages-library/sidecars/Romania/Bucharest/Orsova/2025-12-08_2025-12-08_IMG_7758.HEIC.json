@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-12-08_2025-12-08_IMG_7758.HEIC",
   "kind": "image",
   "keywords": [
-    "woman",
     "christmas tree",
-    "santa statue",
-    "flags",
-    "shopping mall",
-    "phone",
-    "jacket",
-    "jeans"
+    "santa figure",
+    "flag",
+    "floor",
+    "tree decoration",
+    "red bow",
+    "silver ornament",
+    "red ornament",
+    "white beard",
+    "plaid gift box"
   ],
   "contextKeywords": [
     "Romania",

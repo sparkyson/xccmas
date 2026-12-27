@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-10-19_2025-10-19_IMG_7492.HEIC",
   "kind": "image",
   "keywords": [
     "chalk drawing",
     "sun",
     "wave",
-    "birds",
-    "two figures",
+    "bird",
+    "cartoon character",
     "green outline",
+    "yellow face",
     "gray pavement",
-    "smiling faces"
+    "simple line",
+    "childlike art"
   ],
   "contextKeywords": [
     "Romania",

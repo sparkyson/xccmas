@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-10-15_2025-10-15_IMG_7477.HEIC",
   "kind": "image",
   "keywords": [
-    "socks",
-    "jeans",
-    "shoes",
-    "reflection",
-    "building",
-    "lights",
+    "sock",
+    "pattern",
+    "ceiling",
+    "light",
+    "sign",
     "floor",
-    "ceiling"
+    "structure",
+    "fabric",
+    "color",
+    "design"
   ],
   "contextKeywords": [
     "Romania",

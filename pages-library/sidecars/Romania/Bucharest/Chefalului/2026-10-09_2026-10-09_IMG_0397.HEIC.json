@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-10-09_2026-10-09_IMG_0397.HEIC",
   "kind": "image",
   "keywords": [
-    "man",
-    "woman",
-    "towel",
-    "headscarf",
-    "bathroom",
-    "mirror",
-    "smiling",
-    "hugging"
+    "brown headscarf",
+    "orange headscarf",
+    "white lingerie",
+    "black radiator",
+    "white towel",
+    "door",
+    "sign",
+    "tiled wall",
+    "door handle",
+    "earring"
   ],
   "contextKeywords": [
     "Romania",

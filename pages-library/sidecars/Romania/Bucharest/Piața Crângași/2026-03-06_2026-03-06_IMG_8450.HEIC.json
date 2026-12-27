@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-03-06_2026-03-06_IMG_8450.HEIC",
   "kind": "image",
   "keywords": [
     "sunglasses",
+    "fur coat",
+    "dark jacket",
+    "blue lense",
     "hair",
-    "coat",
-    "shirt",
-    "reflection",
-    "window",
-    "interior",
-    "smile"
+    "face",
+    "mirror",
+    "room",
+    "door",
+    "wall"
   ],
   "contextKeywords": [
     "Romania",

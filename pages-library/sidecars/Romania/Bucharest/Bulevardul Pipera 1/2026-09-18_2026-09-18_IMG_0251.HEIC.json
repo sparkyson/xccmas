@@ -1,16 +1,16 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-09-18_2026-09-18_IMG_0251.HEIC",
   "kind": "image",
   "keywords": [
-    "shadows",
-    "shoe",
+    "shadow",
     "manhole",
     "tree",
     "asphalt",
     "stick",
-    "sunlight",
-    "ground"
+    "ground",
+    "grate",
+    "branch"
   ],
   "contextKeywords": [
     "Romania",

@@ -1,16 +1,15 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-04-04_2026-04-04_IMG_8504.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
     "brick wall",
-    "leather couch",
-    "smiling",
-    "close together",
-    "t-shirts",
-    "hair",
-    "beard"
+    "brown couch",
+    "dark blue shirt",
+    "gold design",
+    "gray beard",
+    "brown eye",
+    "dark hair"
   ],
   "contextKeywords": [
     "Romania",

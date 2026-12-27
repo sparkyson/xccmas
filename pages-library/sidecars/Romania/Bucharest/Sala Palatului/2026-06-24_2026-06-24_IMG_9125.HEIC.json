@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-06-24_2026-06-24_IMG_9125.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
+    "two head",
     "night",
-    "trees",
-    "lights",
+    "tree",
+    "light",
     "cobblestone",
-    "close-up",
-    "smiling",
-    "headphones"
+    "glasses",
+    "hair",
+    "eye",
+    "mouth",
+    "skin"
   ],
   "contextKeywords": [
     "Romania",

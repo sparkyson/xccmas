@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-06-16_2026-06-16_IMG_9012.HEIC",
   "kind": "image",
   "keywords": [
     "sunflower",
-    "two people",
-    "lying down",
     "wooden floor",
-    "earbuds",
-    "t-shirt",
-    "bracelet",
-    "grass"
+    "earpiece",
+    "arm",
+    "wristband",
+    "grass",
+    "ear",
+    "hair",
+    "face"
   ],
   "contextKeywords": [
     "Romania",

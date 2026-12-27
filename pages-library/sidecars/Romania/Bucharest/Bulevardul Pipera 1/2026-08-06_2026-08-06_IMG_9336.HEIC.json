@@ -1,16 +1,16 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-08-06_2026-08-06_IMG_9336.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
     "wine bottle",
-    "smiling",
-    "curtains",
-    "kitchen sink",
+    "sink",
+    "glasses",
+    "earring",
     "watch",
-    "t-shirt",
-    "hair"
+    "paw print",
+    "text",
+    "grin"
   ],
   "contextKeywords": [
     "Romania",

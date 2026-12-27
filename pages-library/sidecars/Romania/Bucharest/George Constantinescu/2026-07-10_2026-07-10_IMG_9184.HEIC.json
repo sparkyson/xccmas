@@ -1,16 +1,16 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-07-10_2026-07-10_IMG_9184.HEIC",
   "kind": "image",
   "keywords": [
-    "man",
-    "phone",
-    "bottles",
-    "yellow raincoat",
-    "window",
-    "trees",
-    "stairs",
-    "reflection"
+    "glass",
+    "tree",
+    "umbrella",
+    "bottle",
+    "metal",
+    "floor",
+    "door",
+    "mirror"
   ],
   "contextKeywords": [
     "Romania",

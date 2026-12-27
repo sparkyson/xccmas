@@ -1,16 +1,16 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-05-27_2026-05-27_IMG_8809.JPG",
   "kind": "image",
   "keywords": [
-    "trees",
+    "tree",
     "path",
-    "water",
-    "people",
     "lamp",
-    "grass",
     "bridge",
-    "shadows"
+    "grass",
+    "shadow",
+    "pole",
+    "resting"
   ],
   "contextKeywords": [
     "Romania",

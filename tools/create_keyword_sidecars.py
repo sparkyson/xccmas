@@ -10,16 +10,51 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import unicodedata
 from urllib.error import HTTPError, URLError
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PHOTOS = ROOT / 'local-photos'
 DEFAULT_MODEL = 'qwen3-vl:4b-instruct'
+ANALYSIS_VERSION = 'normalized-v2'
+IGNORED_KEYWORDS = {
+    'two people', 'smiling', 'jeans', 'window', 'close-up', 'man', 'woman', 'person', 'kissing', 'sky',
+    'shoes', 'black shirt', 'curly hair', 'building', 'sunlight', 'backpack', 'close together', 'buildings',
+    't-shirt', 'water', 'beard', 'phone', 'flowers', 'green jacket', 'reflection', 'striped shirt', 'clouds',
+    'headphones', 'curtains', 'hand'
+}
+IRREGULARS = {'people': 'person', 'men': 'man', 'women': 'woman', 'children': 'child', 'feet': 'foot',
+              'teeth': 'tooth', 'mice': 'mouse', 'geese': 'goose', 'buses': 'bus', 'gases': 'gas',
+              'statuses': 'status'}
+NO_SINGULAR = {'glasses', 'sunglasses', 'headphones', 'clothes', 'series', 'species', 'news'}
 MEDIA = {'.jpg', '.jpeg', '.heic', '.heif', '.png', '.tif', '.tiff', '.webp', '.avif', '.gif',
          '.mov', '.mp4', '.m4v', '.avi', '.mkv'}
 SIDECAR_SUFFIX = '.json'
 OLLAMA = 'http://127.0.0.1:11434'
+
+
+def normalize_keyword(value):
+    value = ''.join(char for char in unicodedata.normalize('NFD', value.lower())
+                    if unicodedata.category(char) != 'Mn')
+    value = ' '.join(value.replace('’', '').replace("'", '').replace('_', ' ').split())
+    if not value:
+        return ''
+    words = value.split(' ')
+    last = words[-1]
+    singular = IRREGULARS.get(last, last)
+    if last not in IRREGULARS and last not in NO_SINGULAR:
+        if len(singular) > 4 and re.search(r'[^aeiou]ies$', singular):
+            singular = singular[:-3] + 'y'
+        elif len(singular) > 4 and re.search(r'(ches|shes|sses|xes|zes)$', singular):
+            singular = singular[:-2]
+        elif len(singular) > 3 and singular.endswith('s') and not singular.endswith(('ss', 'us', 'is')):
+            singular = singular[:-1]
+    words[-1] = singular
+    return ' '.join(words)
+
+
+IGNORED_KEYWORDS = {normalize_keyword(value) for value in IGNORED_KEYWORDS}
 
 
 def api_json(path, data=None, timeout=30):
@@ -46,9 +81,15 @@ def model_keywords(model, image_paths, kind):
     images = [base64.b64encode(Path(path).read_bytes()).decode('ascii') for path in image_paths]
     prompt = (
         f'Analyze this {"set of frames from one movie" if kind == "movie" else "photo"}. '
-        'Return exactly 8 short keywords at most, describing only clearly visible subjects, objects, setting, and actions. '
+        'Return at least 4 and up to 10 short keywords, describing only clearly visible subjects, objects, setting, and actions. '
         'Use simple lowercase words or short phrases. Do not guess the location, date, people’s identities, '
-        'or details that are not visible. Skip generic words such as photo, image, or movie. '
+        'or details that are not visible. Skip generic words such as photo, image, or movie, and skip these common '
+        'clues: two people, smiling, jeans, window, close-up, man, woman, person, kissing, sky, shoes, black shirt, '
+        'curly hair, building, sunlight, backpack, close together, buildings, t-shirt, water, beard, phone, flowers, '
+        'green jacket, reflection, striped shirt, clouds, headphones, curtains, and hand. Keep specific terms such as '
+        'Christmas tree, mirror, trees, and lights. Normalize plurals to singular forms. If the main subject is common, '
+        'name specific visible details such as colors, clothing, accessories, background objects, or the setting so the '
+        'result still has at least four distinct, useful clues. '
         'Respond as JSON with exactly one field: {"keywords":["..."]}.'
     )
     response = api_json('/api/chat', {
@@ -56,7 +97,7 @@ def model_keywords(model, image_paths, kind):
         'stream': False,
         'format': {
             'type': 'object',
-            'properties': {'keywords': {'type': 'array', 'items': {'type': 'string'}, 'minItems': 4, 'maxItems': 8}},
+            'properties': {'keywords': {'type': 'array', 'items': {'type': 'string'}, 'minItems': 4, 'maxItems': 10}},
             'required': ['keywords'],
             'additionalProperties': False,
         },
@@ -94,11 +135,11 @@ def model_keywords(model, image_paths, kind):
     for value in values:
         if not isinstance(value, str):
             continue
-        value = ' '.join(value.strip().lower().split())[:80]
-        if value and value not in seen:
+        value = normalize_keyword(value.strip())[:80]
+        if value and value not in IGNORED_KEYWORDS and value not in seen:
             result.append(value)
             seen.add(value)
-        if len(result) == 12:
+        if len(result) == 10:
             break
     return result
 
@@ -108,7 +149,7 @@ def sidecar_path(media_path):
 
 
 def write_sidecar(media_path, record, model):
-    payload = {'analyzer': f'Ollama local model {model}', **record}
+    payload = {**record, 'analyzer': f'Ollama local model {model} ({ANALYSIS_VERSION})'}
     target = sidecar_path(media_path)
     temporary = target.with_name(target.name + '.tmp')
     temporary.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
@@ -119,8 +160,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--photos', type=Path, default=DEFAULT_PHOTOS, help='photo tree (default: local-photos)')
     parser.add_argument('--model', default=os.environ.get('OLLAMA_MODEL', DEFAULT_MODEL), help='downloaded local Ollama model')
+    parser.add_argument('--sidecar-output', type=Path, help='also copy finished sidecars into this mirrored folder tree')
     args = parser.parse_args()
     root = args.photos.expanduser().resolve()
+    sidecar_output = args.sidecar_output.expanduser().resolve() if args.sidecar_output else None
     if sys.platform != 'darwin' or not shutil.which('xcrun') or not shutil.which('sips'):
         parser.error('This script requires macOS and Xcode Command Line Tools.')
     if not root.is_dir():
@@ -140,7 +183,7 @@ def main():
         print(f'Removed {len(legacy_sidecars)} old folder-level sidecars.', flush=True)
 
     print(f'Analyzing {len(paths)} local media files with {args.model}...', flush=True)
-    analyzer = f'Ollama local model {args.model}'
+    analyzer = f'Ollama local model {args.model} ({ANALYSIS_VERSION})'
     records = {}
     completed = set()
     for path in paths:
@@ -153,13 +196,13 @@ def main():
             completed.add(path)
             continue
         movie = path.suffix.lower() in {'.mov', '.mp4', '.m4v', '.avi', '.mkv'}
-        record = {
+        record = dict(old)
+        record.update({
             'file': path.name,
             'kind': 'movie' if movie else 'image',
-            'keywords': [],
             'contextKeywords': list(path.parent.relative_to(root).parts) or ['Uncategorized'],
             'analysisStatus': 'pending',
-        }
+        })
         records[path] = record
         write_sidecar(path, record, args.model)
 
@@ -177,6 +220,7 @@ def main():
             for number, path in enumerate(pending, 1):
                 movie = path.suffix.lower() in {'.mov', '.mp4', '.m4v', '.avi', '.mkv'}
                 record = records[path]
+                previous_keywords = list(record.get('keywords', []))
                 try:
                     if movie:
                         frame_dir = working / f'movie-{number}'
@@ -190,11 +234,13 @@ def main():
                         subprocess.run(['sips', '-s', 'format', 'jpeg', '-Z', '1280', str(path), '--out', str(converted)],
                                        capture_output=True, check=True)
                         image_paths = [str(converted)]
-                    record['keywords'] = model_keywords(args.model, image_paths, record['kind'])
-                    if not record['keywords']:
-                        record['analysisStatus'] = 'model returned no keywords'
-                    else:
+                    keywords = model_keywords(args.model, image_paths, record['kind'])
+                    if keywords:
+                        record['keywords'] = keywords
                         record.pop('analysisStatus', None)
+                    else:
+                        record['keywords'] = previous_keywords
+                        record['analysisStatus'] = 'model returned no keywords'
                 except (subprocess.CalledProcessError, RuntimeError, OSError, json.JSONDecodeError) as exc:
                     errors += 1
                     record['analysisStatus'] = f'error: {exc}'
@@ -208,6 +254,15 @@ def main():
 
     successful = sum(bool(record.get('keywords')) and not record.get('analysisStatus') for record in records.values())
     print(f'Wrote {successful} successful per-file sidecars for {len(paths)} media files. Analysis errors this run: {errors}.')
+    if sidecar_output:
+        copied = 0
+        for path in paths:
+            source = sidecar_path(path)
+            target = sidecar_output / source.relative_to(root)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(source, target)
+            copied += 1
+        print(f'Copied {copied} sidecars to {sidecar_output}.', flush=True)
 
 
 if __name__ == '__main__':

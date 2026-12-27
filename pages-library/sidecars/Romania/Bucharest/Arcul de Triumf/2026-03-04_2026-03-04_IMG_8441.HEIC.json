@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-03-04_2026-03-04_IMG_8441.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "smiling",
-    "winter coat",
-    "trees",
-    "cityscape",
+    "tree",
     "road",
-    "cars",
-    "building"
+    "car",
+    "pavement",
+    "coat",
+    "fur",
+    "jacket",
+    "smile",
+    "bridge"
   ],
   "contextKeywords": [
     "Romania",

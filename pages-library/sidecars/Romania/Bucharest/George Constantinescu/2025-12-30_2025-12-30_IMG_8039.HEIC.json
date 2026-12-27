@@ -1,16 +1,16 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-12-30_2025-12-30_IMG_8039.HEIC",
   "kind": "image",
   "keywords": [
-    "two people kissing",
-    "curly hair",
-    "brown fabric",
-    "window",
-    "city view",
     "earring",
-    "close-up",
-    "intimate"
+    "hair",
+    "face",
+    "mouth",
+    "glass",
+    "floor",
+    "edge",
+    "light"
   ],
   "contextKeywords": [
     "Romania",

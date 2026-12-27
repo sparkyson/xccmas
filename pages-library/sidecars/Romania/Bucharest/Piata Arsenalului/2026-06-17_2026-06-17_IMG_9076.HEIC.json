@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-06-17_2026-06-17_IMG_9076.HEIC",
   "kind": "image",
   "keywords": [
-    "two people kissing",
-    "large paper flowers",
-    "shopping mall",
-    "glass storefront",
-    "curly hair",
-    "short hair",
-    "orange centers",
-    "white petals"
+    "kiss",
+    "large flower",
+    "white petal",
+    "orange center",
+    "dark clothing",
+    "store interior",
+    "glass door",
+    "shelve",
+    "ceiling light"
   ],
   "contextKeywords": [
     "Romania",

@@ -1,16 +1,16 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-06-11_2026-06-11_IMG_8929.HEIC",
   "kind": "image",
   "keywords": [
-    "window",
-    "reflection",
-    "phone",
-    "smiling",
-    "grass",
-    "sky",
     "sticker",
-    "people"
+    "grass",
+    "flag",
+    "frame",
+    "glass",
+    "two hand",
+    "white frame",
+    "handheld device"
   ],
   "contextKeywords": [
     "Romania",

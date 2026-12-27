@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-11-16_2025-11-16_IMG_7636.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "christmas wreath",
-    "red and gold ornaments",
+    "christmas tree",
+    "red and gold ornament",
+    "red ribbon",
+    "frosted branch",
+    "sign",
     "brick pavement",
-    "yellow and black jacket",
-    "blue jeans",
-    "white sneakers",
-    "glass window"
+    "mirror",
+    "yellow jacket",
+    "black pant",
+    "white sneaker"
   ],
   "contextKeywords": [
     "United States of America",

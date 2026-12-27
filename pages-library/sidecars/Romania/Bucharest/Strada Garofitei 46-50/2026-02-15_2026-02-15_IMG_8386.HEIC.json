@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-02-15_2026-02-15_IMG_8386.HEIC",
   "kind": "image",
   "keywords": [
     "parking ticket",
     "qr code",
     "spot app",
-    "benefits",
-    "discounts",
+    "benefit",
+    "exclusive",
+    "preferred",
     "leave before",
     "parking",
-    "dates"
+    "date",
+    "time"
   ],
   "contextKeywords": [
     "Romania",

@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-05-27_2026-05-27_IMG_8815.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "smiling",
-    "lying down",
-    "water",
-    "shoes",
-    "backpack",
-    "sunlight",
-    "hair"
+    "glasses",
+    "earring",
+    "finger",
+    "thumb",
+    "tooth",
+    "smile",
+    "eye",
+    "nose",
+    "mouth"
   ],
   "contextKeywords": [
     "Romania",

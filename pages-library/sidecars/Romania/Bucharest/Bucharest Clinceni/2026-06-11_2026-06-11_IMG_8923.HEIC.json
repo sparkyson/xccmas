@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-06-11_2026-06-11_IMG_8923.HEIC",
   "kind": "image",
   "keywords": [
-    "two men",
-    "smiling",
-    "thumbs up",
     "umbrella",
     "bar sign",
     "grass",
     "paved path",
-    "water surface"
+    "chair",
+    "red bull",
+    "thumbs up",
+    "eyebrow",
+    "toothy grin",
+    "hairline"
   ],
   "contextKeywords": [
     "Romania",

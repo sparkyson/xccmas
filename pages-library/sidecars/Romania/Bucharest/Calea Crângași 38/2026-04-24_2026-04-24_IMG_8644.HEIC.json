@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-04-24_2026-04-24_IMG_8644.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "coca-cola can",
-    "smartphone",
+    "can",
     "sunglasses",
-    "trees",
-    "water",
-    "boats",
-    "smiling"
+    "tree",
+    "road",
+    "boat",
+    "car",
+    "grass",
+    "mirror",
+    "earbud",
+    "coca-cola"
   ],
   "contextKeywords": [
     "Romania",

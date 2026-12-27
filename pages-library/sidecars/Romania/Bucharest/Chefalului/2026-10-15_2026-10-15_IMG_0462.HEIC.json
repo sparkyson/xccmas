@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-10-15_2026-10-15_IMG_0462.HEIC",
   "kind": "image",
   "keywords": [
-    "woman",
     "sofa",
-    "lamp",
     "table",
-    "flowers",
-    "artwork",
-    "vest",
-    "curtains"
+    "lamp",
+    "vase",
+    "art",
+    "shelf",
+    "couch",
+    "glass",
+    "light",
+    "plant"
   ],
   "contextKeywords": [
     "Romania",

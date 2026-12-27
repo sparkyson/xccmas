@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-11-15_2025-11-15_IMG_7601.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "heads close",
+    "heads tilted",
     "metal shutter",
-    "building entrance",
-    "nighttime",
-    "smiling",
-    "earring",
-    "beard"
+    "glass panel",
+    "signboard",
+    "streetlight",
+    "urban alley",
+    "dark clothing",
+    "ear piercing",
+    "facial hair",
+    "nighttime"
   ],
   "contextKeywords": [
     "United States of America",

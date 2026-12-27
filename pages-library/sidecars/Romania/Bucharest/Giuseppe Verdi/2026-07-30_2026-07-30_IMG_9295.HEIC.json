@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-07-30_2026-07-30_IMG_9295.HEIC",
   "kind": "image",
   "keywords": [
-    "person",
-    "curly hair",
-    "striped shirt",
-    "smiling",
     "wristband",
-    "upward gaze",
-    "hand in hair",
-    "white wall"
+    "hair",
+    "eye",
+    "face",
+    "arm",
+    "ceiling",
+    "hinge",
+    "wall",
+    "smile"
   ],
   "contextKeywords": [
     "Romania",

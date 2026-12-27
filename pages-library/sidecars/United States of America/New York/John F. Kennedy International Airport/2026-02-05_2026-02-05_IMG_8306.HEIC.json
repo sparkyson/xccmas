@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-02-05_2026-02-05_IMG_8306.HEIC",
   "kind": "image",
   "keywords": [
-    "man",
-    "green hoodie",
-    "beaded bracelet",
     "airplane seat",
-    "hand gesture",
-    "underwear",
-    "in-flight",
-    "camera selfie"
+    "beaded bracelet",
+    "pointing finger",
+    "inverted view",
+    "seatbelt",
+    "overhead compartment",
+    "green hoodie",
+    "earpiece",
+    "gray hair",
+    "finger"
   ],
   "contextKeywords": [
     "United States of America",

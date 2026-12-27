@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-07-15_2026-07-15_IMG_9261.HEIC",
   "kind": "image",
   "keywords": [
     "silhouette",
-    "curly hair",
     "car",
-    "trees",
-    "building",
+    "tree",
+    "doorway",
     "street",
     "light",
-    "hand"
+    "gesture",
+    "darkness",
+    "outdoor"
   ],
   "contextKeywords": [
     "Romania",

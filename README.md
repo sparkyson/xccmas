@@ -58,6 +58,8 @@ By default, the password and decryption key are not written to cookies or local 
 - `data.js`: search, rendering, and library validation.
 - `vault.js`, `crypto.js`: encrypted index/media handling.
 - `map.js`: Leaflet street map and location clustering.
+- The randomly placed gold star opens Picture Connections. Each group uses four normalized clues from one photograph; solving a group loads and collects its encrypted photo.
+- `data.js` and `tools/create_keyword_sidecars.py` share the Connections keyword rules: conservative singularization and suppression of the reviewed common terms.
 - `assets/vendor/leaflet/`: locally vendored Leaflet and MarkerCluster browser libraries and licenses.
 - `tools/package_private_library.rb`: local media encryption/package builder.
 - `tools/aes_gcm.swift`: CryptoKit AES-GCM helper used by the package builder because the system Ruby OpenSSL is linked against LibreSSL.
@@ -69,6 +71,8 @@ After changing JavaScript source files, rebuild the browser bundle:
 ```sh
 python3 tools/build.py
 ```
+
+To rerun local visual analysis after placing the unencrypted media under `local-photos/`, run `bash tools/setup_local_vision.sh` once if needed, then `python3 tools/create_keyword_sidecars.py --sidecar-output pages-library/sidecars`. The `normalized-v2` analyzer version makes the indexer revisit sidecars from the previous keyword pass. Analysis stays on this Mac through Ollama; it requires the original media folder. The optional output path copies only the resulting JSON sidecars into the static library.
 
 The map uses Leaflet 1.9.4 and Leaflet.markercluster 1.5.3, both served from this repository. OpenStreetMap raster tiles are loaded only for the area a visitor views; keep the visible attribution in the map. Tile requests reveal the approximate map viewport to OpenStreetMap. Do not prefetch or package tiles from `tile.openstreetmap.org`.
 

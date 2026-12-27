@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-07-09_2025-07-09_IMG_6740.HEIC",
   "kind": "image",
   "keywords": [
-    "people",
     "table",
-    "laptops",
-    "phones",
-    "markers",
+    "laptop",
     "cup",
-    "shoes",
-    "window"
+    "marker",
+    "glasses",
+    "door",
+    "blind",
+    "watch",
+    "thumb",
+    "leg"
   ],
   "contextKeywords": [
     "Romania",

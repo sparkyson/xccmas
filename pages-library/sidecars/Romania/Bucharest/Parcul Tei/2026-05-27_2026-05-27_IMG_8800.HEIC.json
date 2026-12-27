@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-05-27_2026-05-27_IMG_8800.HEIC",
   "kind": "image",
   "keywords": [
     "foot",
-    "water",
-    "jeans",
-    "ripples",
-    "dirt",
+    "leg",
+    "ripple",
     "grass",
-    "legs",
-    "splash"
+    "pant",
+    "edge",
+    "splash",
+    "surface",
+    "wave"
   ],
   "contextKeywords": [
     "Romania",

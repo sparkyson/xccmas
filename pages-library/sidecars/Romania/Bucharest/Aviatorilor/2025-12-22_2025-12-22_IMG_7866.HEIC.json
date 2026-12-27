@@ -1,16 +1,15 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-12-22_2025-12-22_IMG_7866.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "inverted",
+    "tree",
+    "light",
+    "mirror",
     "night",
-    "lights",
-    "trees",
     "road",
-    "cars",
-    "mirror"
+    "car",
+    "grass"
   ],
   "contextKeywords": [
     "Romania",

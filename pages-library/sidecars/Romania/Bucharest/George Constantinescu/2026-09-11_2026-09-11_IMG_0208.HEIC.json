@@ -1,16 +1,16 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-09-11_2026-09-11_IMG_0208.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
     "elevator",
-    "smartphone",
-    "jeans",
-    "shoes",
-    "t-shirts",
-    "smiling",
-    "standing"
+    "door",
+    "floor",
+    "shirt",
+    "pant",
+    "smile",
+    "standing",
+    "mirror"
   ],
   "contextKeywords": [
     "Romania",

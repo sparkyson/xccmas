@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-11-16_2025-11-16_IMG_7634.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "kissing",
-    "cityscape",
+    "kiss",
     "metal frame",
-    "high view",
-    "buildings",
-    "water",
-    "sky"
+    "cityscape",
+    "hair",
+    "face",
+    "jacket",
+    "ear",
+    "eye",
+    "mouth"
   ],
   "contextKeywords": [
     "United States of America",

@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-01-21_2026-01-21_IMG_8237.HEIC",
   "kind": "image",
   "keywords": [
-    "reflection",
-    "window",
-    "blinds",
-    "person",
-    "phone",
+    "blind",
     "desk",
-    "light",
-    "plant"
+    "lamp",
+    "plant",
+    "chair",
+    "ceiling",
+    "mirror",
+    "paper",
+    "device"
   ],
   "contextKeywords": [
     "Romania",

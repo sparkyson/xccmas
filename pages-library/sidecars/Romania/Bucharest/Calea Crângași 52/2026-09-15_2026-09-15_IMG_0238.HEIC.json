@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-09-15_2026-09-15_IMG_0238.HEIC",
   "kind": "image",
   "keywords": [
-    "man",
-    "woman",
-    "head resting",
+    "head resting on head",
     "concrete wall",
-    "black shirt",
-    "blue tank top",
-    "earrings",
-    "graying beard"
+    "earring",
+    "black tank top",
+    "yellow graphic",
+    "gray beard",
+    "closed eye",
+    "dark hair",
+    "arm over shoulder",
+    "grass edge"
   ],
   "contextKeywords": [
     "Romania",

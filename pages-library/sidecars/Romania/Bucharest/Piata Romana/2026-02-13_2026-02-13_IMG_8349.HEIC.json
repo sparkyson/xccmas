@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-02-13_2026-02-13_IMG_8349.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
     "christmas tree",
-    "lights",
-    "red decorations",
-    "hats",
-    "smiling",
-    "close together",
-    "upside down"
+    "light",
+    "fur hood",
+    "green garment",
+    "red ornament",
+    "upside down",
+    "face",
+    "tree branch",
+    "warm glow",
+    "close proximity"
   ],
   "contextKeywords": [
     "Romania",

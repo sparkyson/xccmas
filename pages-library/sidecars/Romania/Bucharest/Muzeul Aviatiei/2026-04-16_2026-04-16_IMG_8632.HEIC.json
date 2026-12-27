@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-04-16_2026-04-16_IMG_8632.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "smiling",
-    "sunset",
-    "water",
-    "trees",
-    "building",
+    "face",
+    "tree",
     "bridge",
-    "glasses"
+    "sun",
+    "smile",
+    "hair",
+    "tooth",
+    "glasses",
+    "jacket"
   ],
   "contextKeywords": [
     "Romania",

@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-11-16_2026-11-16_IMG_0889.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "winter coat",
-    "ear muffs",
-    "beard",
-    "hat",
-    "building",
-    "trees",
-    "lights"
+    "earmuff",
+    "puffy coat",
+    "pink step",
+    "string light",
+    "tree",
+    "awning",
+    "sign",
+    "street",
+    "coat",
+    "hat"
   ],
   "contextKeywords": [
     "Estonia",

@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-11-16_2026-11-16_IMG_0892.HEIC",
   "kind": "image",
   "keywords": [
-    "man",
-    "woman",
-    "beanie",
-    "gloves",
-    "earmuffs",
     "neon cat",
-    "night",
-    "park"
+    "winter coat",
+    "glove",
+    "beanie",
+    "puffy earmuff",
+    "paved square",
+    "tree",
+    "streetlight",
+    "circular light"
   ],
   "contextKeywords": [
     "Estonia",

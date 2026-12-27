@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-05-21_2026-05-21_IMG_8767.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "smiling",
     "can",
-    "t-shirt",
-    "backpack",
+    "pant",
+    "tree",
     "parking lot",
-    "sky",
-    "trees"
+    "sign",
+    "strap",
+    "cartoon",
+    "glasses",
+    "pole"
   ],
   "contextKeywords": [
     "Romania",

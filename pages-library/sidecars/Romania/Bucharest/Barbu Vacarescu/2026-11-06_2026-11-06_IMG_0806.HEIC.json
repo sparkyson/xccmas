@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-11-06_2026-11-06_IMG_0806.HEIC",
   "kind": "image",
   "keywords": [
-    "shoes",
-    "jeans",
     "asphalt",
-    "sidewalk",
-    "lacing",
-    "hand",
-    "pattern",
-    "walking"
+    "pavement",
+    "walking",
+    "green shoe",
+    "yellow shoe",
+    "blue pant",
+    "black jacket",
+    "yellow stripe",
+    "patterned sleeve"
   ],
   "contextKeywords": [
     "Romania",

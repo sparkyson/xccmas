@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-11-17_2026-11-17_IMG_0898.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "green jacket",
     "stone wall",
-    "flowers",
-    "drinks",
-    "selfie",
-    "beard",
-    "smiling"
+    "glass",
+    "drink",
+    "bracelet",
+    "stone floor",
+    "purple light",
+    "metal frame",
+    "plant",
+    "stone surface"
   ],
   "contextKeywords": [
     "Estonia",

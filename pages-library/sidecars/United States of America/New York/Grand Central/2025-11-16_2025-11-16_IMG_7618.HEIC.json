@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-11-16_2025-11-16_IMG_7618.HEIC",
   "kind": "image",
   "keywords": [
-    "kissing couple",
     "yellow jacket",
-    "chandeliers",
-    "holiday fair banners",
-    "grand hall",
-    "crowd",
+    "chandelier",
+    "banner",
     "clock",
-    "columns"
+    "crowd",
+    "ceiling",
+    "light fixture",
+    "hallway",
+    "sign"
   ],
   "contextKeywords": [
     "United States of America",

@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-11-16_2025-11-16_IMG_7645.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "cityscape",
-    "window",
-    "clouds",
     "yellow jacket",
-    "close-up",
-    "headphones",
-    "looking out"
+    "cityscape",
+    "hair",
+    "eye",
+    "ear",
+    "face",
+    "gaze",
+    "view",
+    "frame"
   ],
   "contextKeywords": [
     "United States of America",

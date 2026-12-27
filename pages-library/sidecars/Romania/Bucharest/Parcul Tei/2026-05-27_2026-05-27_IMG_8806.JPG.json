@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-05-27_2026-05-27_IMG_8806.JPG",
   "kind": "image",
   "keywords": [
-    "two people",
     "lying down",
-    "water",
-    "bag",
-    "shoes",
-    "hand",
-    "sunlight",
-    "beard"
+    "green wristband",
+    "blue bag",
+    "gray hair",
+    "dark clothing",
+    "water surface",
+    "rock edge",
+    "blue footwear",
+    "close contact",
+    "head resting"
   ],
   "contextKeywords": [
     "Romania",

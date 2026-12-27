@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-05-27_2026-05-27_IMG_8791.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "upside down",
-    "black shirts",
-    "green trees",
-    "smiling",
-    "gray hair",
-    "curly hair",
-    "sunglasses"
+    "face",
+    "tree",
+    "arm",
+    "glasses",
+    "hair",
+    "skin",
+    "eye",
+    "mouth",
+    "nose"
   ],
   "contextKeywords": [
     "Romania",

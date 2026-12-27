@@ -1,5 +1,5 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-07-10_2026-07-10_IMG_9183.HEIC",
   "kind": "image",
   "keywords": [
@@ -8,9 +8,11 @@
     "frosting",
     "text",
     "plate",
-    "decor",
-    "white",
-    "gold"
+    "box",
+    "decoration",
+    "number",
+    "letter",
+    "white"
   ],
   "contextKeywords": [
     "Romania",

@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-11-15_2025-11-15_IMG_7607 (1).HEIC",
   "kind": "image",
   "keywords": [
     "striped sweater",
-    "closed eyes",
-    "hand holding object",
+    "wooden token",
     "marble counter",
-    "curly hair",
-    "small wooden piece",
+    "closed eye",
+    "earring",
     "indoor lighting",
-    "smiling face"
+    "background light",
+    "frame",
+    "finger"
   ],
   "contextKeywords": [
     "United States of America",

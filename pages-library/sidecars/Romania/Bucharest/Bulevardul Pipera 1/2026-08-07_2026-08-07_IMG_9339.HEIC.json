@@ -1,16 +1,15 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-08-07_2026-08-07_IMG_9339.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "smiling",
-    "window",
-    "curtain",
     "rose",
-    "t-shirt",
+    "black top",
     "hair",
-    "close-up"
+    "smile",
+    "eye",
+    "tooth",
+    "window frame"
   ],
   "contextKeywords": [
     "Romania",

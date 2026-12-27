@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-07-15_2026-07-15_IMG_9263.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "smiling",
-    "curly hair",
-    "orange sweater",
-    "dark couch",
-    "close together",
+    "face",
+    "laughter",
+    "orange",
+    "gray",
+    "dark surface",
+    "heads together",
     "eyes closed",
-    "warm lighting"
+    "toothy grin",
+    "hair",
+    "fabric"
   ],
   "contextKeywords": [
     "Romania",

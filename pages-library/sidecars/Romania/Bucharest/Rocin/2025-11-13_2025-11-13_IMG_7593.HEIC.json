@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-11-13_2025-11-13_IMG_7593.HEIC",
   "kind": "image",
   "keywords": [
     "chalk drawing",
-    "avocado characters",
+    "avocado",
+    "hat",
+    "green",
+    "orange",
+    "blue hand",
     "granite surface",
-    "holding hands",
-    "yellow hat",
-    "green outlines",
-    "blue limbs",
-    "orange belly"
+    "holding hand",
+    "simple line",
+    "childlike art"
   ],
   "contextKeywords": [
     "Romania",

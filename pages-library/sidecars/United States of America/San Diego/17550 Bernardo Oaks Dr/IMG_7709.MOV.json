@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "IMG_7709.MOV",
   "kind": "movie",
   "keywords": [
-    "man",
-    "woman",
     "chocolate",
-    "airpods",
+    "airpod",
     "qr code",
     "booth",
-    "counter",
-    "wine glass"
+    "table",
+    "door",
+    "carpet",
+    "sign",
+    "glass",
+    "jacket"
   ],
   "contextKeywords": [
     "United States of America",

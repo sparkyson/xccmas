@@ -1,16 +1,9 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-10-15_2025-10-15_IMG_7478.HEIC",
   "kind": "image",
   "keywords": [
-    "socks",
-    "jeans",
-    "water",
-    "reflection",
-    "building",
-    "lights",
-    "fountain",
-    "standing"
+    "sock"
   ],
   "contextKeywords": [
     "Romania",

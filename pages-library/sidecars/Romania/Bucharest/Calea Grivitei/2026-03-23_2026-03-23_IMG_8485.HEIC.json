@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-03-23_2026-03-23_IMG_8485.HEIC",
   "kind": "image",
   "keywords": [
-    "window",
-    "reflection",
+    "light",
     "tree",
-    "lights",
-    "people",
     "jacket",
     "mirror",
-    "rain"
+    "glass",
+    "branch",
+    "paper",
+    "sign",
+    "door"
   ],
   "contextKeywords": [
     "Romania",

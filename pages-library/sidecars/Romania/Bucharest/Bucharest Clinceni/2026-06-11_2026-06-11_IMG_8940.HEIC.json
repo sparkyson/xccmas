@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-06-11_2026-06-11_IMG_8940.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "smiling",
-    "headphones",
-    "bright sky",
-    "trees",
+    "tree",
     "path",
-    "yellow shirt",
-    "black shirt"
+    "bright",
+    "yellow",
+    "dark",
+    "pink",
+    "grin",
+    "hair",
+    "face"
   ],
   "contextKeywords": [
     "Romania",

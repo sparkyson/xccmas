@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-02-05_2026-02-05_IMG_8305.HEIC",
   "kind": "image",
   "keywords": [
-    "hand",
     "bracelet",
-    "signs",
-    "stores",
-    "snow",
-    "victory sign",
+    "sign",
     "street",
-    "businesses"
+    "snow",
+    "finger",
+    "letter bead",
+    "shop",
+    "signage",
+    "palm"
   ],
   "contextKeywords": [
     "United States of America",

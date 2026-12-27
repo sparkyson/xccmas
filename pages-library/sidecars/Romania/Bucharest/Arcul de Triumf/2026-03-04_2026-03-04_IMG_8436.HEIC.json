@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-03-04_2026-03-04_IMG_8436.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "clothing",
-    "fur hood",
+    "furry hood",
+    "puffy jacket",
     "stone wall",
-    "window",
-    "electrical box",
-    "shadow",
-    "upside down"
+    "metal pipe",
+    "electric box",
+    "gray hair",
+    "dark eye",
+    "light skin",
+    "dark eyebrow",
+    "gray beard"
   ],
   "contextKeywords": [
     "Romania",

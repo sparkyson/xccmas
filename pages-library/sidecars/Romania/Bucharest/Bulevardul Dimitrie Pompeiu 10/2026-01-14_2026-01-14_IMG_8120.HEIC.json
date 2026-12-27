@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-01-14_2026-01-14_IMG_8120.HEIC",
   "kind": "image",
   "keywords": [
-    "man",
-    "woman",
-    "kissing",
-    "green jacket",
-    "fur coat",
     "door",
+    "wall",
     "ring",
-    "wall"
+    "fur",
+    "hinge",
+    "no smoking sign",
+    "arm around shoulder",
+    "closed eye",
+    "dark clothing",
+    "green coat"
   ],
   "contextKeywords": [
     "Romania",

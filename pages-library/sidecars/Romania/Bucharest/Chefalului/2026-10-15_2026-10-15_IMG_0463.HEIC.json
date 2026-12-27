@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-10-15_2026-10-15_IMG_0463.HEIC",
   "kind": "image",
   "keywords": [
-    "man",
-    "woman",
-    "halloween pumpkin",
-    "striped shirt",
-    "orange vest",
+    "halloween pumpkin light",
     "couch",
-    "flowers",
-    "lamp"
+    "pillow",
+    "striped sleeve",
+    "orange vest",
+    "marble counter",
+    "vase",
+    "artwork",
+    "cabinet"
   ],
   "contextKeywords": [
     "Romania",

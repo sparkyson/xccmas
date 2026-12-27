@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-06-17_2026-06-17_IMG_9075.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "large flowers",
-    "smiling",
-    "shopping mall",
-    "paper flowers",
-    "inverted photo",
-    "store windows",
-    "dark shirt"
+    "large white flower",
+    "large yellow flower",
+    "orange center",
+    "dark clothing",
+    "inverted perspective",
+    "glass storefront",
+    "wooden panel",
+    "red sign",
+    "curved petal",
+    "green leaf"
   ],
   "contextKeywords": [
     "Romania",

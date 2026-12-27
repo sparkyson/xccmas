@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-11-21_2025-11-21_IMG_7707.HEIC",
   "kind": "image",
   "keywords": [
-    "2checkout banner",
-    "two people waving",
-    "white counter",
-    "chocolate box",
-    "wine glass",
+    "2checkout",
+    "booth",
+    "chocolate",
+    "airpod",
     "qr code",
-    "patterned carpet",
-    "door"
+    "table",
+    "wine glass",
+    "sign",
+    "wave",
+    "carpet"
   ],
   "contextKeywords": [
     "United States of America",

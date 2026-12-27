@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-11-16_2025-11-16_IMG_7611.HEIC",
   "kind": "image",
   "keywords": [
-    "two people kissing",
-    "bright lights",
-    "billboards",
+    "coca-cola sign",
+    "wicked sign",
+    "wwe sign",
     "american flag",
+    "times square",
+    "pink structure",
+    "digital billboard",
     "yellow jacket",
-    "urban street",
-    "digital screens",
-    "pink structure"
+    "dark jacket",
+    "street light"
   ],
   "contextKeywords": [
     "United States of America",

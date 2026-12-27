@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-07-10_2026-07-10_IMG_9179.HEIC",
   "kind": "image",
   "keywords": [
     "yellow raincoat",
-    "smiling person",
     "hood",
-    "modern building",
     "metal pole",
-    "glass wall",
+    "white wall",
     "black railing",
-    "watch"
+    "silver fixture",
+    "glass panel",
+    "urban balcony",
+    "wet fabric"
   ],
   "contextKeywords": [
     "Romania",

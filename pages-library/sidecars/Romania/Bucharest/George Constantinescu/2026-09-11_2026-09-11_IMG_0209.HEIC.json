@@ -1,16 +1,16 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-09-11_2026-09-11_IMG_0209.HEIC",
   "kind": "image",
   "keywords": [
-    "man",
-    "woman",
-    "phone",
-    "jeans",
-    "shoes",
-    "smiling",
-    "mirror",
-    "t-shirt"
+    "yellow shirt",
+    "dark shirt",
+    "light blue pant",
+    "green sneaker",
+    "blue jean",
+    "gray wall",
+    "white floor",
+    "mirror"
   ],
   "contextKeywords": [
     "Romania",

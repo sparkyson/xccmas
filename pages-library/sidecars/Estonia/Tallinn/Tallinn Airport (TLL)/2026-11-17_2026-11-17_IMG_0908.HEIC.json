@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-11-17_2026-11-17_IMG_0908.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "green hoodie",
-    "shopping basket",
-    "backpack",
-    "store shelves",
-    "wooden floor",
-    "smiling",
-    "wine bottle"
+    "basket",
+    "bottle",
+    "shelve",
+    "floor",
+    "hanging",
+    "carton",
+    "orange",
+    "zipper",
+    "pocket",
+    "hair"
   ],
   "contextKeywords": [
     "Estonia",

@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-11-16_2026-11-16_IMG_0881.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "winter clothing",
-    "town square",
-    "old buildings",
-    "smiling",
-    "headphones",
-    "street",
-    "bicycle"
+    "furry ear warmer",
+    "yellow jacket",
+    "gray beanie",
+    "stone tower",
+    "cobblestone street",
+    "white building",
+    "red roof",
+    "signboard",
+    "bicycle",
+    "crowd"
   ],
   "contextKeywords": [
     "Estonia",

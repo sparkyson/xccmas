@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-11-15_2025-11-15_IMG_7599.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
     "airplane seat",
-    "wireless earbuds",
+    "earbud",
     "striped sweater",
     "black jacket",
+    "white earpiece",
     "blue lighting",
-    "closed eyes",
-    "headphones"
+    "flying",
+    "inverted view",
+    "plane interior"
   ],
   "contextKeywords": [
     "Romania",

@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/tree.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="assets/vendor/leaflet/leaflet.markercluster.css">
-  <link rel="stylesheet" href="styles.css?v=atlas-lock-20261226-32">
+  <link rel="stylesheet" href="styles.css?v=connections-20261227-3">
 </head>
 <body>
   <header class="topbar">
@@ -68,8 +68,25 @@
     </div>
     <button id="reset-progress" class="text-button danger" hidden>Reset discovery progress</button>
   </dialog>
+  <dialog id="connections-dialog" class="connections-dialog" aria-labelledby="connections-title">
+    <div class="connections-page">
+      <header class="connections-top"><div><div class="eyebrow">A LITTLE STAR’S SECRET</div><h1 id="connections-title">Picture Connections</h1></div><button id="connections-close" class="connections-close" type="button" aria-label="Return to the map">×</button></header>
+      <p class="connections-intro">Choose four clues that belong to one photograph. Solve a group to unwrap that memory.</p>
+      <section id="connections-solved" class="connections-solved" aria-label="Revealed photographs"></section>
+      <section class="connections-board" aria-label="Connections puzzle">
+        <div class="connections-board-head"><strong id="connections-count">16 clues</strong><span id="connections-progress">0 of 4 photos revealed</span><span class="connections-unlimited">Unlimited tries</span></div>
+        <div id="connections-tiles" class="connections-tiles" role="group" aria-label="Keyword clues"></div>
+        <p id="connections-feedback" class="connections-feedback" role="status" aria-live="polite">Select four clues that describe the same picture.</p>
+        <div class="connections-actions"><button id="connections-shuffle" class="outline" type="button">Shuffle</button><button id="connections-deselect" class="outline" type="button">Deselect all</button><button id="connections-hint" class="outline hint" type="button" disabled>Hint</button><button id="connections-submit" class="connections-submit" type="button" disabled>Submit</button></div>
+      </section>
+      <section id="connections-viewer" class="connections-viewer" aria-label="Found photograph" hidden>
+        <div class="connections-viewer-top"><div class="eyebrow">A MEMORY FOUND</div><button id="connections-viewer-close" class="connections-close" type="button" aria-label="Return to the puzzle">×</button></div>
+        <div id="connections-viewer-content" class="connections-viewer-content"></div>
+      </section>
+    </div>
+  </dialog>
   <script src="assets/vendor/leaflet/leaflet.js"></script>
   <script src="assets/vendor/leaflet/leaflet.markercluster.js"></script>
-  <script src="assets/game.js?v=atlas-lock-20261226-32"></script>
+  <script src="assets/game.js?v=connections-20261227-3"></script>
 </body>
 </html>

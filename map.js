@@ -10,13 +10,23 @@ export function project(lat,lng) {
 }
 
 export class AtlasMap {
-  constructor(element,onSelect,onDiscover){
+  constructor(element,onSelect,onDiscover,onConnections=()=>{}){
     this.onDiscover=onDiscover;
+    this.onConnections=onConnections;
     this.element=element;this.world=element.querySelector('.map-world');this.pins=element.querySelector('#pins');this.leafletElement=element.querySelector('#leaflet-map');this.onSelect=onSelect;this.photos=[];this.allPhotos=[];this.selected=null;this.found=new Set();this.pan={x:0,y:0};this.scale=.5;this.userMoved=false;
     this.mode='map';this.globeCenterLat=0;this.globeCenterLng=0;
     this.leafletMap=L.map(this.leafletElement,{zoomControl:false,attributionControl:true,scrollWheelZoom:true,doubleClickZoom:true,touchZoom:true,dragging:true,keyboard:true,zoomSnap:.25,zoomDelta:.5,wheelPxPerZoomLevel:60,minZoom:1,maxZoom:19,worldCopyJump:false});
     this.leafletTiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{minZoom:1,maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · <a href="https://www.openstreetmap.org/fixthemap">Report map issue</a>'}).addTo(this.leafletMap);
     this.markerLayer=L.markerClusterGroup({maxClusterRadius:42,showCoverageOnHover:false,zoomToBoundsOnClick:true,spiderfyOnMaxZoom:true,removeOutsideVisibleBounds:false,iconCreateFunction:cluster=>this.createClusterIcon(cluster)}).addTo(this.leafletMap);
+    let portal;
+    try{portal=JSON.parse(sessionStorage.getItem('merry-connections-star')||'null');}catch{}
+    if(!portal||!Number.isFinite(portal.lat)||!Number.isFinite(portal.lng)){
+      portal={lat:-50+Math.random()*120,lng:-178+Math.random()*356};
+      try{sessionStorage.setItem('merry-connections-star',JSON.stringify(portal));}catch{}
+    }
+    const portalIcon=L.divIcon({className:'atlas-location-pin-wrap',html:'<span class="atlas-location-pin atlas-location-pin--unfound" aria-label="Star"><b>✦</b></span>',iconSize:[38,38],iconAnchor:[19,19]});
+    this.connectionsMarker=L.marker([portal.lat,portal.lng],{icon:portalIcon,keyboard:true,zIndexOffset:1000}).addTo(this.leafletMap);
+    this.connectionsMarker.on('click',event=>{L.DomEvent.stopPropagation(event);this.onConnections();});
     this.leafletMap.on('zoomend moveend',()=>{if(this.mode==='map'){this.updateLeafletStatus();if(this.lastClose!==this.isCloseZoom())this.renderLeafletPins();}});
     this.globeOverlay=document.createElement('div');this.globeOverlay.className='globe-overlay';this.globeOverlay.setAttribute('aria-hidden','true');
     this.globeLabels=document.createElement('div');this.globeLabels.className='globe-labels';this.globeOverlay.append(this.globeLabels);element.append(this.globeOverlay);

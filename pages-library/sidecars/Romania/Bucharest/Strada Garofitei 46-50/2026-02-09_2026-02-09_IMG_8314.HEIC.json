@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-02-09_2026-02-09_IMG_8314.HEIC",
   "kind": "image",
   "keywords": [
-    "hand",
     "laptop",
     "keyboard",
     "chat window",
-    "peace sign",
+    "finger gesture",
     "dark room",
     "screen",
-    "finger"
+    "text message",
+    "emoji",
+    "desk"
   ],
   "contextKeywords": [
     "Romania",

@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-03-04_2026-03-04_IMG_8437.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "close together",
-    "outdoor",
-    "stone wall",
-    "puffy jacket",
-    "fur hood",
-    "smiling",
-    "headphones"
+    "jacket",
+    "fur",
+    "tile",
+    "wall",
+    "pipe",
+    "box",
+    "mirror",
+    "face",
+    "close"
   ],
   "contextKeywords": [
     "Romania",

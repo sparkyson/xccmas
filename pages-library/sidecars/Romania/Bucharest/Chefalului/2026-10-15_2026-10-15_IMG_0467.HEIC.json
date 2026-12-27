@@ -1,16 +1,16 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-10-15_2026-10-15_IMG_0467.HEIC",
   "kind": "image",
   "keywords": [
-    "person",
-    "flowers",
     "pumpkin",
-    "marble counter",
     "ring",
+    "marble",
     "camera",
-    "light",
-    "gaze"
+    "dark",
+    "eye",
+    "glove",
+    "light"
   ],
   "contextKeywords": [
     "Romania",

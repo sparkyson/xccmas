@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-05-21_2026-05-21_IMG_8765.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "smiling",
-    "can",
-    "black shirt",
-    "backpack",
+    "fanta can",
+    "purple can",
+    "black t-shirt",
+    "cartoon design",
+    "gray t-shirt",
+    "shoulder strap",
     "parking lot",
-    "sky",
-    "clouds"
+    "street light",
+    "billboard frame"
   ],
   "contextKeywords": [
     "Romania",

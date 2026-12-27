@@ -1,16 +1,11 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-10-09_2026-10-09_IMG_0401.HEIC",
   "kind": "image",
   "keywords": [
-    "man",
-    "woman",
     "towel",
-    "laughing",
-    "smiling",
     "headscarf",
-    "bathroom",
-    "towel around head"
+    "laughing"
   ],
   "contextKeywords": [
     "Romania",

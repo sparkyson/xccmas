@@ -1,16 +1,16 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-01-15_2026-01-15_IMG_8133.HEIC",
   "kind": "image",
   "keywords": [
-    "man",
-    "woman",
-    "hugging",
     "whiteboard",
-    "pocket holes",
+    "pegboard",
+    "hugging",
+    "face",
+    "hair",
     "hoodie",
-    "striped sweater",
-    "smiling"
+    "sweater",
+    "eye"
   ],
   "contextKeywords": [
     "Romania",

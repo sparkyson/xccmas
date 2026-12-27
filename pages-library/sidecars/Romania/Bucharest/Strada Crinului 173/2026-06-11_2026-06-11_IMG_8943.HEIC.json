@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-06-11_2026-06-11_IMG_8943.HEIC",
   "kind": "image",
   "keywords": [
-    "person",
-    "backpack",
     "path",
-    "wildflowers",
-    "blue sky",
-    "green bushes",
-    "red poppy",
-    "touching plant"
+    "bush",
+    "plant",
+    "red bloom",
+    "arm",
+    "leg",
+    "road",
+    "vegetation",
+    "trail"
   ],
   "contextKeywords": [
     "Romania",

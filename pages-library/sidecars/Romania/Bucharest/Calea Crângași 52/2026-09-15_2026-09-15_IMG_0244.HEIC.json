@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-09-15_2026-09-15_IMG_0244.HEIC",
   "kind": "image",
   "keywords": [
-    "man",
-    "woman",
-    "kissing",
     "concrete wall",
-    "black shirt",
-    "blue tank top",
+    "dark tank top",
+    "black t-shirt",
     "gray hair",
-    "curly hair"
+    "earring",
+    "closed eye",
+    "nose touch",
+    "arm around",
+    "grass edge",
+    "yellow design"
   ],
   "contextKeywords": [
     "Romania",

@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-06-11_2026-06-11_IMG_8947.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "smiling",
-    "flowers in hair",
-    "backpacks",
-    "water surface",
-    "trees",
-    "sky",
-    "bottle"
+    "bottle",
+    "earring",
+    "hair",
+    "face",
+    "mouth",
+    "eye",
+    "ear",
+    "skin",
+    "smile"
   ],
   "contextKeywords": [
     "Romania",

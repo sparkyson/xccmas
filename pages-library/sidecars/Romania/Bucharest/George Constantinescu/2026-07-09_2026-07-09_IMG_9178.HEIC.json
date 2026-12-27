@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-07-09_2026-07-09_IMG_9178.HEIC",
   "kind": "image",
   "keywords": [
-    "shoes",
-    "socks",
-    "pants",
+    "white wall",
+    "green shoe",
+    "rainbow shoe",
+    "light blue pant",
+    "dark pant",
     "air conditioner",
-    "wall",
-    "floor",
-    "rainbow",
-    "green shoes"
+    "glass floor",
+    "ladder",
+    "shoe lace",
+    "sock"
   ],
   "contextKeywords": [
     "Romania",

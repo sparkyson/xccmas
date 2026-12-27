@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-08-07_2026-08-07_IMG_9342.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "kissing",
-    "window",
-    "curtains",
+    "heads together",
     "white shirt",
     "dark hair",
-    "beard",
-    "closed eyes"
+    "closed eye",
+    "curled arm",
+    "outdoor view",
+    "light skin",
+    "gray hair",
+    "nose touch"
   ],
   "contextKeywords": [
     "Romania",

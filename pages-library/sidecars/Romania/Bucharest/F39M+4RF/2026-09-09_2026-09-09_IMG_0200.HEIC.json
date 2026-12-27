@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-09-09_2026-09-09_IMG_0200.HEIC",
   "kind": "image",
   "keywords": [
-    "person",
     "bicycle",
-    "jeans",
-    "backpack",
-    "shoes",
-    "trees",
-    "flowers",
-    "fountain"
+    "rose",
+    "tree",
+    "fountain",
+    "road",
+    "statue",
+    "handlebar",
+    "wheel",
+    "glove",
+    "bicycle rack"
   ],
   "contextKeywords": [
     "Romania",

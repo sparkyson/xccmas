@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-01-21_2026-01-21_IMG_8238.HEIC",
   "kind": "image",
   "keywords": [
-    "reflection",
     "desk",
-    "blinds",
-    "phone",
-    "coca-cola",
+    "blind",
     "chair",
+    "can",
+    "paper",
+    "plant",
     "glass",
-    "plant"
+    "device",
+    "object"
   ],
   "contextKeywords": [
     "Romania",

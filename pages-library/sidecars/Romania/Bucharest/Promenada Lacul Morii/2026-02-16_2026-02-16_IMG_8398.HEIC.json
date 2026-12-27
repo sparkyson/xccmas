@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-02-16_2026-02-16_IMG_8398.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "smiling",
-    "winter jackets",
-    "stone steps",
-    "markers",
-    "star drawing",
-    "close-up",
-    "overhead view"
+    "staircase",
+    "pen",
+    "star",
+    "fur collar",
+    "green inner garment",
+    "zippered jacket",
+    "gray hair",
+    "dark coat",
+    "eyebrow",
+    "toothbrush"
   ],
   "contextKeywords": [
     "Romania",

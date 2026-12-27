@@ -1,6 +1,34 @@
 (() => {
 const FILTER_TAGS = ['Snow','Christmas trees','Family','Night lights'];
 const normalize = value => String(value).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const keywordIrregulars = {people:'person',men:'man',women:'woman',children:'child',feet:'foot',teeth:'tooth',mice:'mouse',geese:'goose',buses:'bus',gases:'gas',statuses:'status'};
+const keywordNoSingular = new Set(['glasses','sunglasses','headphones','clothes','series','species','news']);
+function normalizeKeyword(value) {
+  const text=normalize(value).replace(/[’']/g,'').replace(/[_\s]+/g,' ').trim().replace(/\s+/g,' ');
+  if(!text)return '';
+  const words=text.split(' '),last=words.at(-1);
+  let singular=keywordIrregulars[last]||last;
+  if(!keywordIrregulars[last]&&!keywordNoSingular.has(last)){
+    if(singular.length>4&&/[^aeiou]ies$/.test(singular))singular=singular.slice(0,-3)+'y';
+    else if(singular.length>4&&/(ches|shes|sses|xes|zes)$/.test(singular))singular=singular.slice(0,-2);
+    else if(singular.length>3&&/s$/.test(singular)&&!/(ss|us|is)$/.test(singular))singular=singular.slice(0,-1);
+  }
+  words[words.length-1]=singular;
+  return words.join(' ');
+}
+const IGNORED_KEYWORDS = new Set([
+  'two people','smiling','jeans','window','close-up','man','woman','person','kissing','sky','shoes','black shirt','curly hair','building','sunlight','backpack','close together','buildings','t-shirt','water','beard','phone','flowers','green jacket','reflection','striped shirt','clouds','headphones','curtains','hand'
+].map(normalizeKeyword));
+function cleanKeywords(values,{limit=30}={}) {
+  const result=[],seen=new Set();
+  for(const value of values||[]){
+    const keyword=normalizeKeyword(value);
+    if(!keyword||IGNORED_KEYWORDS.has(keyword)||seen.has(keyword))continue;
+    seen.add(keyword);result.push(keyword);
+    if(result.length>=limit)break;
+  }
+  return result;
+}
 function matchesDate(date,iso,input) {
   const tokens = value => normalize(value).split(/[^a-z0-9]+/).filter(Boolean);
   const formats = ['long','short'].map(month => date.toLocaleDateString('en-GB',{day:'numeric',month,year:'numeric'}));
@@ -151,13 +179,23 @@ function project(lat,lng) {
 }
 
 class AtlasMap {
-  constructor(element,onSelect,onDiscover){
+  constructor(element,onSelect,onDiscover,onConnections=()=>{}){
     this.onDiscover=onDiscover;
+    this.onConnections=onConnections;
     this.element=element;this.world=element.querySelector('.map-world');this.pins=element.querySelector('#pins');this.leafletElement=element.querySelector('#leaflet-map');this.onSelect=onSelect;this.photos=[];this.allPhotos=[];this.selected=null;this.found=new Set();this.pan={x:0,y:0};this.scale=.5;this.userMoved=false;
     this.mode='map';this.globeCenterLat=0;this.globeCenterLng=0;
     this.leafletMap=L.map(this.leafletElement,{zoomControl:false,attributionControl:true,scrollWheelZoom:true,doubleClickZoom:true,touchZoom:true,dragging:true,keyboard:true,zoomSnap:.25,zoomDelta:.5,wheelPxPerZoomLevel:60,minZoom:1,maxZoom:19,worldCopyJump:false});
     this.leafletTiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{minZoom:1,maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors · <a href="https://www.openstreetmap.org/fixthemap">Report map issue</a>'}).addTo(this.leafletMap);
     this.markerLayer=L.markerClusterGroup({maxClusterRadius:42,showCoverageOnHover:false,zoomToBoundsOnClick:true,spiderfyOnMaxZoom:true,removeOutsideVisibleBounds:false,iconCreateFunction:cluster=>this.createClusterIcon(cluster)}).addTo(this.leafletMap);
+    let portal;
+    try{portal=JSON.parse(sessionStorage.getItem('merry-connections-star')||'null');}catch{}
+    if(!portal||!Number.isFinite(portal.lat)||!Number.isFinite(portal.lng)){
+      portal={lat:-50+Math.random()*120,lng:-178+Math.random()*356};
+      try{sessionStorage.setItem('merry-connections-star',JSON.stringify(portal));}catch{}
+    }
+    const portalIcon=L.divIcon({className:'atlas-location-pin-wrap',html:'<span class="atlas-location-pin atlas-location-pin--unfound" aria-label="Star"><b>✦</b></span>',iconSize:[38,38],iconAnchor:[19,19]});
+    this.connectionsMarker=L.marker([portal.lat,portal.lng],{icon:portalIcon,keyboard:true,zIndexOffset:1000}).addTo(this.leafletMap);
+    this.connectionsMarker.on('click',event=>{L.DomEvent.stopPropagation(event);this.onConnections();});
     this.leafletMap.on('zoomend moveend',()=>{if(this.mode==='map'){this.updateLeafletStatus();if(this.lastClose!==this.isCloseZoom())this.renderLeafletPins();}});
     this.globeOverlay=document.createElement('div');this.globeOverlay.className='globe-overlay';this.globeOverlay.setAttribute('aria-hidden','true');
     this.globeLabels=document.createElement('div');this.globeLabels.className='globe-labels';this.globeOverlay.append(this.globeLabels);element.append(this.globeOverlay);
@@ -574,7 +612,7 @@ let activeVault = null;
 const photoView = (photo,classes) => photoMarkup(photo,classes,activeVault?.urls);
 const state={photos:[],query:'',month:'',tags:[],foundOnly:false,found:new Set(),foundLocations:new Set(),selected:null};
 let matches=[],toastTimeout;
-const atlas=new AtlasMap($('#map'),id=>selectPhoto(id), collectPhotos);
+const atlas=new AtlasMap($('#map'),id=>selectPhoto(id), collectPhotos, openConnectionsGame);
 
 function toast(message){$('#toast').textContent=message;$('#toast').classList.add('visible');clearTimeout(toastTimeout);toastTimeout=setTimeout(()=>$('#toast').classList.remove('visible'),3500);}
 function locationKey(photo){return photo.lat===null?`unplaced:${photo.id}`:`${photo.lat.toFixed(5)},${photo.lng.toFixed(5)}`;}
@@ -677,6 +715,82 @@ function renderInspector(){
   panel.querySelector('.close-inspector').onclick=()=>{if(matchMedia('(max-width:800px)').matches)panel.classList.add('mobile-hidden');else {state.selected=null;render();}};
 }
 
+let connectionGroups=[],connectionTiles=[],connectionSelected=new Set(),connectionSolved=new Set(),connectionHintWords=new Set(),connectionHintCandidates=new Set(),connectionBoardReady=false;
+let previewPhotoId=null;
+const shuffled=items=>{const out=[...items];for(let i=out.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;};
+function makeConnectionGroups(){
+  const candidates=state.photos.filter(photo=>!state.found.has(photo.id)&&cleanKeywords(photo.tags).length>=4);
+  for(let attempt=0;attempt<80;attempt++){
+    const used=new Set(),groups=[];
+    for(const photo of shuffled(candidates)){
+      const terms=shuffled(cleanKeywords(photo.tags).filter(term=>!used.has(term))).slice(0,4);
+      if(terms.length!==4)continue;
+      terms.forEach(term=>used.add(term));groups.push({photo,terms});
+      if(groups.length===4)return groups;
+    }
+  }
+  return [];
+}
+function setConnectionFeedback(message,type=''){$('#connections-feedback').textContent=message;$('#connections-feedback').className='connections-feedback'+(type?' '+type:'');}
+function showConnectionsPhoto(photo){
+  previewPhotoId=photo.id;
+  const content=$('#connections-viewer-content');content.replaceChildren();content.insertAdjacentHTML('beforeend',photoView(photo,'connections-viewer-photo'));
+  const img=content.querySelector('img');if(img)img.alt=`Photograph from ${photo.place}`;
+  const place=document.createElement('div');place.className='connections-viewer-caption';place.textContent=photo.place;
+  const date=document.createElement('div');date.className='connections-viewer-date';date.textContent=new Date(photo.date).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+  content.append(place,date);$('#connections-viewer').hidden=false;$('#connections-viewer-close').focus({preventScroll:true});
+}
+function hideConnectionsPhoto(){
+  const viewer=$('#connections-viewer');if(viewer.hidden)return;viewer.hidden=true;
+  const photoId=previewPhotoId;previewPhotoId=null;
+  const card=[...document.querySelectorAll('.connections-photo')].find(item=>item.dataset.photoId===photoId);card?.focus({preventScroll:true});
+}
+function renderConnections(){
+  const grid=$('#connections-tiles'),solved=$('#connections-solved');grid.replaceChildren();solved.replaceChildren();
+  for(const item of connectionTiles){const button=document.createElement('button');button.type='button';button.className='connections-tile'+(connectionSelected.has(item.word)?' selected':'')+(connectionHintWords.has(item.word)?' hint-highlight':'');button.textContent=item.word;button.setAttribute('aria-pressed',String(connectionSelected.has(item.word)));button.onclick=()=>{connectionHintWords.clear();connectionHintCandidates.clear();if(connectionSelected.has(item.word))connectionSelected.delete(item.word);else if(connectionSelected.size<4)connectionSelected.add(item.word);setConnectionFeedback(connectionSelected.size===4?'Ready to submit these four clues.':'Select four clues that describe the same picture.');renderConnections();};grid.append(button);}
+  for(const group of connectionGroups){if(connectionSolved.has(group.photo.id)){const card=document.createElement('button');card.type='button';card.className='connections-photo';card.dataset.photoId=group.photo.id;card.setAttribute('aria-label',`View found photo from ${group.photo.place}`);card.innerHTML=photoView(group.photo);const img=card.querySelector('img');if(img)img.alt=`Memory from ${group.photo.place}`;const label=document.createElement('div');label.className='connections-photo-label';label.textContent=group.photo.place;const small=document.createElement('small');small.textContent=new Date(group.photo.date).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});label.append(small);card.append(label);card.onclick=()=>showConnectionsPhoto(group.photo);solved.append(card);}else{const slot=document.createElement('div');slot.className='connections-slot';slot.textContent='✧ Hidden memory';solved.append(slot);}}
+  $('#connections-count').textContent=`${connectionTiles.length} clues`;
+  $('#connections-progress').textContent=`${connectionSolved.size} of ${connectionGroups.length} photos revealed`;
+  $('#connections-submit').disabled=connectionSelected.size!==4||connectionSolved.size===connectionGroups.length;
+  $('#connections-deselect').disabled=connectionSelected.size===0;
+  $('#connections-shuffle').disabled=connectionTiles.length===0;
+  $('#connections-hint').disabled=connectionHintCandidates.size===0;
+}
+function openConnectionsGame(){
+  if(!activeVault)return toast('Unlock your photo library to play Picture Connections.');
+  if(!connectionBoardReady||connectionSolved.size===4){
+    connectionGroups=makeConnectionGroups();connectionSelected.clear();connectionSolved.clear();connectionHintWords.clear();connectionHintCandidates.clear();connectionBoardReady=connectionGroups.length===4;
+    if(connectionBoardReady)connectionTiles=shuffled(connectionGroups.flatMap(group=>group.terms.map(word=>({word,photoId:group.photo.id}))));
+  }
+  if(!connectionBoardReady){
+    connectionTiles=[];renderConnections();$('#connections-solved').innerHTML='<p class="connections-empty">There are not yet four photos with four usable clues each. Reanalyze the local photos with the updated keyword indexer, then reload the library.</p>';
+    setConnectionFeedback('This board needs more specific picture keywords.','bad');$('#connections-dialog').showModal();return;
+  }
+  renderConnections();setConnectionFeedback('Select four clues that describe the same picture.');$('#connections-dialog').showModal();
+}
+async function submitConnections(){
+  if(connectionSelected.size!==4)return;
+  const picked=connectionTiles.filter(item=>connectionSelected.has(item.word));
+  const match=connectionGroups.find(group=>!connectionSolved.has(group.photo.id)&&picked.every(item=>item.photoId===group.photo.id));
+  if(match){
+    try{await activeVault.loadMedia(match.photo.image);}catch(error){setConnectionFeedback(`Could not reveal this photo: ${error.message}`,'bad');return;}
+    connectionSolved.add(match.photo.id);connectionTiles=connectionTiles.filter(item=>!connectionSelected.has(item.word));connectionSelected.clear();connectionHintWords.clear();connectionHintCandidates.clear();
+    state.found.add(match.photo.id);state.foundLocations.add(locationKey(match.photo));saveProgress();render();renderConnections();
+    setConnectionFeedback(`Memory found · ${match.photo.place}. Click its photo to view it again.`,'good');showConnectionsPhoto(match.photo);return;
+  }
+  const closest=connectionGroups.filter(group=>!connectionSolved.has(group.photo.id)).map(group=>({group,words:picked.filter(item=>item.photoId===group.photo.id).map(item=>item.word)})).sort((a,b)=>b.words.length-a.words.length)[0];
+  connectionHintWords.clear();connectionHintCandidates=new Set(closest?.words||[]);renderConnections();
+  const distance=4-(closest?.words.length||0);setConnectionFeedback(`You were ${distance} word${distance===1?'':'s'} off. Your selection stays in place.`, 'bad');
+}
+$('#connections-close').onclick=()=>$('#connections-dialog').close();
+$('#connections-viewer-close').onclick=hideConnectionsPhoto;
+$('#connections-dialog').addEventListener('cancel',event=>{if(!$('#connections-viewer').hidden){event.preventDefault();hideConnectionsPhoto();}});
+$('#connections-dialog').addEventListener('close',()=>{$('#connections-viewer').hidden=true;previewPhotoId=null;setTimeout(()=>atlas.leafletMap.invalidateSize({pan:false}),0);});
+$('#connections-submit').onclick=submitConnections;
+$('#connections-shuffle').onclick=()=>{connectionTiles=shuffled(connectionTiles);connectionSelected.clear();connectionHintWords.clear();connectionHintCandidates.clear();setConnectionFeedback('Clues shuffled. Look for another connection.');renderConnections();};
+$('#connections-deselect').onclick=()=>{connectionSelected.clear();connectionHintWords.clear();connectionHintCandidates.clear();setConnectionFeedback('Selection cleared.');renderConnections();};
+$('#connections-hint').onclick=()=>{connectionHintWords=new Set(connectionHintCandidates);renderConnections();setConnectionFeedback(`Hint: ${connectionHintWords.size} of your selected clues belong together.`,'good');};
+
 for (const field of ['#search','#date-search']) $(field).oninput = updateFilters;
 $('#clear').onclick = clearFilters;
 $('.brand').onclick = event => {event.preventDefault(); atlas.reset(); clearFilters();};
@@ -751,7 +865,7 @@ async function unlockLibrary(){return libraryAction(async()=>{
   const read=async(path,json=false)=>{const response=await fetch(base+path,{cache:'no-store'});if(!response.ok)throw new Error(`Could not load ${path} (${response.status}).`);return json?response.json():response.arrayBuffer();};
   const envelope=await read('index.encrypted.json',true);
   const vault=await openVault(envelope,password,name=>read('media/'+name));
-  await Promise.all(vault.data.photos.map(async photo=>{if(!photo.metadataPath)return;const response=await fetch(base+photo.metadataPath,{cache:'no-store'});if(!response.ok)throw new Error(`Could not load sidecar ${photo.metadataPath}.`);const sidecar=await response.json();if(Array.isArray(sidecar.keywords))photo.tags=[...new Set(sidecar.keywords.filter(tag=>typeof tag==='string').map(tag=>tag.trim()).filter(Boolean))].slice(0,30);if(Array.isArray(sidecar.contextKeywords))photo.locationTerms=[...new Set(sidecar.contextKeywords.filter(term=>typeof term==='string').map(term=>term.trim()).filter(Boolean))].slice(0,10);if(typeof sidecar.caption==='string')photo.caption=sidecar.caption.slice(0,2000);}));
+  await Promise.all(vault.data.photos.map(async photo=>{if(!photo.metadataPath)return;const response=await fetch(base+photo.metadataPath,{cache:'no-store'});if(!response.ok)throw new Error(`Could not load sidecar ${photo.metadataPath}.`);const sidecar=await response.json();if(Array.isArray(sidecar.keywords))photo.tags=cleanKeywords(sidecar.keywords);if(Array.isArray(sidecar.contextKeywords))photo.locationTerms=[...new Set(sidecar.contextKeywords.filter(term=>typeof term==='string').map(term=>term.trim()).filter(Boolean))].slice(0,10);if(typeof sidecar.caption==='string')photo.caption=sidecar.caption.slice(0,2000);}));
   installLibrary(vault);await Promise.all(state.photos.filter(photo=>state.found.has(photo.id)).map(photo=>vault.loadMedia(photo.image)));
   let rememberFailed=false;
   if(rememberPasswordRequested){try{localStorage.setItem(rememberedPasswordKey,password);}catch{rememberFailed=true;}}
@@ -780,6 +894,6 @@ atlas.reset();
 $('#library-dialog').showModal();
 if(rememberPasswordRequested&&!logoutRequested){try{const rememberedPassword=localStorage.getItem(rememberedPasswordKey);if(rememberedPassword){$('#password').value=rememberedPassword;updateCipher(rememberedPassword);updatePasswordMask(rememberedPassword);unlockLibrary();}}catch{}}
 if(matchMedia('(max-width:800px)').matches)$('#inspector').classList.add('mobile-hidden');
-if(window.MERRY_TEST||new URLSearchParams(location.search).has('test'))window.__demo={state,atlas,render,selectPhoto,clearFilters,filterPhotos,validateLibrary,encryptLibrary,decryptLibrary};
+if(window.MERRY_TEST||new URLSearchParams(location.search).has('test'))window.__demo={state,atlas,render,selectPhoto,clearFilters,filterPhotos,validateLibrary,encryptLibrary,decryptLibrary,openConnectionsGame,makeConnectionGroups,submitConnections};
 
 })();

@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-10-10_2025-10-10__5006169.jpg",
   "kind": "image",
   "keywords": [
     "laughing",
-    "smiling",
-    "earbuds",
+    "earbud",
     "hair",
     "neck",
-    "shirt",
-    "background",
-    "blur"
+    "sweater",
+    "ear",
+    "face",
+    "skin",
+    "tooth"
   ],
   "contextKeywords": [
     "Romania",

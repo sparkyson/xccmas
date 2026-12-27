@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-12-11_2025-12-11_IMG_7771.HEIC",
   "kind": "image",
   "keywords": [
-    "woman",
-    "phone",
     "desk",
-    "chair",
     "remote",
-    "window",
-    "blinds",
-    "smiling"
+    "book",
+    "chair",
+    "glass",
+    "blind",
+    "blazer",
+    "pant",
+    "table"
   ],
   "contextKeywords": [
     "Romania",

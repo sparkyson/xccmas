@@ -1,16 +1,15 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-01-15_2026-01-15_IMG_8130.HEIC",
   "kind": "image",
   "keywords": [
-    "man",
-    "woman",
-    "hoodie",
-    "striped sweater",
     "table",
     "chair",
-    "window",
-    "tv"
+    "screen",
+    "wall",
+    "hanger",
+    "lanyard",
+    "hoodie"
   ],
   "contextKeywords": [
     "Romania",

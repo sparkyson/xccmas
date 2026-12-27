@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-11-21_2025-11-21_IMG_7706.HEIC",
   "kind": "image",
   "keywords": [
-    "2checkout booth",
+    "2checkout",
     "chocolate",
-    "airpods",
+    "airpod",
     "qr code",
-    "referral",
-    "waving hand",
+    "booth",
+    "counter",
     "wine glass",
-    "counter"
+    "signage",
+    "carpet",
+    "door"
   ],
   "contextKeywords": [
     "United States of America",

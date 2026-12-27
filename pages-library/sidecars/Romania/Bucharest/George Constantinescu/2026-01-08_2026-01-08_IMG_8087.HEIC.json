@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-01-08_2026-01-08_IMG_8087.HEIC",
   "kind": "image",
   "keywords": [
     "red pot",
     "soup",
     "stove",
-    "carrots",
-    "herbs",
+    "carrot",
+    "herb",
     "gas burner",
     "white wall",
-    "cooking"
+    "red lid",
+    "cooking",
+    "handle"
   ],
   "contextKeywords": [
     "Romania",

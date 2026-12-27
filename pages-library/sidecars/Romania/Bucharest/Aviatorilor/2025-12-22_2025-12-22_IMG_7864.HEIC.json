@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-12-22_2025-12-22_IMG_7864.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "night",
     "road",
-    "lights",
-    "trees",
-    "cars",
-    "mirror",
-    "reflection"
+    "light",
+    "tree",
+    "vehicle",
+    "pavement",
+    "bicycle lane",
+    "street",
+    "sign",
+    "night",
+    "mirror"
   ],
   "contextKeywords": [
     "Romania",

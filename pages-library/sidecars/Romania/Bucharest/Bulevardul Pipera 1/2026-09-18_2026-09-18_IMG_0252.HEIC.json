@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-09-18_2026-09-18_IMG_0252.HEIC",
   "kind": "image",
   "keywords": [
-    "shoes",
-    "jeans",
-    "sneakers",
     "asphalt",
-    "shadows",
-    "legs",
-    "walking",
-    "bright green"
+    "shadow",
+    "green sneaker",
+    "blue sneaker",
+    "white pant",
+    "dark pant",
+    "lacing",
+    "road",
+    "footwear",
+    "ground"
   ],
   "contextKeywords": [
     "Romania",

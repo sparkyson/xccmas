@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-07-10_2026-07-10_IMG_9180.HEIC",
   "kind": "image",
   "keywords": [
-    "yellow rain poncho",
-    "person",
-    "smiling",
+    "yellow poncho",
     "hood",
-    "jeans",
-    "balcony",
-    "building",
-    "hand holding"
+    "white wall",
+    "metal fixture",
+    "glass panel",
+    "hand holding",
+    "outdoor balcony",
+    "dark panel",
+    "gray tile",
+    "metal railing"
   ],
   "contextKeywords": [
     "Romania",

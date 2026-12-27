@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-10-09_2026-10-09_IMG_0404.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
     "brown cloth",
     "orange cloth",
-    "hand on face",
-    "smiling",
-    "shower room",
+    "white strap",
+    "ring",
     "door",
-    "control panel"
+    "sign",
+    "thermostat",
+    "ceiling",
+    "face"
   ],
   "contextKeywords": [
     "Romania",

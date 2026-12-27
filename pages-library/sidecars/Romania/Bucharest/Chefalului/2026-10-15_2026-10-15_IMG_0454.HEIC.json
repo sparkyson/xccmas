@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-10-15_2026-10-15_IMG_0454.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "jack-o-lantern",
-    "striped shirt",
-    "white shirt",
-    "grinning faces",
-    "dark room",
-    "hand holding pumpkin",
-    "cabinet shelves"
+    "pumpkin",
+    "light",
+    "face",
+    "arm",
+    "stripe",
+    "room",
+    "floor",
+    "shelf",
+    "object",
+    "darkness"
   ],
   "contextKeywords": [
     "Romania",

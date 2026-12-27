@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-11-06_2026-11-06_IMG_0811.HEIC",
   "kind": "image",
   "keywords": [
-    "curly hair",
     "black hat",
     "net veil",
     "wedge jacket",
-    "store aisle",
+    "store shelf",
     "green sign",
     "camera",
-    "grinning face"
+    "grinning face",
+    "black feather",
+    "white hook"
   ],
   "contextKeywords": [
     "Romania",

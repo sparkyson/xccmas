@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-11-16_2025-11-16_IMG_7627.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "kissing",
-    "window",
-    "cityscape",
-    "sky",
-    "jacket",
+    "two head",
+    "yellow jacket",
+    "black jacket",
     "earring",
-    "hair bun"
+    "hair bun",
+    "cityscape",
+    "window frame",
+    "blue sky",
+    "white cloud",
+    "close proximity"
   ],
   "contextKeywords": [
     "United States of America",

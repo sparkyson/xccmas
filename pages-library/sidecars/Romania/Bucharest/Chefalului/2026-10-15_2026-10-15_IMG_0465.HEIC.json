@@ -1,16 +1,17 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-10-15_2026-10-15_IMG_0465.HEIC",
   "kind": "image",
   "keywords": [
-    "person",
-    "flowers",
     "pumpkin",
-    "smiling",
-    "marble counter",
-    "jacket",
+    "marble surface",
     "ring",
-    "handheld"
+    "jacket",
+    "glasses",
+    "smile",
+    "dark background",
+    "kitchen appliance",
+    "white bowl"
   ],
   "contextKeywords": [
     "Romania",

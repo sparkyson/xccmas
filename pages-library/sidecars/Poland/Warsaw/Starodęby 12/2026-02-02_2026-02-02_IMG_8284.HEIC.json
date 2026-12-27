@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-02-02_2026-02-02_IMG_8284.HEIC",
   "kind": "image",
   "keywords": [
-    "man",
     "green hoodie",
-    "airplane window",
-    "hand gesture",
+    "shaka sign",
+    "airplane",
     "cityscape",
-    "facial hair",
-    "eyes",
-    "zipper"
+    "zipper",
+    "cartoon character",
+    "eyebrow",
+    "mustache",
+    "eye",
+    "nose"
   ],
   "contextKeywords": [
     "Poland",

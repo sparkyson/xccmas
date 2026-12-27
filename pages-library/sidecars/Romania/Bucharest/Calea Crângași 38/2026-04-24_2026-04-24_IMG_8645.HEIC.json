@@ -1,16 +1,16 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-04-24_2026-04-24_IMG_8645.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
     "coca-cola can",
     "sunglasses",
-    "trees",
-    "sky",
-    "buildings",
-    "smiling",
-    "outdoors"
+    "tree",
+    "grass",
+    "pavement",
+    "urban background",
+    "white beard",
+    "white t-shirt"
   ],
   "contextKeywords": [
     "Romania",

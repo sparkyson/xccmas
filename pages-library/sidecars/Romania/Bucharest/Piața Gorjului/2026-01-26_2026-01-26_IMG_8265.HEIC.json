@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-01-26_2026-01-26_IMG_8265.HEIC",
   "kind": "image",
   "keywords": [
-    "man",
-    "hand",
-    "children's vapour rub",
-    "pharmacy",
-    "green sign",
+    "childrens vapour rub",
+    "pharmacy sign",
+    "green cross",
     "red hoodie",
-    "night",
-    "store window"
+    "hand holding product",
+    "store front",
+    "nighttime",
+    "british flag",
+    "50g",
+    "6 months+"
   ],
   "contextKeywords": [
     "Romania",

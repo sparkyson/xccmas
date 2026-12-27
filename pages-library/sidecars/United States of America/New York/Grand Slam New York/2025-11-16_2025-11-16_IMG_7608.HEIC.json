@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2025-11-16_2025-11-16_IMG_7608.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
     "central perk",
-    "coca-cola",
-    "times square",
+    "coca cola",
     "american flag",
-    "billboards",
-    "yellow jacket",
-    "purple lighting"
+    "barclay",
+    "times square",
+    "tkt s",
+    "wicked",
+    "little shop of horror",
+    "orange sign",
+    "yellow jacket"
   ],
   "contextKeywords": [
     "United States of America",

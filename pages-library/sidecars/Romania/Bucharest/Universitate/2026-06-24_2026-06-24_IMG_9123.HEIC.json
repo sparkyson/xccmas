@@ -1,16 +1,16 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-06-24_2026-06-24_IMG_9123.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "glass window",
-    "dome reflection",
-    "sitting",
-    "couch",
-    "door handle",
-    "clouds",
-    "building"
+    "glass",
+    "door",
+    "seating",
+    "structure",
+    "floor",
+    "frame",
+    "object",
+    "line"
   ],
   "contextKeywords": [
     "Romania",

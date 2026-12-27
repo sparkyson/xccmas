@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-02-16_2026-02-16_IMG_8396.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
     "staircase",
-    "jacket",
-    "markers",
+    "pen",
     "fur collar",
     "green hoodie",
-    "gray hair",
-    "smiling"
+    "gray stone",
+    "upward view",
+    "two individual",
+    "puffy jacket",
+    "eyebrow",
+    "mustache"
   ],
   "contextKeywords": [
     "Romania",

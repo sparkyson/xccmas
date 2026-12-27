@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-06-17_2026-06-17_IMG_9069.HEIC",
   "kind": "image",
   "keywords": [
-    "three people",
-    "smiling",
+    "three person",
     "laptop",
     "watch",
-    "suit",
-    "jeans",
     "tie",
-    "wall"
+    "suit",
+    "wall",
+    "light",
+    "floor",
+    "bracelet",
+    "standing"
   ],
   "contextKeywords": [
     "Romania",

@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-02-13_2026-02-13_IMG_8336.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "kissing",
     "christmas tree",
-    "lights",
-    "red decorations",
+    "light",
+    "red ornament",
     "fur hood",
     "green shirt",
-    "close-up"
+    "heads together",
+    "tree branch",
+    "warm glow",
+    "intimate pose",
+    "dark coat"
   ],
   "contextKeywords": [
     "Romania",

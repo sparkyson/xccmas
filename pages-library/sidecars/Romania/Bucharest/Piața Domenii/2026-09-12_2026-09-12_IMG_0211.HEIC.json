@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-09-12_2026-09-12_IMG_0211.HEIC",
   "kind": "image",
   "keywords": [
     "sunglasses",
     "bikini top",
-    "hair",
     "brick wall",
     "light bulb",
-    "smiling",
-    "close-up",
-    "outdoor"
+    "sign",
+    "lemon",
+    "hair",
+    "glasses",
+    "smile",
+    "neck"
   ],
   "contextKeywords": [
     "Romania",

@@ -1,16 +1,15 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-06-05_2026-06-05_IMG_8869.HEIC",
   "kind": "image",
   "keywords": [
-    "two people",
-    "smiling",
-    "close together",
-    "sunset",
-    "buildings",
-    "sky",
-    "urban",
-    "selfie"
+    "hair",
+    "face",
+    "eye",
+    "smile",
+    "glass",
+    "metal",
+    "sunrise"
   ],
   "contextKeywords": [
     "Romania",

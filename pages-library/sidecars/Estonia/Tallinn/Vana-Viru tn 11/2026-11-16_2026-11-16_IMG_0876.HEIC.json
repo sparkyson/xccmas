@@ -1,16 +1,18 @@
 {
-  "analyzer": "Ollama local model qwen3-vl:4b-instruct",
+  "analyzer": "Ollama local model qwen3-vl:4b-instruct (normalized-v2)",
   "file": "2026-11-16_2026-11-16_IMG_0876.HEIC",
   "kind": "image",
   "keywords": [
-    "barber chairs",
-    "shelves",
-    "mirror",
     "bull head",
-    "rifles",
-    "lighting",
-    "countertop",
-    "tiger print cape"
+    "shelve",
+    "mirror",
+    "chair",
+    "hairdryer",
+    "light",
+    "cabinet",
+    "barber chair",
+    "tiger print cape",
+    "gun"
   ],
   "contextKeywords": [
     "Estonia",
